@@ -55,15 +55,15 @@ Exemplo conceitual:
 
 ```css
 @theme static {
-    --color-primary: #131921;
-    --color-secondary: #232f3e;
-    --color-accent: #ffd814;
-    --color-brand-orange: #ff9900;
-    --color-accent-soft: #febd69;
-    --color-background: #f0f2f2;
+    --color-primary: #001e2b;
+    --color-secondary: #023430;
+    --color-accent: #00ed64;
+    --color-brand-accent: #00ed64;
+    --color-accent-soft: #00d95b;
+    --color-background: #fafafa;
     --color-surface: #ffffff;
-    --color-link: #2162a1;
-    --color-link-hover: #0c3353;
+    --color-link: #023430;
+    --color-link-hover: #001e2b;
 
     --font-heading: "Montserrat", sans-serif;
     --font-body: "Inter", sans-serif;
@@ -117,295 +117,161 @@ Também não deve ser usado Tailwind via CDN em produção.
 
 ### 2.1. Cores principais
 
-A identidade deve utilizar como núcleo as seguintes cores:
+A variante `mongodb` utiliza uma paleta inspirada na identidade visual do MongoDB. Os valores cromáticos foram consolidados a partir da referência de paleta fornecida para esta variante e confrontados visualmente com o site e os recursos oficiais de marca do MongoDB.
+
+Referências externas:
+
+- https://www.mongodb.com/
+- https://www.mongodb.com/company/newsroom/brand-resources
+
+A referência ao MongoDB é exclusivamente cromática. Tipografia, geometria, componentes, arquitetura React/Tailwind e demais regras do Design System permanecem próprias deste projeto.
 
 ```text
-Primária:          #131921
-Secundária:        #232f3e
-Acento/CTA:        #ffd814
-Acento de marca:   #ff9900
-Acento secundário: #febd69
-Background:        #f0f2f2
+Primária:          #001e2b
+Secundária:        #023430
+Acento/CTA:        #00ed64
+Acento hover:      #00d95b
+Background:        #fafafa
 Surface:           #ffffff
-Link:              #2162a1
-Link hover:        #0c3353
+Texto secundário:  #4c5c59
+Texto muted:       #72807d
+Borda:             #d9dfd5
+Borda suave:       #e8ece5
+Borda forte:       #bcc7c2
+Link:              #023430
+Link hover:        #001e2b
 ```
 
-### Cor primária — `#131921`
+### Cor primária — `#001e2b`
 
-A cor primária representa a base estrutural mais escura da plataforma.
+A cor primária representa a base estrutural escura da variante MongoDB e pode ser utilizada em fundos de alta hierarquia, overlays e texto principal no tema claro.
 
-Deve ser utilizada principalmente em:
+### Cor secundária — `#023430`
 
-- Navegação principal;
-- Cabeçalhos;
-- Barras laterais;
-- Áreas institucionais escuras;
-- Fundos de alta hierarquia visual;
-- Elementos que precisam ancorar visualmente a interface.
+A cor secundária cria profundidade dentro da mesma família de verdes escuros e pode ser utilizada em surfaces escuras, navegação, seleção e links no tema claro.
 
-Ela deve transmitir estabilidade, contraste e solidez.
+### Acento / CTA — `#00ed64`
 
----
+O verde vivo é o principal acento da variante e deve ser reservado para CTA, confirmação, foco e destaques de marca.
 
-### Cor secundária — `#232f3e`
+### Acento hover — `#00d95b`
 
-A cor secundária complementa a primária e permite criar profundidade dentro da mesma família de tons escuros.
+O tom `#00d95b` é a variação interativa do acento principal para hover e active.
 
-Pode ser utilizada em:
-
-- Navegação secundária;
-- Superfícies escuras secundárias;
-- Menus;
-- Estados de hover em áreas escuras;
-- Áreas internas;
-- Elementos auxiliares;
-- Variações de navegação.
-
-A proximidade cromática entre `#131921` e `#232f3e` deve ser explorada para construir camadas e profundidade.
-
----
-
-### Cor de acento / CTA — `#ffd814`
-
-O amarelo deve funcionar como principal cor de ação da interface.
-
-Deve ser reservado para ações ou elementos que precisam atrair atenção e orientar conversão.
-
-Exemplos:
-
-- CTA principal;
-- Botão de confirmação;
-- Ações de checkout ou pagamento;
-- Elementos selecionados de alta prioridade;
-- Destaques operacionais importantes.
-
-O amarelo não deve dominar grandes áreas da interface. Seu impacto depende de sua utilização controlada.
-
----
-
-### Acento de marca — `#ff9900`
-
-O laranja deve funcionar como acento de marca e elemento de identidade visual.
-
-Pode ser utilizado em:
-
-- Indicadores ativos;
-- Pequenos detalhes institucionais;
-- Ícones de destaque;
-- Marcadores;
-- Elementos de marca;
-- Pontos visuais que precisem de energia sem assumir o papel de CTA principal.
-
----
-
-### Acento secundário — `#febd69`
-
-O tom `#febd69` deve servir como apoio aos acentos quentes, especialmente em estados de hover, elementos auxiliares e superfícies interativas que precisem de destaque mais suave.
-
----
-
-### Links — `#2162a1` e `#0c3353`
-
-Links devem utilizar `#2162a1` como cor padrão e `#0c3353` para hover/active, preservando uma affordance convencional e claramente distinta das ações primárias amarelas.
-
----
-
-### Background — `#f0f2f2`
-
-A cor `#f0f2f2` deve ser usada como fundo claro principal da plataforma.
-
-Seu cinza muito claro cria separação suficiente em relação às superfícies brancas sem competir com o conteúdo.
-
-Pode ser utilizada em:
-
-- Background principal;
-- Áreas de navegação clara;
-- Grandes superfícies;
-- Páginas públicas;
-- Dashboards;
-- Formulários.
-
-O branco puro deve continuar sendo utilizado nas superfícies que precisam se destacar sobre o background.
-
-Exemplo:
+### Background e surface
 
 ```text
-Background: #f0f2f2
+Background: #fafafa
 Surface:    #ffffff
 ```
 
-Como regra visual aproximada, a composição pode seguir:
+### Neutros funcionais
 
 ```text
-70–80% → superfícies claras e fundos
-15–25% → cores primária e secundária
-5–10%  → acentos quentes e links
+Texto secundário: #4c5c59
+Texto muted:      #72807d
+Borda:            #d9dfd5
+Borda suave:      #e8ece5
+Borda forte:      #bcc7c2
+```
+
+Esses tons preservam a leve dominante esverdeada da paleta e evitam introduzir cinzas desconectados da identidade.
+
+### Links
+
+No tema claro:
+
+```text
+Link:       #023430
+Link hover: #001e2b
+```
+
+No tema escuro:
+
+```text
+Link:       #00ed64
+Link hover: #00d95b
 ```
 
 ### 2.2. Temas claro, escuro e sistema
 
-A plataforma deve oferecer três preferências explícitas de tema:
+A plataforma deve oferecer três preferências explícitas de tema: `Claro`, `Escuro` e `Sistema`.
 
-```text
-Claro
-Escuro
-Sistema
-```
-
-O seletor deve ficar em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação recomendada é um controle segmentado em formato `pill`, usando ícones Lucide equivalentes a `Sun`, `Moon` e `Monitor`.
-
-Regras de comportamento:
-
-- `Claro` força a aplicação do tema claro;
-- `Escuro` força a aplicação do tema escuro;
-- `Sistema` resolve o tema a partir de `prefers-color-scheme`;
-- No modo `Sistema`, mudanças de preferência do sistema operacional devem ser refletidas durante a sessão;
-- A preferência escolhida deve ser persistida localmente quando o ambiente permitir;
-- A aplicação deve definir o tema antes da primeira renderização sempre que possível, evitando flash de tema incorreto;
-- O atributo `color-scheme` do documento deve acompanhar o tema resolvido;
-- O `meta[name="theme-color"]` deve acompanhar a superfície estrutural do tema ativo.
-
-O tema escuro deve reutilizar a mesma identidade cromática do Design System, priorizando as cores escuras já existentes em vez de criar uma segunda paleta independente.
-
-Tokens semânticos de referência:
+O seletor deve permanecer em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação recomendada continua sendo um controle segmentado em formato `pill`.
 
 ```css
 /* Tema claro */
 :root,
 [data-theme="light"] {
-    --color-background: #f0f2f2;
+    --color-background: #fafafa;
     --color-surface: #ffffff;
-    --color-text-primary: #0f1111;
-    --color-text-secondary: #232f3e;
-    --color-text-muted: #232f3e;
-    --color-link: #2162a1;
-    --color-link-hover: #0c3353;
+    --color-text-primary: #001e2b;
+    --color-text-secondary: #4c5c59;
+    --color-text-muted: #72807d;
+    --color-link: #023430;
+    --color-link-hover: #001e2b;
 }
 
 /* Tema escuro */
 [data-theme="dark"] {
-    --color-background: #131921;
-    --color-surface: #232f3e;
-    --color-text-primary: #f0f2f2;
-    --color-text-secondary: #e6e6e6;
-    --color-text-muted: #e6e6e6;
-    --color-link: #febd69;
-    --color-link-hover: #ffd814;
+    --color-background: #001e2b;
+    --color-surface: #023430;
+    --color-text-primary: #fafafa;
+    --color-text-secondary: #d9dfd5;
+    --color-text-muted: #bcc7c2;
+    --color-link: #00ed64;
+    --color-link-hover: #00d95b;
 
-    --color-border: rgb(230 230 230 / 0.14);
-    --color-border-soft: rgb(230 230 230 / 0.08);
-    --color-border-strong: rgb(230 230 230 / 0.32);
+    --color-border: rgb(188 199 194 / 0.20);
+    --color-border-soft: rgb(188 199 194 / 0.12);
+    --color-border-strong: rgb(188 199 194 / 0.38);
 }
 ```
 
-As cores estruturais de marca permanecem estáveis entre os temas:
-
-```text
-Primary       → #131921
-Secondary     → #232f3e
-CTA           → #ffd814
-Brand Orange  → #ff9900
-Accent Soft   → #febd69
-```
-
-No tema escuro:
-
-- `#131921` deve ser o background principal;
-- `#232f3e` deve representar surfaces, cards, inputs e elementos elevados;
-- Textos principais devem migrar para `#f0f2f2`;
-- Textos secundários podem utilizar `#e6e6e6` com opacidade reduzida;
-- Links podem utilizar `#febd69`, com `#ffd814` no hover, garantindo contraste e coerência com a identidade;
-- Bordas, quando estritamente necessárias, devem usar tons claros com baixa opacidade;
-- Sombras devem ganhar opacidade adequada para superfícies escuras, sem produzir halos fortes;
-- Scrollbars devem permanecer discretas, usando thumb claro translúcido sobre trilho transparente;
-- Cores semânticas de sucesso, informação, aviso e erro devem usar fundos translúcidos e textos claros no tema escuro, preservando legibilidade.
-
-A implementação deve preferir a troca de **tokens semânticos**, permitindo que os componentes existentes se adaptem automaticamente ao tema. Evitar manter duas árvores de componentes ou duplicar layouts para claro e escuro.
-
-Exemplo de seletor:
-
-```jsx
-<ThemeSelector
-    options={["light", "dark", "system"]}
-/>
-```
-
-Cada opção deve expor estado acessível, por exemplo por `aria-pressed`, e possuir `aria-label`/`title` descritivos quando o rótulo textual não estiver visível.
+O modo `Sistema` deve continuar acompanhando `prefers-color-scheme`, inclusive mudanças durante a sessão, com persistência local da preferência quando possível.
 
 ---
 
 ## 3. Paleta funcional
 
-As cores principais representam a identidade da plataforma, mas o design system deve possuir tokens adicionais para necessidades funcionais e de interação.
-
-Sugestão inicial:
-
 ```css
 @theme static {
-    --color-primary: #131921;
-    --color-secondary: #232f3e;
-
-    --color-accent: #ffd814;
-    --color-brand-orange: #ff9900;
-    --color-accent-soft: #febd69;
-
-    --color-background: #f0f2f2;
+    --color-primary: #001e2b;
+    --color-secondary: #023430;
+    --color-accent: #00ed64;
+    --color-brand-accent: #00ed64;
+    --color-accent-soft: #00d95b;
+    --color-background: #fafafa;
     --color-surface: #ffffff;
-
-    --color-text-primary: #0f1111;
-    --color-text-secondary: #232f3e;
-    --color-text-muted: #232f3e;
-
-    --color-link: #2162a1;
-    --color-link-hover: #0c3353;
-
-    --color-border: #e6e6e6;
-    --color-border-soft: #f0f2f2;
-    --color-border-strong: #232f3e;
+    --color-text-primary: #001e2b;
+    --color-text-secondary: #4c5c59;
+    --color-text-muted: #72807d;
+    --color-link: #023430;
+    --color-link-hover: #001e2b;
+    --color-border: #d9dfd5;
+    --color-border-soft: #e8ece5;
+    --color-border-strong: #bcc7c2;
 }
 ```
 
-Textos secundários e muted podem consumir `#232f3e` com opacidade reduzida por utility quando necessário, evitando proliferar novos cinzas fora da paleta.
-
-Posteriormente, o design system deve incluir tokens específicos para:
-
-- Sucesso;
-- Atenção;
-- Erro;
-- Informação;
-- Estados neutros;
-- Elementos desabilitados.
-
-Essas cores semânticas não devem competir visualmente com a identidade principal.
+Cores semânticas de sucesso, atenção, erro e informação continuam independentes da identidade de marca.
 
 ---
 
 ## 4. Contraste e acessibilidade
 
-A combinação entre as cores escolhidas apresenta excelente contraste quando utilizada corretamente.
-
-`#0f1111` sobre `#f0f2f2` possui contraste aproximado de **16,86:1** e deve ser a combinação padrão para textos sobre o background principal.
-
-Texto branco sobre `#131921` possui contraste aproximado de **17,67:1**, enquanto branco sobre `#232f3e` fica em aproximadamente **13,57:1**; ambas as combinações são adequadas para navegação escura.
-
-O CTA `#ffd814` deve utilizar texto `#0f1111`, combinação com contraste aproximado de **13,61:1**.
-
-Links `#2162a1` sobre branco possuem contraste aproximado de **6,31:1**; no hover, `#0c3353` aumenta esse contraste para aproximadamente **13,01:1**.
-
-Um botão principal deve preferencialmente utilizar os tokens por meio do componente React do Design System:
-
-```jsx
-<Button variant="primary">
-    Confirmar
-</Button>
+```text
+#001e2b sobre #fafafa  → aproximadamente 16,48:1
+#ffffff sobre #001e2b  → aproximadamente 17,20:1
+#ffffff sobre #023430  → aproximadamente 13,67:1
+#001e2b sobre #00ed64  → aproximadamente 10,89:1
+#023430 sobre #ffffff  → aproximadamente 13,67:1
+#00ed64 sobre #001e2b  → aproximadamente 10,89:1
 ```
 
-A variante `primary` deve resolver para acento `#ffd814` com texto `#0f1111`.
+O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430` e migram para `#001e2b` no hover; no escuro, usam `#00ed64` e `#00d95b`.
 
-O laranja `#ff9900` deve atuar prioritariamente como acento de marca, não como substituto automático do CTA amarelo.
-
-A acessibilidade deve ser considerada requisito estrutural do design system, e não um ajuste posterior.
+A acessibilidade permanece requisito estrutural do Design System.
 
 ---
 
@@ -746,9 +612,9 @@ Exemplo:
 
 ```css
 @theme static {
-    --color-border: #e6e6e6;
-    --color-border-soft: #f0f2f2;
-    --color-border-strong: #232f3e;
+    --color-border: #d9dfd5;
+    --color-border-soft: #e8ece5;
+    --color-border-strong: #bcc7c2;
 }
 ```
 
@@ -796,13 +662,13 @@ Valores arbitrários devem ser evitados sempre que possível.
 
 Botões devem ser implementados como um componente React reutilizável `Button`, estilizado com Tailwind CSS.
 
-O CTA principal deve utilizar o amarelo de acento.
+O CTA principal deve utilizar o verde de acento.
 
 A variante `primary` deve corresponder semanticamente a:
 
 ```text
-Background → #ffd814 / token accent
-Text       → #0f1111 / token text-primary
+Background → #00ed64 / token accent
+Text       → #001e2b / token text-primary
 Radius     → pill / token radius-full
 Font       → Inter
 Weight     → 600
@@ -811,7 +677,7 @@ Weight     → 600
 Hover de referência:
 
 ```text
-#febd69
+#00d95b
 ```
 
 A API do componente deve prever ao menos:
@@ -888,7 +754,7 @@ Exemplo conceitual:
 />
 ```
 
-O foco deve utilizar `#ffd814` ou `#2162a1`, conforme o contexto do componente, por meio dos tokens/utilities do Tailwind, preferencialmente com `ring` perceptível. Uma borda de foco só deve ser adicionada quando necessária para reforçar a acessibilidade.
+O foco deve utilizar `#00ed64` ou `#023430`, conforme o contexto do componente, por meio dos tokens/utilities do Tailwind, preferencialmente com `ring` perceptível. Uma borda de foco só deve ser adicionada quando necessária para reforçar a acessibilidade.
 
 Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind.
 
@@ -946,7 +812,7 @@ Warning
 Error
 ```
 
-O amarelo de ação e o laranja de marca não devem substituir automaticamente todas as cores semânticas.
+O acento principal e o acento de marca não devem substituir automaticamente todas as cores semânticas.
 
 Por exemplo, erro deve utilizar uma cor apropriada para erro e não uma variação arbitrária da identidade.
 
@@ -1001,7 +867,7 @@ A configuração validada para o `Sidebar` é clara e integrada ao restante da p
 
 ```text
 Sidebar:
-#f0f2f2 / token background
+#fafafa / token background
 
 Separação do conteúdo:
 divisor vertical de 1px usando token neutro de borda
@@ -1015,7 +881,7 @@ background secundário com baixa opacidade
 referência: hover:bg-secondary/7
 
 Item ativo:
-#232F3E / token secondary
+#023430 / token secondary
 
 Texto do item ativo:
 #FFFFFF
@@ -1111,7 +977,7 @@ Exemplo conceitual:
 <CopyableValue value="AH-VWFXR1XZN5" />
 ```
 
-O componente deve combinar os tokens equivalentes a fundo `#f0f2f2`, texto `#131921`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Não deve possuir borda por padrão; `#e6e6e6` fica disponível somente quando a separação visual realmente exigir.
+O componente deve combinar os tokens equivalentes a fundo `#fafafa`, texto `#001e2b`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Não deve possuir borda por padrão; `#d9dfd5` fica disponível somente quando a separação visual realmente exigir.
 
 Quando adequado, o componente deve incluir uma ação explícita de copiar.
 
@@ -1217,7 +1083,7 @@ Escala sugerida:
 32px+ → estados vazios e destaques
 ```
 
-O laranja `#ff9900` deve ser preferido para destaque de marca em ícones; o amarelo `#ffd814` deve ser reservado a ações e estados interativos de maior prioridade. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
+O verde `#00ed64` deve ser preferido para destaque de marca em ícones; `#00d95b` pode reforçar hover/active sem abandonar a mesma família cromática. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
 
 ---
 
@@ -1271,8 +1137,8 @@ Um mesmo significado deve possuir sempre a mesma representação.
 
 Exemplos:
 
-- Amarelo `#ffd814` → ação/CTA;
-- Laranja `#ff9900` → marca/destaque;
+- Verde `#00ed64` → ação/CTA e destaque de marca;
+- Verde escuro `#023430` → profundidade e seleção;
 - JetBrains Mono → informação técnica;
 - Vermelho → erro ou ação destrutiva;
 - Montserrat → hierarquia editorial;
@@ -1305,29 +1171,29 @@ Exemplo inicial:
 
 @theme static {
     /* Brand */
-    --color-primary: #131921;
-    --color-secondary: #232f3e;
-    --color-accent: #ffd814;
-    --color-brand-orange: #ff9900;
-    --color-accent-soft: #febd69;
+    --color-primary: #001e2b;
+    --color-secondary: #023430;
+    --color-accent: #00ed64;
+    --color-brand-accent: #00ed64;
+    --color-accent-soft: #00d95b;
 
     /* Surfaces */
-    --color-background: #f0f2f2;
+    --color-background: #fafafa;
     --color-surface: #ffffff;
 
     /* Text */
-    --color-text-primary: #0f1111;
-    --color-text-secondary: #232f3e;
-    --color-text-muted: #232f3e;
+    --color-text-primary: #001e2b;
+    --color-text-secondary: #4c5c59;
+    --color-text-muted: #72807d;
 
     /* Links */
-    --color-link: #2162a1;
-    --color-link-hover: #0c3353;
+    --color-link: #023430;
+    --color-link-hover: #001e2b;
 
     /* Borders */
-    --color-border: #e6e6e6;
-    --color-border-soft: #f0f2f2;
-    --color-border-strong: #232f3e;
+    --color-border: #d9dfd5;
+    --color-border-soft: #e8ece5;
+    --color-border-strong: #bcc7c2;
 
     /* Typography */
     --font-heading: "Montserrat", sans-serif;
@@ -1420,7 +1286,7 @@ Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados 
 
 ## 28. Identidade resultante
 
-A composição final deve construir a seguinte percepção:
+A composição da variante `mongodb` deve construir a seguinte percepção:
 
 ```text
 Montserrat
@@ -1432,42 +1298,35 @@ Inter
 JetBrains Mono
 → tecnologia, identificadores e dados estruturados.
 
-#131921
-→ estrutura principal, navegação e contraste institucional.
+#001e2b
+→ estrutura principal, contraste e texto de alta hierarquia.
 
-#232f3e
-→ profundidade e hierarquia escura secundária.
+#023430
+→ profundidade, seleção e superfícies escuras secundárias.
 
-#ffd814
-→ ação principal, CTA e prioridade interativa.
+#00ed64
+→ ação principal, CTA, foco e destaque de marca.
 
-#ff9900
-→ acento de marca, energia e destaque institucional.
+#00d95b
+→ hover, active e variação interativa do verde principal.
 
-#febd69
-→ apoio aos acentos quentes e estados secundários.
+#4c5c59 / #72807d
+→ textos secundários e muted.
 
-#2162a1 / #0c3353
-→ links e seus estados de interação.
+#d9dfd5 / #e8ece5 / #bcc7c2
+→ separadores e bordas de exceção.
 
-#0f1111
-→ texto principal de alto contraste.
-
-#f0f2f2
-→ fundo neutro e separação entre superfícies.
+#fafafa
+→ fundo neutro principal no tema claro.
 
 #ffffff
 → superfície principal de cards, formulários e conteúdo.
 ```
 
-O resultado deve ser uma interface contemporânea, tecnológica e reconhecível, com personalidade própria sem comprometer a usabilidade.
+A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-A identidade deve evitar tendências excessivamente efêmeras.
+Cantos claramente arredondados, controles compactos em formato pill, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
 
-Cantos claramente arredondados, controles compactos em formato pill, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso das cores quentes de ação e marca devem formar a base visual da plataforma.
-
-O design system deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis. Os componentes podem evoluir, mas as regras de cor, tipografia, espaçamento, semântica e hierarquia devem permanecer consistentes em toda a experiência.
+O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 
 Durante desenvolvimento, demos e validações visuais, é recomendável exibir uma tag de versão discreta no rodapé ou em área equivalente, sincronizada com a versão do projeto, para facilitar a identificação inequívoca do build em execução.
-
-O tema claro, escuro ou de sistema deve alterar a apresentação por meio de tokens semânticos, sem modificar a identidade de marca nem a estrutura dos componentes. A preferência de tema é uma configuração de experiência do usuário, não uma identidade paralela.

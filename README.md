@@ -4,9 +4,9 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 
 ## Diretrizes aplicadas
 
-- Paleta principal: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2` e `#ffffff`;
+- Paleta MongoDB: `#001e2b`, `#023430`, `#00ed64`, `#00d95b`, `#fafafa`, `#ffffff`, com neutros `#4c5c59`, `#72807d`, `#d9dfd5`, `#e8ece5` e `#bcc7c2`;
 - Temas `Claro`, `Escuro` e `Sistema`, com persistência da preferência e acompanhamento de `prefers-color-scheme` no modo Sistema;
-- Links: `#2162a1` com hover `#0c3353` no tema claro e acentos quentes no tema escuro;
+- Links: `#023430` com hover `#001e2b` no tema claro e `#00ed64` com hover `#00d95b` no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão; bordas apenas em exceções semânticas, como `Button` outline;
@@ -16,6 +16,11 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
+
+## Versionamento
+
+- Projeto: `v0.3.0`;
+- Variante de paleta `mongodb`: `v0.0.1`.
 
 ## Execução
 

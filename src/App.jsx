@@ -47,21 +47,21 @@ function MetricCard({ metric, index }) {
 
 function TokensPanel() {
   const colors = [
-    ['Primária', '#131921'],
-    ['Secundária', '#232f3e'],
-    ['CTA', '#ffd814'],
-    ['Marca', '#ff9900'],
-    ['Acento suave', '#febd69'],
-    ['Background', '#f0f2f2'],
+    ['Primária', '#001e2b'],
+    ['Secundária', '#023430'],
+    ['CTA', '#00ed64'],
+    ['CTA hover', '#00d95b'],
+    ['Background', '#fafafa'],
     ['Surface', '#ffffff'],
-    ['Link', '#2162a1'],
-    ['Link hover', '#0c3353'],
+    ['Texto secundário', '#4c5c59'],
+    ['Texto muted', '#72807d'],
+    ['Borda', '#d9dfd5'],
   ]
 
   return (
     <div className="grid gap-5 xl:grid-cols-2">
       <Card>
-        <CardHeader eyebrow="Foundation" title="Cores" description="Estrutura escura, superfícies neutras e acentos quentes para ação e marca." />
+        <CardHeader eyebrow="Foundation" title="Cores" description="Estrutura escura, superfícies neutras e acentos verdes para ação e marca." />
         <div className="grid gap-3 p-5 sm:grid-cols-2">
           {colors.map(([name, hex]) => (
             <div key={name} className="flex items-center gap-3 rounded-sm bg-background/65 p-3">
@@ -128,10 +128,10 @@ function ComponentsPanel({ onOpenModal, onToast }) {
               <Badge>Rascunho</Badge>
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
-              <Button variant="outline" onClick={() => onToast('success')}><Icon name="circleCheck" size={17}/> Sucesso</Button>
-              <Button variant="outline" onClick={() => onToast('info')}><Icon name="info" size={17}/> Informação</Button>
-              <Button variant="outline" onClick={() => onToast('warning')}><Icon name="alertTriangle" size={17}/> Aviso</Button>
-              <Button variant="outline" onClick={() => onToast('error')}><Icon name="circleX" size={17}/> Erro</Button>
+              <Button variant="outline" onClick={() => onToast('success')}><Icon name="circleCheck" size={17} /> Sucesso</Button>
+              <Button variant="outline" onClick={() => onToast('info')}><Icon name="info" size={17} /> Informação</Button>
+              <Button variant="outline" onClick={() => onToast('warning')}><Icon name="alertTriangle" size={17} /> Aviso</Button>
+              <Button variant="outline" onClick={() => onToast('error')}><Icon name="circleX" size={17} /> Erro</Button>
             </div>
           </div>
         </Card>
@@ -163,7 +163,7 @@ function OverviewPanel({ onOpenModal, onToast }) {
 
       <div className="grid gap-5 xl:grid-cols-[1.45fr_0.55fr]">
         <Card>
-          <CardHeader eyebrow="Operations" title="Projetos recentes" description="Visão consolidada dos workspaces em operação." action={<Button variant="ghost" size="sm">Ver todos <Icon name="chevron" size={14}/></Button>} />
+          <CardHeader eyebrow="Operations" title="Projetos recentes" description="Visão consolidada dos workspaces em operação." action={<Button variant="ghost" size="sm">Ver todos <Icon name="chevron" size={14} /></Button>} />
           <div className="p-2 pt-3"><Table /></div>
         </Card>
 
@@ -172,7 +172,7 @@ function OverviewPanel({ onOpenModal, onToast }) {
             <div className="bg-primary p-5 text-white">
               <div className="flex items-center justify-between">
                 <Badge tone="accent">Growth</Badge>
-                <Icon name="spark" className="text-brand-orange" />
+                <Icon name="spark" className="text-brand-accent" />
               </div>
               <h3 className="mt-5 font-heading text-lg font-bold">Uso da plataforma</h3>
               <p className="mt-1 text-sm leading-5 text-white/60">Seu workspace está usando 68% da capacidade mensal.</p>
@@ -182,7 +182,7 @@ function OverviewPanel({ onOpenModal, onToast }) {
               <div className="mt-2 flex justify-between font-mono text-xs text-white/45"><span>68%</span><span>100%</span></div>
             </div>
             <div className="p-5">
-              <Button className="w-full" onClick={onOpenModal}><Icon name="plus" size={17}/> Novo projeto</Button>
+              <Button className="w-full" onClick={onOpenModal}><Icon name="plus" size={17} /> Novo projeto</Button>
             </div>
           </Card>
 
@@ -229,9 +229,9 @@ export default function App() {
             <div className="hidden w-[28rem] max-w-[36vw] md:block"><Input icon="search" clearable pill inputClassName="h-12 text-[15px]" aria-label="Busca global" placeholder="Busca global..." /></div>
             <ThemeSelector />
             <button className="focus-ring relative grid h-10 w-10 place-items-center rounded-full bg-surface text-text-secondary/70 shadow-xs transition hover:text-link" aria-label="Notificações">
-              <Icon name="bell" size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-orange" />
+              <Icon name="bell" size={18} /><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-accent" />
             </button>
-            <Button onClick={() => setModalOpen(true)}><Icon name="plus" size={17}/> <span className="hidden sm:inline">Novo projeto</span></Button>
+            <Button onClick={() => setModalOpen(true)}><Icon name="plus" size={17} /> <span className="hidden sm:inline">Novo projeto</span></Button>
           </div>
         </header>
 
@@ -239,7 +239,7 @@ export default function App() {
           <div className="mb-7 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
             <div>
               <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-text-secondary/55">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" /> Design System Demo
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" /> Design System Demo
               </div>
               <h1 className="font-heading text-3xl font-bold tracking-tight text-text-primary md:text-[2.15rem]">Painel operacional</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary/75 md:text-base">Exemplo funcional de um Design System aplicado a uma interface moderna com componentes, tokens e estados reutilizáveis.</p>
@@ -255,9 +255,9 @@ export default function App() {
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.3.0</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.1</span>
             </div>
-            <code className="font-mono">#131921 · #232f3e · #ffd814 · #ff9900 · #f0f2f2</code>
+            <code className="font-mono">#001e2b · #023430 · #00ed64 · #00d95b · #fafafa</code>
           </footer>
         </main>
       </div>
