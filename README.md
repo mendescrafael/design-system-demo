@@ -14,6 +14,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Botões primários usam `#ff9900` (Marca); `#ffd814` permanece como acento/CTA complementar da paleta;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
+- Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -21,7 +22,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.5`.
+- Variante de paleta `amazon`: `v0.0.6`.
 
 ## Origens
 
