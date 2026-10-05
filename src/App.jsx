@@ -6,6 +6,7 @@ import { Card, CardHeader } from './components/Card.jsx'
 import { CopyableValue } from './components/CopyableValue.jsx'
 import { DateTimePicker } from './components/DateTimePicker.jsx'
 import { Icon } from './components/Icon.jsx'
+import { ImageUpload } from './components/ImageUpload.jsx'
 import { Input } from './components/Input.jsx'
 import { LoginScreen } from './components/LoginScreen.jsx'
 import { Modal } from './components/Modal.jsx'
@@ -228,6 +229,13 @@ function ComponentsPanel({ onOpenModal, onToast }) {
       </Card>
 
       <Card>
+        <CardHeader eyebrow="Files" title="Upload de imagens" description="Seleção múltipla por clique ou arraste, com validação e preview local." />
+        <div className="p-5">
+          <ImageUpload />
+        </div>
+      </Card>
+
+      <Card>
         <CardHeader eyebrow="Navigation" title="Paginação" description="Navegação por páginas com total de itens e controle de quantidade exibida." />
         <div className="p-5">
           <Pagination totalItems={248} defaultPage={1} defaultPageSize={25} />
@@ -343,7 +351,7 @@ export default function App() {
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.18</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.19</span>
             </div>
             <code className="font-mono">#001e2b · #023430 · #00ed64 · #00d95b · #fafafa</code>
           </footer>

@@ -82,6 +82,7 @@ Select
 Toggle
 Slider
 DateTimePicker
+ImageUpload
 Pagination
 LoginScreen
 Card
@@ -906,7 +907,46 @@ Diretrizes:
 - Utilizar `nav aria-label="Paginação"`, `aria-current="page"` e labels descritivos nos controles;
 - Em telas menores, permitir quebra responsiva sem perder acesso aos controles de total ou quantidade por página.
 
-### 16.6. Tela de login
+### 16.6. Upload de imagens
+
+O componente `ImageUpload` deve oferecer seleção múltipla de imagens por **clique** e **drag & drop**, seguindo a linguagem visual de uma dropzone ampla, simples e com baixo ruído.
+
+Diretrizes visuais:
+
+- Área principal com borda tracejada, radius coerente com os demais componentes e superfície neutra;
+- Ícone Lucide `ImagePlus` centralizado acima do texto;
+- Texto principal: `Arraste suas imagens aqui ou selecione`;
+- Texto auxiliar deve informar formatos e limites;
+- Hover e drag-over usam `accent` de forma sutil, sem preencher a área com cor saturada;
+- Quando o limite for atingido, a área deve comunicar estado indisponível sem desaparecer.
+
+Regras funcionais padrão:
+
+- Formatos aceitos: JPEG, PNG e WebP;
+- Máximo de `5` imagens;
+- Máximo de `5 MB` por arquivo;
+- Permitir seleção múltipla;
+- Rejeitar formatos não suportados;
+- Rejeitar arquivos acima do limite;
+- Evitar inclusão duplicada do mesmo arquivo;
+- Exibir uma mensagem objetiva de validação quando houver rejeição;
+- Expor callback `onFilesChange` com a lista atual de `File`;
+- A demo não realiza upload para backend; apenas gerencia seleção local.
+
+Previews:
+
+- Após a seleção, exibir miniaturas responsivas;
+- Cada miniatura deve mostrar nome e tamanho do arquivo;
+- Permitir remoção individual;
+- Revogar URLs criadas com `URL.createObjectURL` ao remover itens ou desmontar o componente para evitar vazamento de memória.
+
+Acessibilidade:
+
+- A dropzone deve ser acionável por teclado com `Enter` e `Space`;
+- O input de arquivo pode permanecer visualmente oculto, mas deve possuir label acessível;
+- Ações de remoção devem usar `aria-label` com o nome do arquivo.
+
+### 16.7. Tela de login
 
 A variante `mongodb` utiliza `LoginScreen` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
 
@@ -1431,7 +1471,7 @@ Diretrizes:
 - Manter acessibilidade por teclado e ARIA;
 - Testar estados e variantes importantes sem acoplar os testes à ordem completa das classes.
 
-Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker`, `Pagination` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
+Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker`, `ImageUpload`, `Pagination` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
 
 ---
 

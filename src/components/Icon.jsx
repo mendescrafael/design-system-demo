@@ -5,6 +5,14 @@
  */
 
 const iconNodes = {
+  imagePlus: [
+    ['path', { d: 'M16 5h6' }],
+    ['path', { d: 'M19 2v6' }],
+    ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
+    ['path', { d: 'm6 15-1.086-1.086a2 2 0 0 0-2.828 0L2 14' }],
+    ['rect', { width: 18, height: 18, x: 2, y: 4, rx: 2 }],
+    ['circle', { cx: 8.5, cy: 9.5, r: 1.5 }],
+  ],
   calendar: [
     ['path', { d: 'M8 2v4' }],
     ['path', { d: 'M16 2v4' }],
