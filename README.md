@@ -17,6 +17,16 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
 
+## Versionamento
+
+- Projeto: `v0.3.0`;
+- Variante de paleta `amazon`: `v0.0.2`.
+
+## Origens
+
+- Ícones: https://lucide.dev/icons/;
+- Paleta: https://www.amazon.com.br/.
+
 ## Execução
 
 ```bash

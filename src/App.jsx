@@ -17,6 +17,22 @@ const tabs = [
   { id: 'overview', label: 'Visão geral' },
   { id: 'components', label: 'Componentes' },
   { id: 'tokens', label: 'Tokens' },
+  { id: 'origins', label: 'Origens' },
+]
+
+const origins = [
+  {
+    type: 'Ícones',
+    name: 'Ícones: Lucide',
+    url: 'https://lucide.dev/icons/',
+    description: 'Catálogo de ícones utilizado pela interface.',
+  },
+  {
+    type: 'Paleta',
+    name: 'Paleta: Amazon',
+    url: 'https://www.amazon.com.br/',
+    description: 'Referência de origem da paleta desta variante.',
+  },
 ]
 
 const metrics = [
@@ -102,6 +118,35 @@ function TokensPanel() {
         </div>
       </Card>
     </div>
+  )
+}
+
+
+function OriginsPanel() {
+  return (
+    <Card>
+      <CardHeader eyebrow="Resources" title="Origens" description="Referências externas utilizadas por esta variante do Design System." />
+      <div className="grid gap-3 p-5 sm:grid-cols-2">
+        {origins.map((origin) => (
+          <a
+            key={origin.url}
+            className="focus-ring group rounded-md bg-background/65 p-4 shadow-xs transition hover:bg-background"
+            href={origin.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{origin.type}</div>
+                <div className="mt-1 text-sm font-semibold text-link transition group-hover:text-link-hover group-hover:underline">{origin.name}</div>
+                <p className="mt-2 text-xs leading-5 text-text-secondary/65">{origin.description}</p>
+              </div>
+              <Icon name="chevron" size={16} className="mt-1 shrink-0 text-text-secondary/45" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </Card>
   )
 }
 
@@ -243,7 +288,6 @@ export default function App() {
               </div>
               <h1 className="font-heading text-3xl font-bold tracking-tight text-text-primary md:text-[2.15rem]">Painel operacional</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary/75 md:text-base">Exemplo funcional de um Design System aplicado a uma interface moderna com componentes, tokens e estados reutilizáveis.</p>
-              <a className="mt-2 inline-flex text-sm font-medium text-link transition hover:text-link-hover hover:underline" href="https://lucide.dev/icons/" target="_blank" rel="noreferrer">Ícones: Lucide</a>
             </div>
             <Tabs tabs={tabs} active={activeTab} onChange={setActiveTab} />
           </div>
@@ -251,11 +295,12 @@ export default function App() {
           {activeTab === 'overview' && <OverviewPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
           {activeTab === 'components' && <ComponentsPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
           {activeTab === 'tokens' && <TokensPanel />}
+          {activeTab === 'origins' && <OriginsPanel />}
 
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.1</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.2</span>
             </div>
             <code className="font-mono">#131921 · #232f3e · #ffd814 · #ff9900 · #f0f2f2</code>
           </footer>
