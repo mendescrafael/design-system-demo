@@ -175,6 +175,26 @@ No tema claro, `#e7e7e7` é o background e `#f4f4f6` a surface principal. No tem
 
 O modo `Sistema` continua acompanhando `prefers-color-scheme`, com persistência da preferência quando o ambiente permitir.
 
+
+#### ThemeSelector — menu suspenso somente com ícones
+
+O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles globais. Sua apresentação é um **menu suspenso compacto somente com ícones**:
+
+- O botão fechado exibe o ícone da preferência atual (`Sun`, `Moon` ou `Monitor`) e o indicador de abertura do menu;
+- O dropdown exibe somente os três ícones, sem os rótulos visuais `Claro`, `Escuro` e `Sistema`;
+- Os nomes das opções devem permanecer disponíveis por `aria-label` e `title`;
+- O gatilho deve expor `aria-haspopup="menu"` e `aria-expanded`;
+- As opções devem usar semântica equivalente a `menuitemradio` com `aria-checked`;
+- O menu deve fechar após seleção, clique fora do componente ou tecla `Escape`;
+- Na ausência de preferência persistida, `Sistema` é o padrão;
+- `Claro` e `Escuro` sobrescrevem a preferência do sistema operacional;
+- `Sistema` deve acompanhar `prefers-color-scheme` em tempo real enquanto permanecer selecionado;
+- A preferência deve continuar persistida em `localStorage` pela chave `design-system-demo-theme`.
+
+#### Seleção no tema escuro
+
+Tabs selecionadas e itens ativos da `Sidebar` devem usar `#edbf9b` (`accent`) com texto `#3c4044` (`primary`). Essa cor de seleção deve permanecer visualmente distinta de `background` e `surface` do tema escuro.
+
 ---
 
 ## 3. Paleta funcional
