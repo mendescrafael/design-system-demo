@@ -864,7 +864,7 @@ Diretrizes:
 - Campo fechado com label, borda neutra, valor formatado e ícone de calendário à direita;
 - Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
 - Locale de apresentação: `pt-BR`;
-- Fuso de referência obrigatório: `America/Fortaleza` (UTC−03:00);
+- Fuso de referência obrigatório para cálculos internos: `America/Fortaleza` (UTC−03:00); essa informação não deve ser exibida visualmente no componente;
 - O cálculo de `Hoje` e do horário atual deve usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
 - Popover com cabeçalho de mês/ano em português e navegação por mês anterior/próximo;
 - Grade de sete colunas com dias da semana em português;
@@ -872,10 +872,10 @@ Diretrizes:
 - Dia selecionado usa `accent`; o dia atual deve permanecer identificável quando não selecionado;
 - Respeitar limites `min` e `max`, desabilitando datas fora do intervalo;
 - Incluir seletor de horário em formato de 24 horas dentro do próprio popover;
-- Exibir ações `Hoje` e `Limpar` na base do popover;
-- `Hoje` deve utilizar a data e o horário atuais em `America/Fortaleza`;
+- Exibir ações `Agora` e `Limpar` na base do popover;
+- `Agora` deve definir simultaneamente a data atual e o horário atual calculados em `America/Fortaleza`;
 - `Limpar` remove data e horário;
-- O popover deve fechar por clique externo ou tecla `Escape`;
+- O popover deve fechar por clique/toque em qualquer área externa ao componente ou pela tecla `Escape`; o listener de interação externa deve ser robusto mesmo quando outros elementos interrompem propagação de eventos;
 - O gatilho deve usar `aria-haspopup="dialog"` e `aria-expanded`;
 - O popover deve usar semântica `role="dialog"`;
 - O valor emitido por `onChange` deve permanecer no formato técnico `YYYY-MM-DDTHH:mm`;

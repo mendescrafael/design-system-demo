@@ -134,11 +134,11 @@ export function DateTimePicker({
       if (event.key === 'Escape') setOpen(false)
     }
 
-    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('pointerdown', handlePointerDown, true)
     document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('pointerdown', handlePointerDown, true)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [open, date])
@@ -163,7 +163,7 @@ export function DateTimePicker({
     updateValue(date || now.date, event.target.value)
   }
 
-  const selectToday = () => {
+  const selectNow = () => {
     updateValue(now.date, now.time)
     const today = parseDate(now.date)
     setCursor({ year: today.year, month: today.month })
@@ -223,9 +223,6 @@ export function DateTimePicker({
             <div className="text-center">
               <div className="font-heading text-sm font-semibold text-text-primary">
                 {formatMonth(cursor.year, cursor.month)}
-              </div>
-              <div className="mt-0.5 text-[11px] font-medium text-text-secondary/50">
-                {TIME_ZONE} · UTC−03:00
               </div>
             </div>
 
@@ -299,10 +296,10 @@ export function DateTimePicker({
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={selectToday}
+              onClick={selectNow}
               className="focus-ring rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary shadow-xs transition hover:bg-accent-soft"
             >
-              Hoje
+              Agora
             </button>
             <button
               type="button"
@@ -315,9 +312,6 @@ export function DateTimePicker({
         </div>
       )}
 
-      <p className="mt-1.5 text-xs leading-5 text-text-secondary/55">
-        Formato Brasil · fuso {TIME_ZONE}.
-      </p>
     </div>
   )
 }
