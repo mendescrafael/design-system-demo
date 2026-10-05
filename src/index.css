@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@600;700&family=Ubuntu+Sans:wght@400;500;600&family=Ubuntu+Sans+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme static {
@@ -28,9 +28,9 @@
   --color-border-strong: #bcc7c2;
 
   /* Typography */
-  --font-heading: "Montserrat", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Ubuntu", sans-serif;
+  --font-body: "Ubuntu Sans", sans-serif;
+  --font-mono: "Ubuntu Sans Mono", monospace;
 
   /* Type scale — larger, optimized for a modern interface */
   --text-xs: 0.875rem;

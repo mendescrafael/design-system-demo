@@ -31,18 +31,18 @@ export function TokensPanel() {
       </Card>
 
       <Card>
-        <CardHeader eyebrow="Typography" title="Famílias tipográficas" description="A tipografia original do sistema foi preservada integralmente." />
+        <CardHeader eyebrow="Typography" title="Famílias tipográficas" description="A variante utiliza a família Ubuntu em toda a hierarquia tipográfica." />
         <div className="space-y-5 p-5">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Montserrat · Heading</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Ubuntu · Heading</div>
             <div className="mt-1 font-heading text-2xl font-bold text-text-primary">Interfaces com clareza e presença.</div>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Inter · UI & Body</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Ubuntu Sans · UI & Body</div>
             <p className="mt-1 max-w-xl text-sm leading-6 text-text-secondary/75">Interface limpa, alta legibilidade e densidade apropriada para fluxos operacionais.</p>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">JetBrains Mono · Technical</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Ubuntu Sans Mono · Technical</div>
             <code className="mt-1 block font-mono text-sm font-medium text-text-primary">API_KEY=NXC_01J8Q4F7M2</code>
           </div>
           <div className="rounded-sm bg-background p-4">
