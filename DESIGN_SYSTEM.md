@@ -1107,6 +1107,8 @@ Exemplos:
 
 A consistência semântica é mais importante do que variações decorativas.
 
+No tema escuro, tabs e itens ativos da Sidebar devem usar uma cor de seleção que contraste claramente com `background` e `surface`, evitando que o estado selecionado se confunda com a própria superfície.
+
 ---
 
 ## 27. Design tokens fundamentais
