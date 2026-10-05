@@ -197,7 +197,7 @@ Link hover: #00d95b
 
 A plataforma deve oferecer três preferências explícitas de tema: `Claro`, `Escuro` e `Sistema`.
 
-O seletor deve permanecer em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação recomendada continua sendo um controle segmentado em formato `pill`.
+O seletor deve permanecer em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação adotada é um menu suspenso compacto em formato `pill`, somente com ícones.
 
 ```css
 /* Tema claro */

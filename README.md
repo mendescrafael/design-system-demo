@@ -21,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.6`.
+- Variante de paleta `mongodb`: `v0.0.7`.
 
 ## Origens
 
