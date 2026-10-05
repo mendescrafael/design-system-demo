@@ -2,6 +2,58 @@
 
 Demonstração em React + Tailwind CSS de um Design System reutilizável para interfaces web.
 
+## Estrutura para reutilização
+
+A API visual reutilizável fica concentrada em `src/components/`. Composições específicas desta demonstração ficam em `src/demo/`, evitando misturar primitives do Design System com telas e painéis de exemplo.
+
+```text
+src/
+├── components/
+│   ├── Badge.jsx
+│   ├── Breadcrumbs.jsx
+│   ├── Button.jsx
+│   ├── Card.jsx
+│   ├── CopyableValue.jsx
+│   ├── DateTimePicker.jsx
+│   ├── Icon.jsx
+│   ├── ImageUpload.jsx
+│   ├── Input.jsx
+│   ├── Modal.jsx
+│   ├── Pagination.jsx
+│   ├── Sidebar.jsx
+│   ├── Slider.jsx
+│   ├── Table.jsx
+│   ├── Tabs.jsx
+│   ├── ThemeSelector.jsx
+│   ├── Toast.jsx
+│   ├── Toggle.jsx
+│   └── index.js
+├── demo/
+│   ├── ComponentsPanel.jsx
+│   ├── LoginScreen.jsx
+│   ├── MetricCard.jsx
+│   ├── OriginsPanel.jsx
+│   ├── OverviewPanel.jsx
+│   └── TokensPanel.jsx
+└── App.jsx
+```
+
+`src/components/index.js` é o ponto central de exportação. Outros projetos podem copiar a pasta de componentes ou importar os elementos necessários a partir desse barrel file:
+
+```jsx
+import {
+  Button,
+  DateTimePicker,
+  ImageUpload,
+  Input,
+  Pagination,
+  Slider,
+  Toggle,
+} from './components'
+```
+
+Arquivos em `src/demo/` demonstram composição e integração, mas não fazem parte da API de primitives do Design System.
+
 ## Diretrizes aplicadas
 
 - Paleta MongoDB: `#001e2b`, `#023430`, `#00ed64`, `#00d95b`, `#fafafa`, `#ffffff`, com neutros `#4c5c59`, `#72807d`, `#d9dfd5`, `#e8ece5` e `#bcc7c2`;
@@ -28,7 +80,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.20`.
+- Variante de paleta `mongodb`: `v0.0.21`.
 
 ## Origens
 

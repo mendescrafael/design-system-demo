@@ -1,8 +1,5 @@
 import { useState } from 'react'
-import { Button } from './Button.jsx'
-import { Icon } from './Icon.jsx'
-import { Input } from './Input.jsx'
-import { Toggle } from './Toggle.jsx'
+import { Button, Icon, Input, Toggle } from '../components/index.js'
 
 function LoginBrandPanel() {
   return (

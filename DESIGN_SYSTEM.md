@@ -73,30 +73,34 @@ Exemplo conceitual:
 
 A UI não deve ser construída como um catálogo paralelo de classes CSS próprias para cada componente. Combinações recorrentes de utilities devem ser encapsuladas em componentes React.
 
-Exemplos esperados de primitives React:
+Componentes implementados e reutilizáveis da variante:
 
 ```text
-Button
-Input
-Select
-Toggle
-Slider
-DateTimePicker
-ImageUpload
-Pagination
-LoginScreen
-Card
 Badge
-Alert / StatusMessage
-Table
-CopyableValue
 Breadcrumbs
-Toast
+Button
+Card / CardHeader
+CopyableValue
+DateTimePicker
+Icon
+ImageUpload
+Input
+Modal
+Pagination
 Sidebar
+Slider
+Table
+Tabs
 ThemeSelector
+Toast
+Toggle
 ```
 
-Esses componentes devem expor variantes e estados por props semânticas, preservar atributos HTML nativos e aceitar `className` apenas como mecanismo complementar de composição.
+Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas, preservar atributos HTML nativos quando aplicável e aceitar `className` como mecanismo complementar de composição.
+
+Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
+
+O arquivo `src/components/index.js` é o ponto oficial de exportação para facilitar descoberta, cópia e reutilização dos componentes entre projetos.
 
 Não utilizar simultaneamente outro framework ou biblioteca de componentes, como Bootstrap, Material UI, Chakra ou equivalente, salvo decisão arquitetural futura explícita.
 
@@ -949,7 +953,7 @@ Acessibilidade:
 
 ### 16.7. Tela de login
 
-A variante `mongodb` utiliza `LoginScreen` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
+A variante `mongodb` utiliza `src/demo/LoginScreen.jsx` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
 
 Estrutura visual:
 
@@ -1443,36 +1447,75 @@ Os componentes React devem consumir esses tokens por utilities Tailwind, evitand
 
 Valores que não devam gerar utilities podem permanecer como CSS custom properties comuns fora de `@theme`.
 
-### 27.1. Catálogo de componentes React
+### 27.1. Organização para reutilização
 
-O Design System deve possuir uma camada explícita de componentes React próprios.
-
-Conjunto fundamental:
+A separação de responsabilidades é obrigatória:
 
 ```text
-Button
-Input
-Select
-Card
-Badge
-Alert / StatusMessage
-Table
-CopyableValue
+src/components/
+→ primitives e componentes reutilizáveis
+→ API pública local por src/components/index.js
+
+src/demo/
+→ telas, painéis e composições desta demonstração
+→ exemplos de integração, não primitives
+
+src/App.jsx
+→ orquestra autenticação, shell da aplicação e troca de painéis
 ```
 
-Diretrizes:
+Outro projeto deve conseguir localizar um componente pelo nome do arquivo e importá-lo pelo barrel file:
 
-- Usar Tailwind CSS internamente;
-- Expor variantes por props semânticas;
-- Preservar atributos HTML nativos;
-- Permitir composição por `children`;
-- Aceitar `className` como extensão controlada;
-- Evitar dependências externas apenas para composição de classes;
-- Não duplicar lógica funcional de domínio dentro dos componentes de UI;
-- Manter acessibilidade por teclado e ARIA;
-- Testar estados e variantes importantes sem acoplar os testes à ordem completa das classes.
+```jsx
+import {
+  Button,
+  DateTimePicker,
+  ImageUpload,
+  Input,
+  Pagination,
+  Slider,
+  Toggle,
+} from './components'
+```
 
-Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker`, `ImageUpload`, `Pagination` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
+Ao copiar componentes para outro projeto, copiar também os componentes dos quais eles dependem e os tokens/utilities usados em `src/index.css`.
+
+### 27.2. Catálogo oficial de componentes
+
+| Componente | Arquivo | Finalidade | Props/estados principais | Dependências internas | Uso mínimo |
+| --- | --- | --- | --- | --- | --- |
+| `Badge` | `src/components/Badge.jsx` | Status e rótulos compactos | `tone`, `children`; tons semânticos | Tailwind/tokens | `<Badge tone="success">Ativo</Badge>` |
+| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico do shell | Sem props na implementação atual | `Icon` | `<Breadcrumbs />` |
+| `Button` | `src/components/Button.jsx` | Ações primárias e secundárias | `variant`, `size`, `className`, props nativas | Tailwind/tokens | `<Button variant="primary">Salvar</Button>` |
+| `Card` / `CardHeader` | `src/components/Card.jsx` | Superfície e cabeçalho de conteúdo | `children`, `className`; `eyebrow`, `title`, `description`, `action` | Tailwind/tokens | `<Card><CardHeader title="Título" /></Card>` |
+| `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
+| `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `className` | `Icon`, `Intl` | `<DateTimePicker onChange={setDateTime} />` |
+| `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
+| `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
+| `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `pill`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
+| `Modal` | `src/components/Modal.jsx` | Overlay/modal da demo | `open`, `onClose` | `Button`, `Icon` | `<Modal open={open} onClose={close} />` |
+| `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
+| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral do shell | `mobileOpen`, `onClose` | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
+| `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo | `<Slider label="Uso" suffix="%" />` |
+| `Table` | `src/components/Table.jsx` | Tabela demonstrativa densa | Sem props na implementação atual | React/Tailwind | `<Table />` |
+| `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
+| `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
+| `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`; success/info/warning/error | `Icon` | `<Toast toast={toast} onClose={close} />` |
+| `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
+
+### 27.3. Composições da demo
+
+| Composição | Arquivo | Responsabilidade |
+| --- | --- | --- |
+| `LoginScreen` | `src/demo/LoginScreen.jsx` | Gate de autenticação demonstrativo |
+| `MetricCard` | `src/demo/MetricCard.jsx` | Composição de métrica do dashboard |
+| `OverviewPanel` | `src/demo/OverviewPanel.jsx` | Conteúdo da aba Visão geral |
+| `ComponentsPanel` | `src/demo/ComponentsPanel.jsx` | Catálogo visual/interativo dos componentes |
+| `TokensPanel` | `src/demo/TokensPanel.jsx` | Demonstração de cores, tipografia e geometria |
+| `OriginsPanel` | `src/demo/OriginsPanel.jsx` | Referências externas da variante |
+
+As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos.
+
 
 ---
 
