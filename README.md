@@ -16,7 +16,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
 - Toggle, Slider e input compacto de data/hora com popover customizado, horário, formato `pt-BR`, ação `Agora` e cálculo interno em `America/Fortaleza`;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
-- O thumb do Toggle desativado permanece visível por borda e sombra, inclusive em superfícies claras;
+- O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados e, quando desativado, continua visível por borda e sombra;
 - Paginação reutilizável com página ativa circular, navegação `Anterior`/`Próximo` usando ícones Lucide `MoveLeft`/`MoveRight`, elipses, total de itens e seletor de itens por página;
 - O seletor de itens por página usa `ChevronDown` Lucide próprio, com espaçamento interno controlado, em vez da seta nativa do navegador;
 - Upload de imagens com drag & drop, seleção por clique, JPEG/PNG/WebP, até 5 arquivos de 5 MB cada, previews e remoção individual;
@@ -28,7 +28,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.19`.
+- Variante de paleta `mongodb`: `v0.0.20`.
 
 ## Origens
 

@@ -837,6 +837,7 @@ Regras:
 - Área clicável deve incluir controle e rótulo;
 - Estado ativo utiliza `#00ed64` / `accent`;
 - Estado inativo utiliza trilha neutra e borda explícita;
+- O thumb deve permanecer centralizado verticalmente dentro da trilha em todos os estados, preferencialmente por posicionamento geométrico (`top: 50%` + transformação vertical), sem depender de offset fixo;
 - No estado desativado, o thumb deve permanecer claramente visível, usando `surface`, borda `border-strong` e sombra discreta; não deve se confundir com a trilha;
 - No tema escuro, o thumb inativo deve manter borda clara translúcida suficiente para preservar sua forma;
 - Deve oferecer estados `hover`, `focus` e `disabled`;
