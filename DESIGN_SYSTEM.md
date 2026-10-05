@@ -401,9 +401,9 @@ Um botão principal deve preferencialmente utilizar os tokens por meio do compon
 </Button>
 ```
 
-A variante `primary` deve resolver para acento `#ffd814` com texto `#0f1111`.
+A variante `primary` deve resolver para Marca `#ff9900` com texto `#0f1111`.
 
-O laranja `#ff9900` deve atuar prioritariamente como acento de marca, não como substituto automático do CTA amarelo.
+O laranja `#ff9900` atua como cor dos botões primários e também como acento de marca. O amarelo `#ffd814` permanece disponível como acento/CTA complementar.
 
 A acessibilidade deve ser considerada requisito estrutural do design system, e não um ajuste posterior.
 
@@ -805,12 +805,12 @@ Valores arbitrários devem ser evitados sempre que possível.
 
 Botões devem ser implementados como um componente React reutilizável `Button`, estilizado com Tailwind CSS.
 
-O CTA principal deve utilizar o amarelo de acento.
+O botão primário deve utilizar a cor de Marca `#ff9900`. O amarelo `#ffd814` permanece disponível como acento/CTA complementar.
 
 A variante `primary` deve corresponder semanticamente a:
 
 ```text
-Background → #ffd814 / token accent
+Background → #ff9900 / token brand-orange
 Text       → #0f1111 / token text-primary
 Radius     → pill / token radius-full
 Font       → Inter
@@ -822,6 +822,8 @@ Hover de referência:
 ```text
 #febd69
 ```
+
+Na variante Amazon, `Button.primary` deve consumir `brand-orange`, e não `accent`.
 
 A API do componente deve prever ao menos:
 
@@ -1226,7 +1228,7 @@ Escala sugerida:
 32px+ → estados vazios e destaques
 ```
 
-O laranja `#ff9900` deve ser preferido para destaque de marca em ícones; o amarelo `#ffd814` deve ser reservado a ações e estados interativos de maior prioridade. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
+O laranja `#ff9900` deve ser preferido para botões primários e destaque de marca em ícones; o amarelo `#ffd814` permanece como acento complementar e para estados interativos específicos. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
 
 ---
 
@@ -1280,8 +1282,8 @@ Um mesmo significado deve possuir sempre a mesma representação.
 
 Exemplos:
 
-- Amarelo `#ffd814` → ação/CTA;
-- Laranja `#ff9900` → marca/destaque;
+- Laranja `#ff9900` → botões primários, marca e destaque;
+- Amarelo `#ffd814` → acento/CTA complementar e estados interativos;
 - JetBrains Mono → informação técnica;
 - Vermelho → erro ou ação destrutiva;
 - Montserrat → hierarquia editorial;
@@ -1448,10 +1450,10 @@ JetBrains Mono
 → profundidade e hierarquia escura secundária.
 
 #ffd814
-→ ação principal, CTA e prioridade interativa.
+→ acento complementar, CTA secundário e estados interativos.
 
 #ff9900
-→ acento de marca, energia e destaque institucional.
+→ botões primários, acento de marca, energia e destaque institucional.
 
 #febd69
 → apoio aos acentos quentes e estados secundários.

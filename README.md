@@ -11,6 +11,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão; bordas apenas em exceções semânticas, como `Button` outline;
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
+- Botões primários usam `#ff9900` (Marca); `#ffd814` permanece como acento/CTA complementar da paleta;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
 - Toasts semânticos para sucesso, informação, aviso e erro.
@@ -20,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.2`.
+- Variante de paleta `amazon`: `v0.0.3`.
 
 ## Origens
 
