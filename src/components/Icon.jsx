@@ -123,6 +123,14 @@ const iconNodes = {
     ['path', { d: 'M4 6h16' }],
     ['path', { d: 'M4 18h16' }],
   ],
+  moveLeft: [
+    ['path', { d: 'M6 8 2 12l4 4' }],
+    ['path', { d: 'M2 12h20' }],
+  ],
+  moveRight: [
+    ['path', { d: 'm18 8 4 4-4 4' }],
+    ['path', { d: 'M2 12h20' }],
+  ],
   arrowUp: [
     ['path', { d: 'm18 15-6-6-6 6' }],
     ['path', { d: 'M12 9v10' }],

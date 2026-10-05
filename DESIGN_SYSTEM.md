@@ -892,11 +892,12 @@ Diretrizes:
 - A página ativa deve usar formato circular e contraste forte;
 - No tema claro, a página ativa utiliza `primary` com texto branco;
 - No tema escuro, a página ativa utiliza `accent` com texto `primary`;
-- Exibir ações `Anterior` e `Próxima` acompanhadas por setas;
+- Exibir ações `Anterior` e `Próximo` em capitalização normal, sem `uppercase`, acompanhadas respectivamente pelos ícones Lucide `MoveLeft` e `MoveRight`;
 - Desabilitar navegação anterior na primeira página e próxima na última;
 - Quando houver muitas páginas, utilizar elipses para reduzir ruído sem ocultar a primeira e a última página;
 - Exibir o intervalo atual e o total, por exemplo: `1–25 de 248 itens`;
 - Disponibilizar controle explícito de itens por página;
+- O seletor de quantidade deve usar `appearance-none` e um `ChevronDown` Lucide posicionado internamente com respiro suficiente da borda direita; não utilizar o indicador nativo do `select`;
 - Opções padrão recomendadas: `10`, `25`, `50` e `100`;
 - Alterar a quantidade por página deve retornar à página `1`;
 - Calcular automaticamente o total de páginas a partir de `totalItems / pageSize`;

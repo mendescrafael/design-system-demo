@@ -89,16 +89,23 @@ export function Pagination({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
           <span>Exibir</span>
-          <select
-            value={currentPageSize}
-            onChange={changePageSize}
-            className="focus-ring h-10 rounded-full border border-border bg-surface px-3 pr-8 text-sm font-semibold text-text-primary shadow-xs outline-none transition hover:border-border-strong focus:border-accent"
-            aria-label="Itens por página"
-          >
-            {pageSizeOptions.map((option) => (
-              <option key={option} value={option}>{option}</option>
-            ))}
-          </select>
+          <span className="relative inline-flex">
+            <select
+              value={currentPageSize}
+              onChange={changePageSize}
+              className="focus-ring h-10 appearance-none rounded-full border border-border bg-surface py-0 pl-4 pr-10 text-sm font-semibold text-text-primary shadow-xs outline-none transition hover:border-border-strong focus:border-accent"
+              aria-label="Itens por página"
+            >
+              {pageSizeOptions.map((option) => (
+                <option key={option} value={option}>{option}</option>
+              ))}
+            </select>
+            <Icon
+              name="chevronDown"
+              size={16}
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary/70"
+            />
+          </span>
           <span>por página</span>
         </label>
 
@@ -118,10 +125,10 @@ export function Pagination({
           type="button"
           disabled={currentPage === 1}
           onClick={() => changePage(currentPage - 1)}
-          className="focus-ring inline-flex h-10 items-center gap-2 rounded-full px-2 text-xs font-semibold uppercase tracking-[0.05em] text-text-secondary transition hover:bg-background hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-35"
+          className="focus-ring inline-flex h-10 items-center gap-2 rounded-full px-2 text-xs font-semibold text-text-secondary transition hover:bg-background hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-35"
           aria-label="Página anterior"
         >
-          <Icon name="chevron" size={17} className="rotate-180" />
+          <Icon name="moveLeft" size={18} />
           <span className="hidden sm:inline">Anterior</span>
         </button>
 
@@ -164,11 +171,11 @@ export function Pagination({
           type="button"
           disabled={currentPage === totalPages}
           onClick={() => changePage(currentPage + 1)}
-          className="focus-ring inline-flex h-10 items-center gap-2 rounded-full px-2 text-xs font-semibold uppercase tracking-[0.05em] text-text-primary transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-35"
+          className="focus-ring inline-flex h-10 items-center gap-2 rounded-full px-2 text-xs font-semibold text-text-primary transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-35"
           aria-label="Próxima página"
         >
-          <span className="hidden sm:inline">Próxima</span>
-          <Icon name="chevron" size={17} />
+          <span className="hidden sm:inline">Próximo</span>
+          <Icon name="moveRight" size={18} />
         </button>
       </nav>
     </div>
