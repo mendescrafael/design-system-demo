@@ -275,6 +275,15 @@ A acessibilidade permanece requisito estrutural do Design System.
 
 ---
 
+### Origens da variante
+
+Os recursos externos utilizados pela variante devem permanecer centralizados também na aba `Origens` do demo.
+
+- Ícones: https://lucide.dev/icons/
+- Paleta: https://www.mongodb.com/
+
+---
+
 ## 5. Sistema tipográfico
 
 A identidade utiliza três famílias tipográficas com responsabilidades distintas.
@@ -1329,4 +1338,4 @@ Cantos claramente arredondados, controles compactos em formato pill, sombras dis
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 
-Durante desenvolvimento, demos e validações visuais, é recomendável exibir uma tag de versão discreta no rodapé ou em área equivalente, sincronizada com a versão do projeto, para facilitar a identificação inequívoca do build em execução.
+Durante desenvolvimento, demos e validações visuais, a versão exibida no rodapé deve representar a versão da paleta da branch; a versão estrutural do projeto permanece definida em `package.json`.
