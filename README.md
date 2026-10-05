@@ -61,7 +61,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Paleta Amazon: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2`, `#ffffff`, com links `#2162a1` / `#0c3353` e neutro funcional `#e6e6e6`;
 - Temas `Claro`, `Escuro` e `Sistema` em menu suspenso somente com ícones, preservando acessibilidade, persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
 - Links: `#2162a1` no tema claro com hover `#0c3353`; no tema escuro, `#febd69` com hover `#ffd814`; sem underline em ambos;
-- Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
+- Ubuntu para títulos, Ubuntu Sans para interface/corpo e Ubuntu Sans Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão, com exceção de inputs e controles de formulário desta variante, que usam borda neutra explícita;
 - Todos os inputs visíveis usam formato `pill` (`radius-full`);
@@ -87,7 +87,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 - UI: Tailwind CSS `4.3.3`, integrado por `@tailwindcss/vite` `4.3.3`;
 - Tooling: Vite `8.3.0` e `@vitejs/plugin-react` `6.1.1`;
 - Ícones: Lucide como fonte visual, por meio do subset local em `src/components/Icon.jsx`; `lucide-react` **não está instalado** nesta demo;
-- Fontes carregadas do Google Fonts: Inter `400/500/600`, JetBrains Mono `400/500/600` e Montserrat `600/700`.
+- Fontes carregadas do Google Fonts: Ubuntu Sans `400/500/600`, Ubuntu Sans Mono `400/500/600` e Ubuntu `600/700`.
 
 ## Versionamento
 

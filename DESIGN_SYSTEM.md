@@ -65,9 +65,9 @@ Exemplo conceitual:
     --color-link: #2162a1;
     --color-link-hover: #0c3353;
 
-    --font-heading: "Montserrat", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-heading: "Ubuntu", sans-serif;
+    --font-body: "Ubuntu Sans", sans-serif;
+    --font-mono: "Ubuntu Sans Mono", monospace;
 }
 ```
 
@@ -343,9 +343,9 @@ Os recursos externos utilizados pela variante devem permanecer centralizados tam
 A identidade utiliza três famílias tipográficas com responsabilidades distintas.
 
 ```text
-Títulos:       Montserrat
-Corpo/UI:      Inter
-Monoespaçado:  JetBrains Mono
+Títulos:       Ubuntu
+Corpo/UI:      Ubuntu Sans
+Monoespaçado:  Ubuntu Sans Mono
 ```
 
 Essa separação deve ser mantida em toda a plataforma.
@@ -353,18 +353,18 @@ Essa separação deve ser mantida em toda a plataforma.
 Na demo atual, `src/index.css` carrega as famílias pelo Google Fonts com os seguintes pesos:
 
 ```text
-Inter            400 / 500 / 600
-JetBrains Mono   400 / 500 / 600
-Montserrat       600 / 700
+Ubuntu Sans            400 / 500 / 600
+Ubuntu Sans Mono   400 / 500 / 600
+Ubuntu       600 / 700
 ```
 
 ---
 
-## 6. Montserrat — títulos
+## 6. Ubuntu — títulos
 
-Montserrat deve ser utilizada para elementos de maior hierarquia visual.
+Ubuntu deve ser utilizada para elementos de maior hierarquia visual.
 
-Fonte: https://fonts.google.com/specimen/Montserrat.
+Fonte: https://fonts.google.com/specimen/Ubuntu.
 
 Aplicações:
 
@@ -392,17 +392,17 @@ Exemplo:
 <h3 className="font-heading font-semibold">Título secundário</h3>
 ```
 
-Montserrat não deve ser usada como fonte principal para textos longos.
+Ubuntu não deve ser usada como fonte principal para textos longos.
 
 ---
 
-## 7. Inter — interface e conteúdo
+## 7. Ubuntu Sans — interface e conteúdo
 
-Inter deve ser a fonte padrão da aplicação.
+Ubuntu Sans deve ser a fonte padrão da aplicação.
 
 Ela deve ser utilizada em praticamente todos os componentes funcionais da interface.
 
-Fonte: https://fonts.google.com/specimen/Inter.
+Fonte: https://fonts.google.com/specimen/Ubuntu+Sans.
 
 Exemplos:
 
@@ -449,13 +449,13 @@ Exemplo:
 
 ---
 
-## 8. JetBrains Mono — dados técnicos
+## 8. Ubuntu Sans Mono — dados técnicos
 
-JetBrains Mono deve possuir função semântica dentro da plataforma.
+Ubuntu Sans Mono deve possuir função semântica dentro da plataforma.
 
 Sua utilização deve indicar ao usuário que determinado conteúdo representa um valor técnico ou estruturado.
 
-Fonte: https://fonts.google.com/specimen/JetBrains+Mono.
+Fonte: https://fonts.google.com/specimen/Ubuntu+Sans+Mono.
 
 Pode ser aplicada em:
 
@@ -490,7 +490,7 @@ Exemplo React/Tailwind:
 <code className="font-mono">AH-VWFXR1XZN5</code>
 ```
 
-JetBrains Mono não deve ser utilizada meramente como elemento decorativo.
+Ubuntu Sans Mono não deve ser utilizada meramente como elemento decorativo.
 
 Se um conteúdo utiliza essa família, ele deve possuir significado técnico.
 
@@ -504,9 +504,9 @@ Utilizar tokens:
 
 ```css
 @theme static {
-    --font-heading: "Montserrat", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-heading: "Ubuntu", sans-serif;
+    --font-body: "Ubuntu Sans", sans-serif;
+    --font-mono: "Ubuntu Sans Mono", monospace;
 }
 ```
 
@@ -750,7 +750,7 @@ A variante `primary` deve corresponder semanticamente a:
 Background → #ff9900 / token brand-accent
 Text       → #131921 / token primary
 Radius     → pill / token radius-full
-Font       → Inter
+Font       → Ubuntu Sans
 Weight     → 600
 ```
 
@@ -818,7 +818,7 @@ Características:
 - Fundo usando o token `surface` (`#ffffff` no tema claro e `#232f3e` no tema escuro);
 - Borda de `1px` por padrão usando `border` (`#e6e6e6` no tema claro), com reforço visual em hover, focus e erro;
 - Formato `pill` obrigatório, usando `radius-full / 9999px`;
-- Tipografia Inter;
+- Tipografia Ubuntu Sans;
 - Boa área clicável;
 - Estados claros de focus, erro e disabled;
 - Associação acessível entre label, controle, ajuda e mensagem de erro.
@@ -1189,7 +1189,7 @@ Tabelas devem utilizar principalmente:
 
 - Backgrounds claros;
 - Separação por espaçamento, contraste de superfície ou zebra striping; bordas suaves apenas quando estritamente necessárias;
-- Tipografia Inter;
+- Tipografia Ubuntu Sans;
 - Cabeçalhos discretos;
 - Status visualmente claros;
 
@@ -1388,10 +1388,10 @@ Exemplos:
 
 - Laranja `#ff9900` → ação primária e destaque de marca;
 - Azul-escuro `#232f3e` → profundidade e seleção;
-- JetBrains Mono → informação técnica;
+- Ubuntu Sans Mono → informação técnica;
 - Vermelho → erro ou ação destrutiva;
-- Montserrat → hierarquia editorial;
-- Inter → interface;
+- Ubuntu → hierarquia editorial;
+- Ubuntu Sans → interface;
 - Lucide → sistema oficial de ícones; nesta demo, via subset local em `Icon.jsx`;
 - Superfície branca → camada de conteúdo;
 - Ausência de borda → padrão estrutural geral; inputs e controles de formulário desta variante são exceção e utilizam borda neutra explícita;
@@ -1447,9 +1447,9 @@ Exemplo inicial:
     --color-border-strong: #232f3e;
 
     /* Typography */
-    --font-heading: "Montserrat", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-heading: "Ubuntu", sans-serif;
+    --font-body: "Ubuntu Sans", sans-serif;
+    --font-mono: "Ubuntu Sans Mono", monospace;
 
     /* Type scale */
     --text-xs: 0.875rem;               /* 14px */
@@ -1586,13 +1586,13 @@ As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto
 A composição da variante `amazon` deve construir a seguinte percepção:
 
 ```text
-Montserrat
+Ubuntu
 → marca, hierarquia e presença.
 
-Inter
+Ubuntu Sans
 → clareza, interface e produtividade.
 
-JetBrains Mono
+Ubuntu Sans Mono
 → tecnologia, identificadores e dados estruturados.
 
 #131921

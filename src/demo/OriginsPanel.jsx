@@ -17,7 +17,7 @@ const origins = [
     type: 'Tipografia',
     name: 'Fontes: Google Fonts',
     url: 'https://fonts.google.com/',
-    description: 'Origem das famílias Montserrat, Inter e JetBrains Mono usadas por esta variante.',
+    description: 'Origem das famílias Ubuntu, Ubuntu Sans e Ubuntu Sans Mono usadas por esta variante.',
   },
 ]
 

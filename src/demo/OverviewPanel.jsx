@@ -50,7 +50,7 @@ export function OverviewPanel({ onOpenModal, onToast }) {
           <Card className="p-5">
             <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">API principal</div>
             <CopyableValue className="mt-3" value="nxc_live_7KW3R9PX" onCopy={onToast} />
-            <p className="mt-3 text-xs leading-5 text-text-secondary/55">Valores técnicos usam JetBrains Mono e superfície neutra para reforçar semântica e copiabilidade.</p>
+            <p className="mt-3 text-xs leading-5 text-text-secondary/55">Valores técnicos usam Ubuntu Sans Mono e superfície neutra para reforçar semântica e copiabilidade.</p>
           </Card>
         </div>
       </div>
