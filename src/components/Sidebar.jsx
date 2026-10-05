@@ -14,7 +14,7 @@ export function Sidebar({ mobileOpen, onClose }) {
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-border bg-background text-text-primary transition-transform duration-200 lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-18 items-center px-5">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-accent text-primary shadow-sm">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-accent text-white shadow-sm">
               <span className="font-heading text-sm font-bold">N</span>
             </div>
             <div>
