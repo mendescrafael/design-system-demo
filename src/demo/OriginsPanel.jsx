@@ -13,6 +13,12 @@ const origins = [
     url: 'https://www.mongodb.com/',
     description: 'Referência de origem da paleta desta variante.',
   },
+  {
+    type: 'Tipografia',
+    name: 'Fontes: Google Fonts',
+    url: 'https://fonts.google.com/',
+    description: 'Origem das famílias Ubuntu, Ubuntu Sans e Ubuntu Sans Mono usadas por esta variante.',
+  },
 ]
 
 export function OriginsPanel() {

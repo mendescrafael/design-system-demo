@@ -92,12 +92,13 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.24`.
+- Variante de paleta `mongodb`: `v0.0.26`.
 
 ## Origens
 
 - Ícones: https://lucide.dev/icons/;
-- Paleta: https://www.mongodb.com/.
+- Paleta: https://www.mongodb.com/;
+- Tipografia: https://fonts.google.com/.
 
 ## Execução
 

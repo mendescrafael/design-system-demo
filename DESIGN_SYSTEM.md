@@ -331,6 +331,7 @@ Os recursos externos utilizados pela variante devem permanecer centralizados tam
 
 - Ícones: https://lucide.dev/icons/
 - Paleta: https://www.mongodb.com/
+- Tipografia: https://fonts.google.com/
 
 ---
 
