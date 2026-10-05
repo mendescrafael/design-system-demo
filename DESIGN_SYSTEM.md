@@ -122,8 +122,8 @@ A identidade deve utilizar como núcleo as seguintes cores:
 ```text
 Primária:          #131921
 Secundária:        #232f3e
-Acento/CTA:        #ffd814
-Acento de marca:   #ff9900
+Acento complementar:#ffd814
+Marca / botão primário: #ff9900
 Acento secundário: #febd69
 Background:        #f0f2f2
 Surface:           #ffffff
@@ -166,16 +166,16 @@ A proximidade cromática entre `#131921` e `#232f3e` deve ser explorada para con
 
 ---
 
-### Cor de acento / CTA — `#ffd814`
+### Acento complementar / CTA secundário — `#ffd814`
 
-O amarelo deve funcionar como principal cor de ação da interface.
+O amarelo funciona como acento complementar e CTA secundário da interface.
 
-Deve ser reservado para ações ou elementos que precisam atrair atenção e orientar conversão.
+Deve ser reservado para destaques e ações complementares que precisem atrair atenção sem assumir o papel do botão primário.
 
 Exemplos:
 
-- CTA principal;
-- Botão de confirmação;
+- CTA secundário;
+- Estados interativos de destaque;
 - Ações de checkout ou pagamento;
 - Elementos selecionados de alta prioridade;
 - Destaques operacionais importantes.
@@ -184,9 +184,9 @@ O amarelo não deve dominar grandes áreas da interface. Seu impacto depende de 
 
 ---
 
-### Acento de marca — `#ff9900`
+### Marca e botão primário — `#ff9900`
 
-O laranja deve funcionar como acento de marca e elemento de identidade visual.
+O laranja deve funcionar como cor de Marca e como fundo padrão de `Button.primary`, além de atuar como elemento de identidade visual.
 
 Pode ser utilizado em:
 
@@ -195,7 +195,7 @@ Pode ser utilizado em:
 - Ícones de destaque;
 - Marcadores;
 - Elementos de marca;
-- Pontos visuais que precisem de energia sem assumir o papel de CTA principal.
+- Botões primários e ações de maior prioridade.
 
 ---
 
@@ -207,7 +207,7 @@ O tom `#febd69` deve servir como apoio aos acentos quentes, especialmente em est
 
 ### Links — `#2162a1` e `#0c3353`
 
-Links devem utilizar `#2162a1` como cor padrão e `#0c3353` para hover/active, preservando uma affordance convencional e claramente distinta das ações primárias amarelas.
+Links devem utilizar `#2162a1` como cor padrão e `#0c3353` para hover/active, preservando uma affordance convencional e claramente distinta das ações primárias em `#ff9900`.
 
 ---
 
@@ -304,8 +304,8 @@ As cores estruturais de marca permanecem estáveis entre os temas:
 ```text
 Primary       → #131921
 Secondary     → #232f3e
-CTA           → #ffd814
-Brand Orange  → #ff9900
+Accent / CTA complementar → #ffd814
+Brand Orange / Button primary → #ff9900
 Accent Soft   → #febd69
 ```
 
@@ -332,6 +332,26 @@ Exemplo de seletor:
 ```
 
 Cada opção deve expor estado acessível, por exemplo por `aria-pressed`, e possuir `aria-label`/`title` descritivos quando o rótulo textual não estiver visível.
+
+
+#### ThemeSelector — menu suspenso somente com ícones
+
+O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles globais. Sua apresentação é um **menu suspenso compacto somente com ícones**:
+
+- O botão fechado exibe o ícone da preferência atual (`Sun`, `Moon` ou `Monitor`) e o indicador de abertura do menu;
+- O dropdown exibe somente os três ícones, sem os rótulos visuais `Claro`, `Escuro` e `Sistema`;
+- Os nomes das opções devem permanecer disponíveis por `aria-label` e `title`;
+- O gatilho deve expor `aria-haspopup="menu"` e `aria-expanded`;
+- As opções devem usar semântica equivalente a `menuitemradio` com `aria-checked`;
+- O menu deve fechar após seleção, clique fora do componente ou tecla `Escape`;
+- Na ausência de preferência persistida, `Sistema` é o padrão;
+- `Claro` e `Escuro` sobrescrevem a preferência do sistema operacional;
+- `Sistema` deve acompanhar `prefers-color-scheme` em tempo real enquanto permanecer selecionado;
+- A preferência deve continuar persistida em `localStorage` pela chave `design-system-demo-theme`.
+
+#### Seleção no tema escuro
+
+Tabs selecionadas e itens ativos da `Sidebar` devem usar `#ffd814` (`accent`) com texto `#131921` (`primary`). Essa cor de seleção deve permanecer visualmente distinta de `background` e `surface` do tema escuro.
 
 ---
 
@@ -389,7 +409,7 @@ A combinação entre as cores escolhidas apresenta excelente contraste quando ut
 
 Texto branco sobre `#131921` possui contraste aproximado de **17,67:1**, enquanto branco sobre `#232f3e` fica em aproximadamente **13,57:1**; ambas as combinações são adequadas para navegação escura.
 
-O CTA `#ffd814` deve utilizar texto `#0f1111`, combinação com contraste aproximado de **13,61:1**.
+O acento/CTA complementar `#ffd814` deve utilizar texto `#0f1111`, combinação com contraste aproximado de **13,61:1**.
 
 Links `#2162a1` sobre branco possuem contraste aproximado de **6,31:1**; no hover, `#0c3353` aumenta esse contraste para aproximadamente **13,01:1**.
 
