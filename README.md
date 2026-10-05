@@ -13,6 +13,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
+- Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -20,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `opaline-calcite`: `v0.0.4`.
+- Variante de paleta `opaline-calcite`: `v0.0.5`.
 
 ## Origens
 
