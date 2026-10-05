@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon.jsx'
 
 const STORAGE_KEY = 'design-system-demo-theme'
@@ -37,6 +37,8 @@ function applyTheme(preference) {
 
 export function ThemeSelector() {
   const [theme, setTheme] = useState(getStoredTheme)
+  const [open, setOpen] = useState(false)
+  const selectorRef = useRef(null)
 
   useEffect(() => {
     applyTheme(theme)
@@ -56,34 +58,71 @@ export function ThemeSelector() {
     return () => media.removeEventListener('change', handleSystemThemeChange)
   }, [theme])
 
-  return (
-    <div
-      className="inline-flex h-12 shrink-0 items-center gap-1 rounded-full bg-surface p-1 shadow-xs"
-      role="group"
-      aria-label="Tema da interface"
-    >
-      {options.map((option) => {
-        const active = theme === option.id
+  useEffect(() => {
+    if (!open) return undefined
 
-        return (
-          <button
-            key={option.id}
-            type="button"
-            className={`focus-ring inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold transition ${
-              active
-                ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary'
-                : 'text-text-secondary/70 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
-            }`}
-            onClick={() => setTheme(option.id)}
-            aria-pressed={active}
-            aria-label={`Tema ${option.label.toLowerCase()}`}
-            title={`Tema ${option.label.toLowerCase()}`}
-          >
-            <Icon name={option.icon} size={17} />
-            <span className="hidden 2xl:inline">{option.label}</span>
-          </button>
-        )
-      })}
+    const handlePointerDown = (event) => {
+      if (!selectorRef.current?.contains(event.target)) setOpen(false)
+    }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [open])
+
+  const selected = options.find((option) => option.id === theme) ?? options[2]
+
+  return (
+    <div className="relative shrink-0" ref={selectorRef}>
+      <button
+        type="button"
+        className="focus-ring inline-flex h-12 items-center justify-center gap-2 rounded-full bg-surface px-3 text-sm font-semibold text-text-primary shadow-xs transition hover:bg-background"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Tema da interface: ${selected.label.toLowerCase()}`}
+        title={`Tema: ${selected.label.toLowerCase()}`}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <Icon name={selected.icon} size={17} />
+        <span className="hidden 2xl:inline">{selected.label}</span>
+        <Icon name="chevronDown" size={15} className={`text-text-secondary/55 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 min-w-44 rounded-md bg-surface p-1 shadow-lg" role="menu" aria-label="Selecionar tema">
+          {options.map((option) => {
+            const active = theme === option.id
+
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                className={`focus-ring flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-left text-sm font-semibold transition ${
+                  active
+                    ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary'
+                    : 'text-text-secondary/75 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
+                }`}
+                onClick={() => {
+                  setTheme(option.id)
+                  setOpen(false)
+                }}
+              >
+                <Icon name={option.icon} size={17} />
+                <span>{option.label}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
