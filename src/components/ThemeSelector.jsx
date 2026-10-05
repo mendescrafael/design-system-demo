@@ -71,7 +71,7 @@ export function ThemeSelector() {
             type="button"
             className={`focus-ring inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold transition ${
               active
-                ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-white'
+                ? 'bg-primary text-white shadow-xs'
                 : 'text-text-secondary/70 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
             }`}
             onClick={() => setTheme(option.id)}

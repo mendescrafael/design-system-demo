@@ -13,6 +13,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
+- Estados selecionados usam `#212529` (`primary`) em menu, tabs e seletor de tema;
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -20,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `light-steel`: `v0.0.1`.
+- Variante de paleta `light-steel`: `v0.0.2`.
 
 ## Origens
 

@@ -829,7 +829,7 @@ background secundário com baixa opacidade
 referência: hover:bg-secondary/7
 
 Item ativo:
-#343a40 / token secondary
+#212529 / token primary
 
 Texto do item ativo:
 #f8f9fa
@@ -838,7 +838,7 @@ Indicador lateral adicional:
 não utilizar
 ```
 
-A seleção deve ser comunicada pelo próprio fundo secundário do item ativo, sem barra vertical ou marcador redundante.
+A seleção deve ser comunicada pelo próprio fundo primário `#212529` do item ativo, sem barra vertical ou marcador redundante. O mesmo token deve ser usado nos estados selecionados de Tabs e ThemeSelector.
 
 A área de navegação deve suportar crescimento do número de itens. Quando o conteúdo ultrapassar a altura disponível:
 
@@ -1085,6 +1085,7 @@ Um mesmo significado deve possuir sempre a mesma representação.
 
 Exemplos:
 
+- `#212529` / `primary` → estados selecionados de menu, tabs e ThemeSelector;
 - Cinza `#495057` → ação/CTA;
 - Cinza médio `#6c757d` → apoio e destaque secundário;
 - JetBrains Mono → informação técnica;
