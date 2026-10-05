@@ -855,17 +855,23 @@ Deve oferecer:
 
 ### 16.4. Input de data e hora
 
-O componente `DateTimePicker` deve ser apresentado como **campo de formulário**, utilizando `input[type="datetime-local"]` para seleção combinada de data e horário.
+O componente `DateTimePicker` deve ser apresentado como **um único controle visual de formulário**, moderno e compacto, dividido internamente em segmentos de `Data` e `Horário`.
+
+A implementação utiliza controles nativos `input[type="date"]` e `input[type="time"]` dentro da mesma superfície, preservando comportamento nativo e permitindo maior controle visual do conjunto.
 
 Diretrizes:
 
 - Não exibir calendário mensal permanentemente expandido na interface;
-- Utilizar label explícita, borda neutra, ícone de calendário e estados de hover/focus coerentes com os demais inputs;
-- A seleção de data e hora deve ser delegada ao controle nativo do navegador/sistema operacional;
+- Data e horário devem compartilhar a mesma borda externa e o mesmo estado visual de foco;
+- Cada segmento deve possuir ícone, micro-label e valor editável;
+- Utilizar divisor interno discreto entre os segmentos em desktop;
+- Em telas menores, os segmentos podem empilhar mantendo a mesma superfície;
+- Disponibilizar ação rápida `Agora` para preencher data e horário atuais;
+- Utilizar borda neutra, hover com `border-strong` e foco conjunto em `accent`;
 - Deve aceitar `value`, `defaultValue`, `min`, `max` e `onChange`;
-- Deve preservar navegação por teclado e comportamento nativo de acessibilidade;
-- O valor deve seguir o formato esperado por `datetime-local`: `YYYY-MM-DDTHH:mm`;
-- O componente deve permanecer visualmente alinhado ao padrão de `Input` desta variante.
+- `onChange` deve entregar o valor composto no formato `YYYY-MM-DDTHH:mm`;
+- Deve preservar navegação por teclado e comportamento nativo de acessibilidade dos campos `date` e `time`;
+- O componente deve permanecer visualmente alinhado ao padrão de inputs desta variante, sem parecer dois campos independentes.
 
 ### 16.5. Tela de login
 
