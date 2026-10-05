@@ -92,7 +92,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.9`.
+- Variante de paleta `amazon`: `v0.0.11`.
 
 ## Origens
 

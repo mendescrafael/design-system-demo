@@ -68,7 +68,7 @@ export function LoginScreen({ onAuthenticated }) {
         <LoginBrandPanel />
 
         <div className="flex items-center justify-center p-6 sm:p-10">
-          <div className="w-full max-w-md">
+          <div className="min-h-[36rem] w-full max-w-xl rounded-xl bg-surface p-10 shadow-lg sm:p-12 lg:p-14">
             <div className="mb-8">
               <h2 className="font-heading text-3xl font-bold text-text-primary sm:text-4xl">Bem-vindo de volta</h2>
               <p className="mt-3 text-base leading-7 text-text-secondary/65">
