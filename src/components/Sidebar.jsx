@@ -28,8 +28,8 @@ export function Sidebar({ mobileOpen, onClose }) {
           <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary/45">Workspace</div>
           <div className="space-y-1">
             {items.map(([label, icon], index) => (
-              <button key={label} className={`focus-ring relative flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm font-medium transition ${index === 0 ? 'bg-secondary text-white shadow-xs' : 'text-text-secondary/70 hover:bg-secondary/7 hover:text-text-primary'}`}>
-                <Icon name={icon} size={19} className={index === 0 ? 'text-brand-accent' : 'text-text-secondary/50'} />
+              <button key={label} className={`focus-ring relative flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm font-medium transition ${index === 0 ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary' : 'text-text-secondary/70 hover:bg-secondary/7 hover:text-text-primary'}`}>
+                <Icon name={icon} size={19} className={index === 0 ? 'text-brand-accent dark:text-primary' : 'text-text-secondary/50'} />
                 <span className="flex-1">{label}</span>
               </button>
             ))}
