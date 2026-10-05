@@ -91,7 +91,6 @@ export function ThemeSelector() {
         onClick={() => setOpen((current) => !current)}
       >
         <Icon name={selected.icon} size={17} />
-        <span className="hidden 2xl:inline">{selected.label}</span>
         <Icon
           name="chevronDown"
           size={15}
@@ -101,7 +100,7 @@ export function ThemeSelector() {
 
       {open && (
         <div
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 min-w-44 rounded-md bg-surface p-1 shadow-lg"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-14 rounded-md bg-surface p-1 shadow-lg"
           role="menu"
           aria-label="Selecionar tema"
         >
@@ -114,7 +113,9 @@ export function ThemeSelector() {
                 type="button"
                 role="menuitemradio"
                 aria-checked={active}
-                className={`focus-ring flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-left text-sm font-semibold transition ${
+                aria-label={`Tema ${option.label.toLowerCase()}`}
+                title={`Tema: ${option.label.toLowerCase()}`}
+                className={`focus-ring grid h-10 w-full place-items-center rounded-sm transition ${
                   active
                     ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary'
                     : 'text-text-secondary/75 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
@@ -125,7 +126,6 @@ export function ThemeSelector() {
                 }}
               >
                 <Icon name={option.icon} size={17} />
-                <span>{option.label}</span>
               </button>
             )
           })}
