@@ -5,7 +5,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 ## Diretrizes aplicadas
 
 - Paleta Whimsical Serenade: tema claro com `#9381ff`, `#b8b8ff`, `#f8f7ff`, `#f0f2f2` e `#ffffff`; tema escuro com `#0b132b`, `#1c2541` e `#3a506b`;
-- Temas `Claro`, `Escuro` e `Sistema` em menu suspenso, com persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
+- Temas `Claro`, `Escuro` e `Sistema` em menu suspenso somente com ícones, preservando acessibilidade, persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
 - Links: `#3a506b` com hover `#0b132b` no tema claro e `#b8b8ff` com hover `#f8f7ff` no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
@@ -20,7 +20,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `whimsical-serenade`: `v0.0.2`.
+- Variante de paleta `whimsical-serenade`: `v0.0.3`.
 
 ## Origens
 
