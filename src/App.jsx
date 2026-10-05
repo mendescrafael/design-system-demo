@@ -47,21 +47,20 @@ function MetricCard({ metric, index }) {
 
 function TokensPanel() {
   const colors = [
-    ['Primária', '#131921'],
-    ['Secundária', '#232f3e'],
-    ['CTA', '#ffd814'],
-    ['Marca', '#ff9900'],
-    ['Acento suave', '#febd69'],
-    ['Background', '#f0f2f2'],
-    ['Surface', '#ffffff'],
-    ['Link', '#2162a1'],
-    ['Link hover', '#0c3353'],
+    ['Primária', '#3c4044'],
+    ['CTA', '#edbf9b'],
+    ['Marca', '#ff634a'],
+    ['Acento forte', '#fd7b41'],
+    ['Background', '#e7e7e7'],
+    ['Surface', '#f4f4f6'],
+    ['Borda', '#dddcdb'],
+    ['Borda forte', '#d2d2d4'],
   ]
 
   return (
     <div className="grid gap-5 xl:grid-cols-2">
       <Card>
-        <CardHeader eyebrow="Foundation" title="Cores" description="Estrutura escura, superfícies neutras e acentos quentes para ação e marca." />
+        <CardHeader eyebrow="Foundation" title="Cores" description="Estrutura escura, superfícies neutras e acentos coral, laranja e opalinos para ação e marca." />
         <div className="grid gap-3 p-5 sm:grid-cols-2">
           {colors.map(([name, hex]) => (
             <div key={name} className="flex items-center gap-3 rounded-sm bg-background/65 p-3">
@@ -255,9 +254,9 @@ export default function App() {
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.3.0</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.1</span>
             </div>
-            <code className="font-mono">#131921 · #232f3e · #ffd814 · #ff9900 · #f0f2f2</code>
+            <code className="font-mono">#3c4044 · #edbf9b · #ff634a · #fd7b41 · #e7e7e7</code>
           </footer>
         </main>
       </div>

@@ -4,9 +4,9 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 
 ## Diretrizes aplicadas
 
-- Paleta principal: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2` e `#ffffff`;
+- Paleta Opaline Calcite: `#f4f4f6`, `#e7e7e7`, `#d2d2d4`, `#ff634a`, `#dddcdb`, `#fd7b41`, `#edbf9b` e `#3c4044`;
 - Temas `Claro`, `Escuro` e `Sistema`, com persistência da preferência e acompanhamento de `prefers-color-scheme` no modo Sistema;
-- Links: `#2162a1` com hover `#0c3353` no tema claro e acentos quentes no tema escuro;
+- Links: `#3c4044` com hover `#ff634a` no tema claro e `#edbf9b` com hover `#fd7b41` no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão; bordas apenas em exceções semânticas, como `Button` outline;
@@ -16,6 +16,11 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
+
+## Versionamento
+
+- Projeto: `v0.3.0`;
+- Variante de paleta `opaline-calcite`: `v0.0.1`.
 
 ## Execução
 
