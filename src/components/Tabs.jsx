@@ -8,7 +8,7 @@ export function Tabs({ tabs, active, onChange }) {
           role="tab"
           aria-selected={active === tab.id}
           onClick={() => onChange(tab.id)}
-          className={`focus-ring rounded-full px-3.5 py-1.5 text-sm font-medium transition ${active === tab.id ? 'bg-primary text-white shadow-xs' : 'text-text-secondary/75 hover:bg-background hover:text-text-primary'}`}
+          className={`focus-ring rounded-full px-3.5 py-1.5 text-sm font-medium transition ${active === tab.id ? 'bg-primary text-white shadow-xs dark:bg-accent dark:text-white' : 'text-text-secondary/75 hover:bg-background hover:text-text-primary'}`}
         >
           {tab.label}
         </button>
