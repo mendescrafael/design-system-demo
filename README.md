@@ -21,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `summer-ocean-breeze`: `v0.0.4`.
+- Variante de paleta `summer-ocean-breeze`: `v0.0.5`.
 
 ## Origens
 
