@@ -20,7 +20,12 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `opaline-calcite`: `v0.0.1`.
+- Variante de paleta `opaline-calcite`: `v0.0.2`.
+
+## Origens
+
+- Ícones: https://lucide.dev/icons/;
+- Paleta: https://www.figma.com/resource-library/website-color-schemes/#color-scheme-44-opaline.
 
 ## Execução
 

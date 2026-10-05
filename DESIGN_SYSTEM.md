@@ -213,6 +213,15 @@ A acessibilidade permanece requisito estrutural do Design System.
 
 ---
 
+### Origens da variante
+
+Os recursos externos utilizados pela variante devem permanecer centralizados também na aba `Origens` do demo.
+
+- Ícones: https://lucide.dev/icons/
+- Paleta: https://www.figma.com/resource-library/website-color-schemes/#color-scheme-44-opaline
+
+---
+
 ## 5. Sistema tipográfico
 
 A identidade utiliza três famílias tipográficas com responsabilidades distintas.
