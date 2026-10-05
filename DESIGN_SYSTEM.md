@@ -63,7 +63,7 @@ Exemplo conceitual:
     --color-background: #fafafa;
     --color-surface: #ffffff;
     --color-link: #023430;
-    --color-link-hover: #001e2b;
+    --color-link-hover: #00d95b;
 
     --font-heading: "Montserrat", sans-serif;
     --font-body: "Inter", sans-serif;
@@ -193,7 +193,7 @@ No tema claro:
 
 ```text
 Link:       #023430
-Link hover: #001e2b
+Link hover: #00d95b
 ```
 
 No tema escuro:
@@ -203,7 +203,7 @@ Link:       #00ed64
 Link hover: #001e2b
 ```
 
-Em todos os temas, links não devem receber `underline` em hover. O hover deve usar a cor `primary` (`#001e2b`).
+Em todos os temas, links não devem receber `underline` em hover. O hover deve usar a cor CTA hover `#00d95b` (`accent-soft`).
 
 ### 2.2. Temas claro, escuro e sistema
 
@@ -221,7 +221,7 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
     --color-text-secondary: #4c5c59;
     --color-text-muted: #72807d;
     --color-link: #023430;
-    --color-link-hover: #001e2b;
+    --color-link-hover: #00d95b;
 }
 
 /* Tema escuro */
@@ -232,7 +232,7 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
     --color-text-secondary: #d9dfd5;
     --color-text-muted: #bcc7c2;
     --color-link: #00ed64;
-    --color-link-hover: #001e2b;
+    --color-link-hover: #00d95b;
 
     --color-border: rgb(188 199 194 / 0.20);
     --color-border-soft: rgb(188 199 194 / 0.12);
@@ -279,7 +279,7 @@ Tabs selecionadas e itens ativos da `Sidebar` devem usar `#00ed64` (`accent`) co
     --color-text-secondary: #4c5c59;
     --color-text-muted: #72807d;
     --color-link: #023430;
-    --color-link-hover: #001e2b;
+    --color-link-hover: #00d95b;
     --color-border: #d9dfd5;
     --color-border-soft: #e8ece5;
     --color-border-strong: #bcc7c2;
@@ -301,7 +301,7 @@ Cores semânticas de sucesso, atenção, erro e informação continuam independe
 #00ed64 sobre #001e2b  → aproximadamente 10,89:1
 ```
 
-O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430`; no tema escuro, usam `#00ed64`. Em ambos os casos, o hover migra para `primary` (`#001e2b`) e não utiliza underline.
+O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430`; no tema escuro, usam `#00ed64`. Em ambos os casos, o hover usa CTA hover `#00d95b` (`accent-soft`) e não utiliza underline.
 
 A acessibilidade permanece requisito estrutural do Design System.
 
@@ -1386,7 +1386,7 @@ Exemplo inicial:
 
     /* Links */
     --color-link: #023430;
-    --color-link-hover: #001e2b;
+    --color-link-hover: #00d95b;
 
     /* Borders */
     --color-border: #d9dfd5;

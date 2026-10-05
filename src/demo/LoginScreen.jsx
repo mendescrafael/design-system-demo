@@ -102,7 +102,7 @@ export function LoginScreen({ onAuthenticated }) {
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <Toggle label="Manter conectado" defaultChecked size="lg" />
-                <button type="button" className="text-left text-sm font-semibold text-link transition hover:text-primary">
+                <button type="button" className="text-left text-sm font-semibold text-link transition hover:text-link-hover">
                   Esqueci minha senha
                 </button>
               </div>
