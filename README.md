@@ -62,6 +62,8 @@ Arquivos em `src/demo/` demonstram composição e integração, mas não fazem p
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão, com exceção de inputs e controles de formulário desta variante, que usam borda neutra explícita;
+- Todos os inputs visíveis usam formato `pill` (`radius-full`);
+- Links não utilizam underline em hover e mudam para a cor `primary`;
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
@@ -80,7 +82,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.21`.
+- Variante de paleta `mongodb`: `v0.0.22`.
 
 ## Origens
 

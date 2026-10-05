@@ -190,7 +190,7 @@ export function DateTimePicker({
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
-          className="focus-ring h-10 w-full cursor-pointer rounded-sm border border-border bg-surface px-3 pr-11 text-sm text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 hover:border-border-strong focus:border-accent"
+          className="focus-ring h-10 w-full cursor-pointer rounded-full border border-border bg-surface px-3 pr-11 text-sm text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 hover:border-border-strong focus:border-accent"
         />
         <button
           type="button"
@@ -287,7 +287,7 @@ export function DateTimePicker({
                   type="time"
                   value={time}
                   onChange={selectTime}
-                  className="datetime-time-input mt-0.5 w-full bg-transparent text-sm font-semibold text-text-primary outline-none"
+                  className="datetime-time-input mt-0.5 w-full rounded-full bg-transparent text-sm font-semibold text-text-primary outline-none"
                 />
               </span>
             </label>

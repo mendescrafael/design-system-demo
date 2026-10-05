@@ -200,8 +200,10 @@ No tema escuro:
 
 ```text
 Link:       #00ed64
-Link hover: #00d95b
+Link hover: #001e2b
 ```
+
+Em todos os temas, links não devem receber `underline` em hover. O hover deve usar a cor `primary` (`#001e2b`).
 
 ### 2.2. Temas claro, escuro e sistema
 
@@ -230,7 +232,7 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
     --color-text-secondary: #d9dfd5;
     --color-text-muted: #bcc7c2;
     --color-link: #00ed64;
-    --color-link-hover: #00d95b;
+    --color-link-hover: #001e2b;
 
     --color-border: rgb(188 199 194 / 0.20);
     --color-border-soft: rgb(188 199 194 / 0.12);
@@ -299,7 +301,7 @@ Cores semânticas de sucesso, atenção, erro e informação continuam independe
 #00ed64 sobre #001e2b  → aproximadamente 10,89:1
 ```
 
-O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430` e migram para `#001e2b` no hover; no escuro, usam `#00ed64` e `#00d95b`.
+O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430`; no tema escuro, usam `#00ed64`. Em ambos os casos, o hover migra para `primary` (`#001e2b`) e não utiliza underline.
 
 A acessibilidade permanece requisito estrutural do Design System.
 
@@ -776,7 +778,7 @@ Características:
 
 - Fundo branco;
 - Borda de `1px` por padrão usando `border` (`#d9dfd5` no tema claro), com reforço visual em hover, focus e erro;
-- Radius visivelmente arredondado, preferencialmente `12px` ou superior;
+- Formato `pill` obrigatório, usando `radius-full / 9999px`;
 - Tipografia Inter;
 - Boa área clicável;
 - Estados claros de focus, erro e disabled;
@@ -799,7 +801,7 @@ Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma de
 
 ### 16.1. Barras de busca e controles semelhantes
 
-Barras de busca, filtros compactos e controles equivalentes de consulta devem preferir formato `pill`, reforçando a linguagem geométrica da plataforma.
+Todos os inputs visíveis da variante devem utilizar formato `pill`, incluindo campos de login, busca, texto, data/hora e demais entradas equivalentes. Barras de busca, filtros compactos e controles de consulta seguem a mesma regra.
 
 Referência:
 
@@ -828,7 +830,7 @@ Exemplo conceitual:
 
 Quando houver texto digitado, a barra de busca deve disponibilizar uma ação de limpeza alinhada à direita com ícone `X` do Lucide. Essa ação deve limpar o valor sem prejudicar a continuidade da interação; quando apropriado, o foco deve permanecer no campo.
 
-O formato `pill` pode ser reutilizado em componentes semanticamente semelhantes, como filtros rápidos, seletores compactos, chips de consulta e controles de pesquisa.
+O formato `pill` é obrigatório para inputs visíveis e pode ser reutilizado em componentes semanticamente semelhantes, como filtros rápidos, seletores compactos, chips de consulta e controles de pesquisa. Inputs técnicos invisíveis, como `input[type="file"]` com `sr-only`, não possuem impacto visual, mas devem permanecer compatíveis com o mesmo contrato quando estilizados.
 
 
 ### 16.2. Toggle
@@ -1343,7 +1345,7 @@ Exemplos:
 - Focus ring / outline acessível → indicador de interação, não borda decorativa;
 - Radius alto / pill → linguagem geométrica preferencial;
 - Ghost → hover/ações discretas sem criar superfície sólida concorrente;
-- Busca e filtros compactos → formato pill quando ergonomicamente adequado;
+- Inputs, busca e filtros compactos → formato pill obrigatório;
 - Toast → feedback transitório semântico de sucesso, informação, aviso e erro;
 - ThemeSelector → escolha global entre claro, escuro e sistema;
 - Tema escuro → reutilização dos mesmos tokens de marca com surfaces e textos semanticamente invertidos;
@@ -1492,7 +1494,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `className` | `Icon`, `Intl` | `<DateTimePicker onChange={setDateTime} />` |
 | `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
-| `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `pill`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
+| `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
 | `Modal` | `src/components/Modal.jsx` | Overlay/modal da demo | `open`, `onClose` | `Button`, `Icon` | `<Modal open={open} onClose={close} />` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
 | `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral do shell | `mobileOpen`, `onClose` | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
@@ -1560,7 +1562,7 @@ JetBrains Mono
 
 A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

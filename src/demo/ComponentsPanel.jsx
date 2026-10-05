@@ -45,9 +45,9 @@ export function ComponentsPanel({ onOpenModal, onToast }) {
         </Card>
 
         <Card>
-          <CardHeader eyebrow="Forms" title="Inputs" description="Campos com borda neutra por padrão, superfície clara e ring de foco em verde." />
+          <CardHeader eyebrow="Forms" title="Inputs" description="Campos em formato pill, com borda neutra, superfície clara e ring de foco em verde." />
           <div className="grid gap-4 p-5 sm:grid-cols-2">
-            <Input label="Pesquisar" icon="search" clearable pill placeholder="Buscar cliente..." />
+            <Input label="Pesquisar" icon="search" clearable placeholder="Buscar cliente..." />
             <Input label="E-mail" placeholder="nome@empresa.com" hint="Usado para notificações da conta." />
             <Input className="sm:col-span-2" label="Identificador técnico" defaultValue="acc_01J8N7M2Q4" />
           </div>

@@ -143,6 +143,15 @@ input {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
 ::selection {
   background: rgb(0 237 100 / 0.28);
   color: var(--color-text-primary);
@@ -170,7 +179,7 @@ input {
   --color-text-muted: #bcc7c2;
 
   --color-link: #00ed64;
-  --color-link-hover: #00d95b;
+  --color-link-hover: #001e2b;
 
   --color-border: rgb(188 199 194 / 0.20);
   --color-border-soft: rgb(188 199 194 / 0.12);

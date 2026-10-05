@@ -23,7 +23,7 @@ export function OriginsPanel() {
         {origins.map((origin) => (
           <a
             key={origin.url}
-            className="focus-ring group rounded-md bg-background/65 p-4 shadow-xs transition hover:bg-background"
+            className="focus-ring group rounded-md bg-background/65 p-4 no-underline shadow-xs transition hover:bg-background hover:text-primary"
             href={origin.url}
             target="_blank"
             rel="noreferrer"
@@ -31,7 +31,7 @@ export function OriginsPanel() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{origin.type}</div>
-                <div className="mt-1 text-sm font-semibold text-link transition group-hover:text-link-hover group-hover:underline">{origin.name}</div>
+                <div className="mt-1 text-sm font-semibold text-link transition group-hover:text-primary">{origin.name}</div>
                 <p className="mt-2 text-xs leading-5 text-text-secondary/65">{origin.description}</p>
               </div>
               <Icon name="chevron" size={16} className="mt-1 shrink-0 text-text-secondary/45" />

@@ -140,7 +140,7 @@ export function ImageUpload({
         type="file"
         accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
         multiple
-        className="sr-only"
+        className="sr-only rounded-full"
         onChange={(event) => addFiles(event.target.files)}
         aria-label="Selecionar imagens"
       />

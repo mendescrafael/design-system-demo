@@ -36,7 +36,7 @@ export function Slider({
         step={step}
         value={currentValue}
         onChange={handleChange}
-        className="focus-ring h-2 w-full cursor-pointer accent-accent"
+        className="focus-ring h-2 w-full cursor-pointer rounded-full accent-accent"
       />
       <span className="mt-2 flex justify-between font-mono text-[11px] text-text-secondary/50">
         <span>{min}{suffix}</span>

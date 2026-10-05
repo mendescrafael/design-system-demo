@@ -7,7 +7,7 @@ export function Breadcrumbs() {
         <li>
           <a
             href="#"
-            className="focus-ring inline-flex h-9 items-center gap-2 rounded-full bg-surface px-3 text-xs font-semibold text-text-secondary/75 shadow-xs transition hover:text-text-primary"
+            className="focus-ring inline-flex h-9 items-center gap-2 rounded-full bg-surface px-3 text-xs font-semibold text-text-secondary/75 shadow-xs transition hover:text-primary"
           >
             <Icon name="home" size={15} />
             Workspace
