@@ -4,9 +4,9 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 
 ## Diretrizes aplicadas
 
-- Paleta principal: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2` e `#ffffff`;
+- Variante Uber: preto `#000000`, branco `#ffffff`, neutros `#333333`, `#545454`, `#6b6b6b`, `#b3b3b3`, `#f7f7f7` e azul funcional `#276ef1`;
 - Temas `Claro`, `Escuro` e `Sistema`, com persistência da preferência e acompanhamento de `prefers-color-scheme` no modo Sistema;
-- Links: `#2162a1` com hover `#0c3353` no tema claro e acentos quentes no tema escuro;
+- Links: preto com hover `#333333` no tema claro; branco com hover cinza no tema escuro; `#276ef1` fica reservado a foco e estados funcionais;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão; bordas apenas em exceções semânticas, como `Button` outline;
@@ -16,6 +16,17 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
+
+## Versionamento
+
+- Projeto: `v0.3.0`;
+- Variante de paleta `uber`: `v0.0.1`.
+
+## Origens
+
+- Ícones: https://lucide.dev/icons/;
+- Uber Brasil: https://www.uber.com/br/pt-br/;
+- Uber Base: https://base.uber.com/.
 
 ## Execução
 
