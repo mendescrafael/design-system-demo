@@ -178,6 +178,26 @@ O acento principal permanece deliberadamente neutro. CTAs com esse fundo devem u
 
 O modo `Sistema` continua acompanhando `prefers-color-scheme`.
 
+
+#### ThemeSelector — menu suspenso somente com ícones
+
+O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles globais. Sua apresentação é um **menu suspenso compacto somente com ícones**:
+
+- O botão fechado exibe o ícone da preferência atual (`Sun`, `Moon` ou `Monitor`) e o indicador de abertura do menu;
+- O dropdown exibe somente os três ícones, sem os rótulos visuais `Claro`, `Escuro` e `Sistema`;
+- Os nomes das opções devem permanecer disponíveis por `aria-label` e `title`;
+- O gatilho deve expor `aria-haspopup="menu"` e `aria-expanded`;
+- As opções devem usar semântica equivalente a `menuitemradio` com `aria-checked`;
+- O menu deve fechar após seleção, clique fora do componente ou tecla `Escape`;
+- Na ausência de preferência persistida, `Sistema` é o padrão;
+- `Claro` e `Escuro` sobrescrevem a preferência do sistema operacional;
+- `Sistema` deve acompanhar `prefers-color-scheme` em tempo real enquanto permanecer selecionado;
+- A preferência deve continuar persistida em `localStorage` pela chave `design-system-demo-theme`.
+
+#### Estados selecionados por tema
+
+No tema claro, tabs selecionadas, itens ativos da `Sidebar` e a opção ativa do seletor usam `#212529` (`primary`) com texto branco. No tema escuro, tabs selecionadas e itens ativos da `Sidebar` usam `#495057` (`accent`) com texto branco, evitando colisão com o background `#212529` e a surface `#343a40`.
+
 ---
 
 ## 3. Paleta funcional
@@ -838,7 +858,7 @@ Indicador lateral adicional:
 não utilizar
 ```
 
-A seleção deve ser comunicada pelo próprio fundo primário `#212529` do item ativo, sem barra vertical ou marcador redundante. O mesmo token deve ser usado nos estados selecionados de Tabs e ThemeSelector.
+No tema claro, a seleção deve ser comunicada pelo fundo primário `#212529`, sem barra vertical ou marcador redundante. No tema escuro, tabs e itens ativos da Sidebar usam `#495057` para manter contraste com `#212529`/`#343a40`; o ThemeSelector preserva sua própria indicação de opção ativa.
 
 A área de navegação deve suportar crescimento do número de itens. Quando o conteúdo ultrapassar a altura disponível:
 
