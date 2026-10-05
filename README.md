@@ -5,7 +5,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 ## Diretrizes aplicadas
 
 - Paleta Summer Ocean Breeze: `#e63946`, `#f1faee`, `#ffffff`, `#a8dadc`, `#457b9d` e `#1d3557`;
-- Temas `Claro`, `Escuro` e `Sistema`, com persistência da preferência e acompanhamento de `prefers-color-scheme` no modo Sistema;
+- Temas `Claro`, `Escuro` e `Sistema` em menu suspenso, com persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
 - Links: `#457b9d` com hover `#1d3557` no tema claro e `#a8dadc` com hover `#f1faee` no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
@@ -20,7 +20,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `summer-ocean-breeze`: `v0.0.1`.
+- Variante de paleta `summer-ocean-breeze`: `v0.0.2`.
 
 ## Origens
 
