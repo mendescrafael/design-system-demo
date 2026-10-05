@@ -5,6 +5,33 @@
  */
 
 const iconNodes = {
+  imagePlus: [
+    ['path', { d: 'M16 5h6' }],
+    ['path', { d: 'M19 2v6' }],
+    ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
+    ['path', { d: 'm6 15-1.086-1.086a2 2 0 0 0-2.828 0L2 14' }],
+    ['rect', { width: 18, height: 18, x: 2, y: 4, rx: 2 }],
+    ['circle', { cx: 8.5, cy: 9.5, r: 1.5 }],
+  ],
+  calendar: [
+    ['path', { d: 'M8 2v4' }],
+    ['path', { d: 'M16 2v4' }],
+    ['rect', { width: 18, height: 18, x: 3, y: 4, rx: 2 }],
+    ['path', { d: 'M3 10h18' }],
+  ],
+  clock: [
+    ['circle', { cx: 12, cy: 12, r: 10 }],
+    ['polyline', { points: '12 6 12 12 16 14' }],
+  ],
+  lock: [
+    ['rect', { width: 18, height: 11, x: 3, y: 11, rx: 2, ry: 2 }],
+    ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }],
+  ],
+  logIn: [
+    ['path', { d: 'm10 17 5-5-5-5' }],
+    ['path', { d: 'M15 12H3' }],
+    ['path', { d: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4' }],
+  ],
   home: [
     ['path', { d: 'm3 11 9-8 9 8' }],
     ['path', { d: 'M5 10v10h14V10' }],
@@ -103,6 +130,14 @@ const iconNodes = {
     ['path', { d: 'M4 12h16' }],
     ['path', { d: 'M4 6h16' }],
     ['path', { d: 'M4 18h16' }],
+  ],
+  moveLeft: [
+    ['path', { d: 'M6 8 2 12l4 4' }],
+    ['path', { d: 'M2 12h20' }],
+  ],
+  moveRight: [
+    ['path', { d: 'm18 8 4 4-4 4' }],
+    ['path', { d: 'M2 12h20' }],
   ],
   arrowUp: [
     ['path', { d: 'm18 15-6-6-6 6' }],

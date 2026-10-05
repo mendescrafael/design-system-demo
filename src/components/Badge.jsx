@@ -5,7 +5,7 @@ export function Badge({ tone = 'neutral', children }) {
     danger: 'bg-red-50 text-red-700 before:bg-red-500 dark:bg-red-500/15 dark:text-red-300',
     info: 'bg-sky-50 text-sky-700 before:bg-sky-500 dark:bg-sky-500/15 dark:text-sky-300',
     neutral: 'bg-background text-text-secondary/75 before:bg-secondary/45',
-    accent: 'bg-accent/35 text-primary before:bg-brand-orange',
+    accent: 'bg-accent/35 text-primary before:bg-brand-accent',
   }
 
   return <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold before:h-1.5 before:w-1.5 before:rounded-full ${tones[tone]}`}>{children}</span>

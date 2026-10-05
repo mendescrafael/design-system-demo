@@ -6,7 +6,7 @@
   --color-primary: #131921;
   --color-secondary: #232f3e;
   --color-accent: #ffd814;
-  --color-brand-orange: #ff9900;
+  --color-brand-accent: #ff9900;
   --color-accent-soft: #febd69;
 
   /* Surfaces */
@@ -143,6 +143,15 @@ input {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration: none;
+}
+
 ::selection {
   background: rgb(255 216 20 / 0.48);
   color: var(--color-text-primary);
@@ -194,4 +203,22 @@ input {
 [data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
   background: rgb(230 230 230 / 0.42);
   background-clip: content-box;
+}
+
+
+/* DateTimePicker: hide the browser-native time indicator; the component already provides its own clock icon. */
+.datetime-time-input {
+  appearance: textfield;
+  -webkit-appearance: textfield;
+}
+
+.datetime-time-input::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.datetime-time-input::-webkit-clear-button,
+.datetime-time-input::-webkit-inner-spin-button {
+  display: none;
+  -webkit-appearance: none;
 }
