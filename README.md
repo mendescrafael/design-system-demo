@@ -14,7 +14,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
 - Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
-- Toggle, Slider e input composto moderno para seleção de data/hora, com segmentos nativos `date` e `time` e ação rápida `Agora`;
+- Toggle, Slider e input compacto de data/hora com popover de calendário customizado, horário, formato `pt-BR` e fuso `America/Fortaleza`;
 - O thumb do Toggle desativado permanece visível por borda e sombra, inclusive em superfícies claras;
 - Tela de login em tela cheia (`100dvh × 100%`) como porta de entrada obrigatória da demo, com escala tipográfica ampliada; após autenticação com `demo` / `demo`, a aplicação é exibida;
 - Toasts semânticos para sucesso, informação, aviso e erro.
@@ -24,7 +24,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.13`.
+- Variante de paleta `mongodb`: `v0.0.14`.
 
 ## Origens
 

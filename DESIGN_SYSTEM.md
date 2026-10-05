@@ -855,23 +855,31 @@ Deve oferecer:
 
 ### 16.4. Input de data e hora
 
-O componente `DateTimePicker` deve ser apresentado como **um único controle visual de formulário**, moderno e compacto, dividido internamente em segmentos de `Data` e `Horário`.
+O componente `DateTimePicker` deve manter a aparência de **input compacto** e abrir um **popover customizado de calendário** ao acionar o ícone de calendário ou o próprio campo.
 
-A implementação utiliza controles nativos `input[type="date"]` e `input[type="time"]` dentro da mesma superfície, preservando comportamento nativo e permitindo maior controle visual do conjunto.
+O popover deve seguir uma composição moderna semelhante a um date picker dedicado, evitando a aparência padrão do seletor nativo do navegador.
 
 Diretrizes:
 
-- Não exibir calendário mensal permanentemente expandido na interface;
-- Data e horário devem compartilhar a mesma borda externa e o mesmo estado visual de foco;
-- Cada segmento deve possuir ícone, micro-label e valor editável;
-- Utilizar divisor interno discreto entre os segmentos em desktop;
-- Em telas menores, os segmentos podem empilhar mantendo a mesma superfície;
-- Disponibilizar ação rápida `Agora` para preencher data e horário atuais;
-- Utilizar borda neutra, hover com `border-strong` e foco conjunto em `accent`;
-- Deve aceitar `value`, `defaultValue`, `min`, `max` e `onChange`;
-- `onChange` deve entregar o valor composto no formato `YYYY-MM-DDTHH:mm`;
-- Deve preservar navegação por teclado e comportamento nativo de acessibilidade dos campos `date` e `time`;
-- O componente deve permanecer visualmente alinhado ao padrão de inputs desta variante, sem parecer dois campos independentes.
+- Campo fechado com label, borda neutra, valor formatado e ícone de calendário à direita;
+- Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
+- Locale de apresentação: `pt-BR`;
+- Fuso de referência obrigatório: `America/Fortaleza` (UTC−03:00);
+- O cálculo de `Hoje` e do horário atual deve usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
+- Popover com cabeçalho de mês/ano em português e navegação por mês anterior/próximo;
+- Grade de sete colunas com dias da semana em português;
+- Dias de meses adjacentes podem permanecer visíveis com contraste reduzido;
+- Dia selecionado usa `accent`; o dia atual deve permanecer identificável quando não selecionado;
+- Respeitar limites `min` e `max`, desabilitando datas fora do intervalo;
+- Incluir seletor de horário em formato de 24 horas dentro do próprio popover;
+- Exibir ações `Hoje` e `Limpar` na base do popover;
+- `Hoje` deve utilizar a data e o horário atuais em `America/Fortaleza`;
+- `Limpar` remove data e horário;
+- O popover deve fechar por clique externo ou tecla `Escape`;
+- O gatilho deve usar `aria-haspopup="dialog"` e `aria-expanded`;
+- O popover deve usar semântica `role="dialog"`;
+- O valor emitido por `onChange` deve permanecer no formato técnico `YYYY-MM-DDTHH:mm`;
+- Não utilizar o popup visual nativo de `datetime-local`, pois o calendário expandido faz parte do próprio Design System.
 
 ### 16.5. Tela de login
 
