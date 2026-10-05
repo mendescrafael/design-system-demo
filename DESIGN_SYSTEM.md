@@ -872,6 +872,7 @@ Diretrizes:
 - Dia selecionado usa `accent`; o dia atual deve permanecer identificável quando não selecionado;
 - Respeitar limites `min` e `max`, desabilitando datas fora do intervalo;
 - Incluir seletor de horário em formato de 24 horas dentro do próprio popover;
+- O indicador nativo do navegador no `input[type="time"]` deve permanecer oculto; a interface deve exibir somente o ícone de relógio controlado pelo próprio `DateTimePicker`;
 - Exibir ações `Agora` e `Limpar` na base do popover;
 - `Agora` deve definir simultaneamente a data atual e o horário atual calculados em `America/Fortaleza`;
 - `Limpar` remove data e horário;

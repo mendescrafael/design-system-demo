@@ -287,7 +287,7 @@ export function DateTimePicker({
                   type="time"
                   value={time}
                   onChange={selectTime}
-                  className="mt-0.5 w-full bg-transparent text-sm font-semibold text-text-primary outline-none"
+                  className="datetime-time-input mt-0.5 w-full bg-transparent text-sm font-semibold text-text-primary outline-none"
                 />
               </span>
             </label>
