@@ -10,20 +10,20 @@ function LoginBrandPanel() {
       <div className="flex items-center gap-3">
         <div className="grid h-10 w-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-primary">N</div>
         <div>
-          <div className="font-heading text-sm font-bold">NexaCloud</div>
-          <div className="text-xs text-white/45">Control Center</div>
+          <div className="font-heading text-base font-bold">NexaCloud</div>
+          <div className="text-sm text-white/45">Control Center</div>
         </div>
       </div>
 
       <div className="my-auto py-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-xs font-semibold text-white/70">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-sm font-semibold text-white/70">
           <span className="h-2 w-2 rounded-full bg-accent" />
           Ambiente demonstrativo
         </div>
-        <h2 className="max-w-lg font-heading text-3xl font-bold leading-tight sm:text-4xl">
+        <h2 className="max-w-lg font-heading text-4xl font-bold leading-tight sm:text-5xl">
           Operações com clareza, do acesso ao resultado.
         </h2>
-        <p className="mt-4 max-w-md text-sm leading-6 text-white/58">
+        <p className="mt-4 max-w-lg text-base leading-7 text-white/58">
           Uma entrada simples e segura para uma interface operacional de alta densidade, sem ruído visual.
         </p>
 
@@ -33,7 +33,7 @@ function LoginBrandPanel() {
             'Controles acessíveis e navegação por teclado',
             'Sessão demonstrativa isolada do backend',
           ].map((item) => (
-            <div key={item} className="flex items-center gap-3 text-sm text-white/75">
+            <div key={item} className="flex items-center gap-3 text-base text-white/75">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent">
                 <Icon name="check" size={14} />
               </span>
@@ -43,7 +43,7 @@ function LoginBrandPanel() {
         </div>
       </div>
 
-      <div className="text-xs text-white/35">Design System Demo · variante MongoDB</div>
+      <div className="text-sm text-white/35">Design System Demo · variante MongoDB</div>
     </div>
   )
 }
@@ -73,8 +73,8 @@ export function LoginScreen({ onAuthenticated }) {
         <div className="flex items-center justify-center p-6 sm:p-10">
           <div className="w-full max-w-md">
             <div className="mb-8">
-              <h2 className="font-heading text-2xl font-bold text-text-primary">Bem-vindo de volta</h2>
-              <p className="mt-2 text-sm leading-6 text-text-secondary/65">
+              <h2 className="font-heading text-3xl font-bold text-text-primary sm:text-4xl">Bem-vindo de volta</h2>
+              <p className="mt-3 text-base leading-7 text-text-secondary/65">
                 Entre com suas credenciais para acessar o ambiente demonstrativo.
               </p>
             </div>
@@ -88,6 +88,7 @@ export function LoginScreen({ onAuthenticated }) {
                 autoComplete="username"
                 placeholder="Digite seu usuário"
                 icon="users"
+                size="lg"
               />
               <Input
                 id="login-password"
@@ -99,16 +100,17 @@ export function LoginScreen({ onAuthenticated }) {
                 placeholder="Digite sua senha"
                 icon="lock"
                 error={error}
+                size="lg"
               />
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <Toggle label="Manter conectado" defaultChecked />
-                <button type="button" className="text-left text-xs font-semibold text-link hover:text-link-hover hover:underline">
+                <Toggle label="Manter conectado" defaultChecked size="lg" />
+                <button type="button" className="text-left text-sm font-semibold text-link hover:text-link-hover hover:underline">
                   Esqueci minha senha
                 </button>
               </div>
 
-              <Button className="w-full" type="submit">
+              <Button className="w-full text-base" type="submit">
                 <Icon name="logIn" size={17} />
                 Entrar
               </Button>

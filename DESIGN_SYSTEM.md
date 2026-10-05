@@ -834,7 +834,9 @@ Regras:
 - Usar `role="switch"` e `aria-checked`;
 - Área clicável deve incluir controle e rótulo;
 - Estado ativo utiliza `#00ed64` / `accent`;
-- Estado inativo utiliza superfície neutra e borda explícita;
+- Estado inativo utiliza trilha neutra e borda explícita;
+- No estado desativado, o thumb deve permanecer claramente visível, usando `surface`, borda `border-strong` e sombra discreta; não deve se confundir com a trilha;
+- No tema escuro, o thumb inativo deve manter borda clara translúcida suficiente para preservar sua forma;
 - Deve oferecer estados `hover`, `focus` e `disabled`;
 - Rótulo e descrição devem permanecer independentes da geometria do switch.
 
@@ -877,6 +879,8 @@ Estrutura visual:
 - Em telas menores, as áreas podem empilhar verticalmente preservando a rolagem natural;
 - Área institucional escura usando `primary`;
 - Formulário em `surface`;
+- A tela de login utiliza uma escala tipográfica maior do que a interface operacional: headings, textos auxiliares, labels, inputs, toggle, link auxiliar e CTA devem priorizar legibilidade e presença visual sem alterar a escala do restante da aplicação;
+- `Input` e `Toggle` podem expor uma variante de tamanho maior (`size="lg"`) especificamente para esse contexto;
 - Inputs com borda explícita;
 - CTA principal em `accent`;
 - Mensagem de erro persistente junto ao campo de senha;

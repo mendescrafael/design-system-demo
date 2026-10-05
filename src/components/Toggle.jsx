@@ -7,11 +7,14 @@ export function Toggle({
   defaultChecked = false,
   onChange,
   disabled = false,
+  size = 'md',
   className = '',
 }) {
   const [internalChecked, setInternalChecked] = useState(defaultChecked)
   const controlled = checked !== undefined
   const active = controlled ? checked : internalChecked
+  const labelSizeClass = size === 'lg' ? 'text-base' : 'text-sm'
+  const descriptionSizeClass = size === 'lg' ? 'text-sm' : 'text-xs'
 
   const handleToggle = () => {
     if (disabled) return
@@ -34,20 +37,20 @@ export function Toggle({
         className={`relative inline-flex h-7 w-12 shrink-0 rounded-full border transition-colors ${
           active
             ? 'border-accent bg-accent'
-            : 'border-border-strong bg-background dark:bg-white/10'
+            : 'border-border-strong bg-border-soft dark:bg-white/10'
         }`}
       >
         <span
           className={`absolute top-1 h-5 w-5 rounded-full shadow-xs transition-transform ${
             active
               ? 'translate-x-6 bg-primary'
-              : 'translate-x-1 bg-surface'
+              : 'translate-x-1 border border-border-strong bg-surface shadow-sm dark:border-white/30'
           }`}
         />
       </span>
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-text-primary">{label}</span>
-        {description && <span className="mt-0.5 block text-xs leading-5 text-text-secondary/60">{description}</span>}
+        <span className={`block ${labelSizeClass} font-semibold text-text-primary`}>{label}</span>
+        {description && <span className={`mt-0.5 block ${descriptionSizeClass} leading-5 text-text-secondary/60`}>{description}</span>}
       </span>
     </button>
   )
