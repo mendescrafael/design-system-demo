@@ -867,7 +867,7 @@ Diretrizes:
 
 ### 16.5. Tela de login
 
-A variante `mongodb` inclui uma tela de login demonstrativa moderna, implementada por `LoginScreen`.
+A variante `mongodb` utiliza `LoginScreen` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
 
 Estrutura visual:
 
@@ -877,15 +877,20 @@ Estrutura visual:
 - Inputs com borda explícita;
 - CTA principal em `accent`;
 - Mensagem de erro persistente junto ao campo de senha;
-- Estado autenticado com feedback visual claro;
-- Integração com `Toggle` para a opção de manter a sessão.
+- Integração com `Toggle` para a opção de manter a sessão;
+- O formulário não deve exibir um bloco com as credenciais demonstrativas;
+- Não utilizar badge textual `Acesso seguro` acima do título do formulário;
+- Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
+- O login não deve existir como aba dentro da aplicação autenticada.
 
-Credenciais da demonstração:
+Credenciais internas da demonstração:
 
 ```text
 Usuário: demo
 Senha:   demo
 ```
+
+As credenciais são conhecidas para teste, mas **não devem ser exibidas visualmente na própria tela de login**.
 
 Essas credenciais pertencem **somente ao demo visual**. Elas não representam política de autenticação, armazenamento de senha, sessão ou segurança de uma aplicação de produção.
 
@@ -1425,7 +1430,7 @@ JetBrains Mono
 
 A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, uma tela de login moderna, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
+Cantos claramente arredondados, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, login como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

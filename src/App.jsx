@@ -20,7 +20,6 @@ import { Slider } from './components/Slider.jsx'
 const tabs = [
   { id: 'overview', label: 'Visão geral' },
   { id: 'components', label: 'Componentes' },
-  { id: 'login', label: 'Login' },
   { id: 'tokens', label: 'Tokens' },
   { id: 'origins', label: 'Origens' },
 ]
@@ -274,6 +273,7 @@ function OverviewPanel({ onOpenModal, onToast }) {
 }
 
 export default function App() {
+  const [authenticated, setAuthenticated] = useState(false)
   const [activeTab, setActiveTab] = useState('overview')
   const [modalOpen, setModalOpen] = useState(false)
   const [toast, setToast] = useState(null)
@@ -287,6 +287,16 @@ export default function App() {
 
   const showToast = (type = 'success', overrides = {}) => {
     setToast({ type, ...overrides, id: Date.now() })
+  }
+
+  if (!authenticated) {
+    return (
+      <div className="min-h-screen bg-background p-3 text-text-primary sm:p-5 lg:p-8">
+        <div className="mx-auto max-w-7xl">
+          <LoginScreen onAuthenticated={() => setAuthenticated(true)} />
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -325,21 +335,13 @@ export default function App() {
 
           {activeTab === 'overview' && <OverviewPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
           {activeTab === 'components' && <ComponentsPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
-          {activeTab === 'login' && (
-            <LoginScreen
-              onAuthenticated={() => {
-                setActiveTab('overview')
-                showToast('success', { title: 'Login realizado', message: 'Sessão demo iniciada com sucesso.' })
-              }}
-            />
-          )}
           {activeTab === 'tokens' && <TokensPanel />}
           {activeTab === 'origins' && <OriginsPanel />}
 
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.8</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.9</span>
             </div>
             <code className="font-mono">#001e2b · #023430 · #00ed64 · #00d95b · #fafafa</code>
           </footer>

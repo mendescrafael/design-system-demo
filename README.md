@@ -15,7 +15,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Sidebar com hover `ghost` e rolagem interna clean;
 - Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
 - Toggle, Slider e calendário para seleção combinada de data/hora;
-- Tela de login demonstrativa com credenciais `demo` / `demo`;
+- Tela de login como porta de entrada obrigatória da demo; após autenticação com `demo` / `demo`, a aplicação é exibida;
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -23,7 +23,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.8`.
+- Variante de paleta `mongodb`: `v0.0.9`.
 
 ## Origens
 
