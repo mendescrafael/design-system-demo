@@ -32,7 +32,7 @@ function applyTheme(preference) {
   root.style.colorScheme = resolved
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-  metaThemeColor?.setAttribute('content', resolved === 'dark' ? '#131921' : '#f0f2f2')
+  metaThemeColor?.setAttribute('content', resolved === 'dark' ? '#0b132b' : '#f0f2f2')
 }
 
 export function ThemeSelector() {
