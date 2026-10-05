@@ -4,18 +4,23 @@ import { Breadcrumbs } from './components/Breadcrumbs.jsx'
 import { Button } from './components/Button.jsx'
 import { Card, CardHeader } from './components/Card.jsx'
 import { CopyableValue } from './components/CopyableValue.jsx'
+import { DateTimePicker } from './components/DateTimePicker.jsx'
 import { Icon } from './components/Icon.jsx'
 import { Input } from './components/Input.jsx'
+import { LoginScreen } from './components/LoginScreen.jsx'
 import { Modal } from './components/Modal.jsx'
 import { Sidebar } from './components/Sidebar.jsx'
 import { Table } from './components/Table.jsx'
 import { ThemeSelector } from './components/ThemeSelector.jsx'
+import { Toggle } from './components/Toggle.jsx'
 import { Tabs } from './components/Tabs.jsx'
 import { Toast } from './components/Toast.jsx'
+import { Slider } from './components/Slider.jsx'
 
 const tabs = [
   { id: 'overview', label: 'Visão geral' },
   { id: 'components', label: 'Componentes' },
+  { id: 'login', label: 'Login' },
   { id: 'tokens', label: 'Tokens' },
   { id: 'origins', label: 'Origens' },
 ]
@@ -182,11 +187,37 @@ function ComponentsPanel({ onOpenModal, onToast }) {
         </Card>
 
         <Card>
-          <CardHeader eyebrow="Forms" title="Inputs" description="Campos sem borda por padrão, com superfície, sombra sutil e ring de foco." />
+          <CardHeader eyebrow="Forms" title="Inputs" description="Campos com borda neutra por padrão, superfície clara e ring de foco em verde." />
           <div className="grid gap-4 p-5 sm:grid-cols-2">
             <Input label="Pesquisar" icon="search" clearable pill placeholder="Buscar cliente..." />
             <Input label="E-mail" placeholder="nome@empresa.com" hint="Usado para notificações da conta." />
             <Input className="sm:col-span-2" label="Identificador técnico" defaultValue="acc_01J8N7M2Q4" />
+          </div>
+        </Card>
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-[0.82fr_1.18fr]">
+        <Card>
+          <CardHeader eyebrow="Controls" title="Toggle & Slider" description="Controles compactos, acessíveis e orientados a estado." />
+          <div className="space-y-6 p-5">
+            <div className="space-y-2">
+              <Toggle label="Notificações automáticas" description="Receber alertas sobre mudanças importantes." defaultChecked />
+              <Toggle label="Modo compacto" description="Reduz a densidade vertical das listagens." />
+              <Toggle label="Acesso externo" description="Indisponível neste ambiente de demonstração." disabled />
+            </div>
+            <div className="border-t border-border-soft pt-5">
+              <div className="space-y-5">
+                <Slider label="Limite de uso" defaultValue={68} suffix="%" />
+                <Slider label="Retenção" min={7} max={90} defaultValue={30} suffix=" dias" />
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <Card>
+          <CardHeader eyebrow="Date & Time" title="Calendário" description="Seleção combinada de data e horário, com navegação mensal." />
+          <div className="p-5">
+            <DateTimePicker />
           </div>
         </Card>
       </div>
@@ -294,13 +325,21 @@ export default function App() {
 
           {activeTab === 'overview' && <OverviewPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
           {activeTab === 'components' && <ComponentsPanel onOpenModal={() => setModalOpen(true)} onToast={showToast} />}
+          {activeTab === 'login' && (
+            <LoginScreen
+              onAuthenticated={() => {
+                setActiveTab('overview')
+                showToast('success', { title: 'Login realizado', message: 'Sessão demo iniciada com sucesso.' })
+              }}
+            />
+          )}
           {activeTab === 'tokens' && <TokensPanel />}
           {activeTab === 'origins' && <OriginsPanel />}
 
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.7</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.8</span>
             </div>
             <code className="font-mono">#001e2b · #023430 · #00ed64 · #00d95b · #fafafa</code>
           </footer>

@@ -9,11 +9,13 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 - Links: `#023430` com hover `#001e2b` no tema claro e `#00ed64` com hover `#00d95b` no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
-- Componentes sem borda por padrão; bordas apenas em exceções semânticas, como `Button` outline;
+- Componentes sem borda por padrão, com exceção de inputs e controles de formulário desta variante, que usam borda neutra explícita;
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
 - Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
+- Toggle, Slider e calendário para seleção combinada de data/hora;
+- Tela de login demonstrativa com credenciais `demo` / `demo`;
 - Toasts semânticos para sucesso, informação, aviso e erro.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -21,7 +23,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.7`.
+- Variante de paleta `mongodb`: `v0.0.8`.
 
 ## Origens
 

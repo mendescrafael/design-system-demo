@@ -79,6 +79,10 @@ Exemplos esperados de primitives React:
 Button
 Input
 Select
+Toggle
+Slider
+DateTimePicker
+LoginScreen
 Card
 Badge
 Alert / StatusMessage
@@ -616,7 +620,7 @@ shadow-lg → modais e overlays
 
 ## 13. Bordas
 
-Os elementos e componentes não devem possuir bordas por padrão. A separação visual deve seguir, preferencialmente, esta ordem:
+Os elementos e componentes não devem possuir bordas por padrão, **com exceção dos inputs e controles de formulário da variante `mongodb`, que devem possuir borda neutra explícita**. Para os demais componentes, a separação visual deve seguir, preferencialmente, esta ordem:
 
 ```text
 1. Espaçamento;
@@ -647,7 +651,7 @@ Exemplo:
 }
 ```
 
-Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, inputs, tabelas, badges ou demais primitives.
+Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas, badges ou demais primitives; inputs e controles de formulário da variante `mongodb` constituem a exceção documentada.
 
 ---
 
@@ -765,7 +769,7 @@ Campos de formulário devem ser implementados por componentes React reutilizáve
 Características:
 
 - Fundo branco;
-- Sem borda por padrão; usar borda apenas quando necessária para clareza, estado ou acessibilidade;
+- Borda de `1px` por padrão usando `border` (`#d9dfd5` no tema claro), com reforço visual em hover, focus e erro;
 - Radius visivelmente arredondado, preferencialmente `12px` ou superior;
 - Tipografia Inter;
 - Boa área clicável;
@@ -783,7 +787,7 @@ Exemplo conceitual:
 />
 ```
 
-O foco deve utilizar `#00ed64` ou `#023430`, conforme o contexto do componente, por meio dos tokens/utilities do Tailwind, preferencialmente com `ring` perceptível. Uma borda de foco só deve ser adicionada quando necessária para reforçar a acessibilidade.
+O foco deve utilizar `#00ed64` ou `#023430`, conforme o contexto do componente, por meio dos tokens/utilities do Tailwind, preferencialmente com `ring` perceptível. A borda deve permanecer visível em todos os estados; no foco, deve migrar para o acento verde e trabalhar em conjunto com o `ring` acessível.
 
 Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind.
 
@@ -797,7 +801,7 @@ Referência:
 Radius → radius-full / 9999px
 Altura → confortável para interação, preferencialmente 48px ou superior em busca global
 Fundo  → surface
-Borda  → ausente por padrão
+Borda  → `1px` usando o token `border`
 Foco   → ring acessível
 ```
 
@@ -819,6 +823,71 @@ Exemplo conceitual:
 Quando houver texto digitado, a barra de busca deve disponibilizar uma ação de limpeza alinhada à direita com ícone `X` do Lucide. Essa ação deve limpar o valor sem prejudicar a continuidade da interação; quando apropriado, o foco deve permanecer no campo.
 
 O formato `pill` pode ser reutilizado em componentes semanticamente semelhantes, como filtros rápidos, seletores compactos, chips de consulta e controles de pesquisa.
+
+
+### 16.2. Toggle
+
+O Design System deve disponibilizar um componente React reutilizável `Toggle` para preferências booleanas.
+
+Regras:
+
+- Usar `role="switch"` e `aria-checked`;
+- Área clicável deve incluir controle e rótulo;
+- Estado ativo utiliza `#00ed64` / `accent`;
+- Estado inativo utiliza superfície neutra e borda explícita;
+- Deve oferecer estados `hover`, `focus` e `disabled`;
+- Rótulo e descrição devem permanecer independentes da geometria do switch.
+
+### 16.3. Slider
+
+O componente `Slider` representa seleção numérica contínua ou por passos.
+
+Deve oferecer:
+
+- `min`, `max`, `step`, `value` e `defaultValue`;
+- Valor atual visível;
+- Limites mínimo e máximo legíveis;
+- Cor de acento derivada de `#00ed64`;
+- Navegação nativa por teclado;
+- Possibilidade de unidade/sufixo, como `%` ou `dias`.
+
+### 16.4. Calendário e seleção de data/hora
+
+O componente `DateTimePicker` deve combinar calendário mensal e horário em uma única superfície.
+
+Diretrizes:
+
+- Navegação entre meses;
+- Ação explícita `Hoje`;
+- Dia selecionado destacado com `accent`;
+- Dia atual perceptível mesmo quando não selecionado;
+- Seleção de horário via controle nativo `time`;
+- Resumo textual da data e hora selecionadas;
+- Botões do calendário devem preservar foco por teclado e `aria-pressed` no dia selecionado.
+
+### 16.5. Tela de login
+
+A variante `mongodb` inclui uma tela de login demonstrativa moderna, implementada por `LoginScreen`.
+
+Estrutura visual:
+
+- Layout responsivo em duas áreas quando houver espaço;
+- Área institucional escura usando `primary`;
+- Formulário em `surface`;
+- Inputs com borda explícita;
+- CTA principal em `accent`;
+- Mensagem de erro persistente junto ao campo de senha;
+- Estado autenticado com feedback visual claro;
+- Integração com `Toggle` para a opção de manter a sessão.
+
+Credenciais da demonstração:
+
+```text
+Usuário: demo
+Senha:   demo
+```
+
+Essas credenciais pertencem **somente ao demo visual**. Elas não representam política de autenticação, armazenamento de senha, sessão ou segurança de uma aplicação de produção.
 
 ---
 
@@ -1006,7 +1075,7 @@ Exemplo conceitual:
 <CopyableValue value="AH-VWFXR1XZN5" />
 ```
 
-O componente deve combinar os tokens equivalentes a fundo `#fafafa`, texto `#001e2b`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Não deve possuir borda por padrão; `#d9dfd5` fica disponível somente quando a separação visual realmente exigir.
+O componente deve combinar os tokens equivalentes a fundo `#fafafa`, texto `#001e2b`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Pode manter o comportamento específico já validado para dados copiáveis; a obrigatoriedade de borda desta variante aplica-se aos inputs e controles de formulário.
 
 Quando adequado, o componente deve incluir uma ação explícita de copiar.
 
@@ -1174,7 +1243,7 @@ Exemplos:
 - Inter → interface;
 - Lucide / `lucide-react` → sistema oficial de ícones;
 - Superfície branca → camada de conteúdo;
-- Ausência de borda → padrão estrutural dos componentes;
+- Ausência de borda → padrão estrutural geral; inputs e controles de formulário desta variante são exceção e utilizam borda neutra explícita;
 - Focus ring / outline acessível → indicador de interação, não borda decorativa;
 - Radius alto / pill → linguagem geométrica preferencial;
 - Ghost → hover/ações discretas sem criar superfície sólida concorrente;
@@ -1311,7 +1380,7 @@ Diretrizes:
 - Manter acessibilidade por teclado e ARIA;
 - Testar estados e variantes importantes sem acoplar os testes à ordem completa das classes.
 
-Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
+Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
 
 ---
 
@@ -1356,7 +1425,7 @@ JetBrains Mono
 
 A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados, controles compactos em formato pill, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
+Cantos claramente arredondados, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, uma tela de login moderna, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

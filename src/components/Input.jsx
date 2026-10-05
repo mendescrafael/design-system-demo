@@ -29,8 +29,9 @@ export function Input({ label, hint, error, icon, clearable = false, pill = fals
         {icon && <Icon name={icon} size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary/55" />}
         <input
           ref={inputRef}
-          className={`h-10 w-full ${pill ? 'rounded-full' : 'rounded-sm'} bg-surface px-3 text-sm text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 ${icon ? 'pl-10' : ''} ${clearable ? 'pr-10' : ''} ${error ? 'ring-2 ring-red-500/25 focus:ring-3 focus:ring-red-500/35' : 'focus:ring-3 focus:ring-accent/55'} ${inputClassName}`}
+          className={`h-10 w-full ${pill ? 'rounded-full' : 'rounded-sm'} border bg-surface px-3 text-sm text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 ${icon ? 'pl-10' : ''} ${clearable ? 'pr-10' : ''} ${error ? 'border-red-500 ring-2 ring-red-500/20 focus:border-red-500 focus:ring-3 focus:ring-red-500/30' : 'border-border hover:border-border-strong focus:border-accent focus:ring-3 focus:ring-accent/30'} ${inputClassName}`}
           onChange={handleChange}
+          aria-invalid={error ? 'true' : undefined}
           {...props}
         />
         {clearable && controlledHasValue && (

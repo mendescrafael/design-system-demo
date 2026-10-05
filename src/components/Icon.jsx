@@ -5,6 +5,25 @@
  */
 
 const iconNodes = {
+  calendar: [
+    ['path', { d: 'M8 2v4' }],
+    ['path', { d: 'M16 2v4' }],
+    ['rect', { width: 18, height: 18, x: 3, y: 4, rx: 2 }],
+    ['path', { d: 'M3 10h18' }],
+  ],
+  clock: [
+    ['circle', { cx: 12, cy: 12, r: 10 }],
+    ['polyline', { points: '12 6 12 12 16 14' }],
+  ],
+  lock: [
+    ['rect', { width: 18, height: 11, x: 3, y: 11, rx: 2, ry: 2 }],
+    ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }],
+  ],
+  logIn: [
+    ['path', { d: 'm10 17 5-5-5-5' }],
+    ['path', { d: 'M15 12H3' }],
+    ['path', { d: 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4' }],
+  ],
   home: [
     ['path', { d: 'm3 11 9-8 9 8' }],
     ['path', { d: 'M5 10v10h14V10' }],
