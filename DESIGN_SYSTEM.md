@@ -853,19 +853,19 @@ Deve oferecer:
 - Navegação nativa por teclado;
 - Possibilidade de unidade/sufixo, como `%` ou `dias`.
 
-### 16.4. Calendário e seleção de data/hora
+### 16.4. Input de data e hora
 
-O componente `DateTimePicker` deve combinar calendário mensal e horário em uma única superfície.
+O componente `DateTimePicker` deve ser apresentado como **campo de formulário**, utilizando `input[type="datetime-local"]` para seleção combinada de data e horário.
 
 Diretrizes:
 
-- Navegação entre meses;
-- Ação explícita `Hoje`;
-- Dia selecionado destacado com `accent`;
-- Dia atual perceptível mesmo quando não selecionado;
-- Seleção de horário via controle nativo `time`;
-- Resumo textual da data e hora selecionadas;
-- Botões do calendário devem preservar foco por teclado e `aria-pressed` no dia selecionado.
+- Não exibir calendário mensal permanentemente expandido na interface;
+- Utilizar label explícita, borda neutra, ícone de calendário e estados de hover/focus coerentes com os demais inputs;
+- A seleção de data e hora deve ser delegada ao controle nativo do navegador/sistema operacional;
+- Deve aceitar `value`, `defaultValue`, `min`, `max` e `onChange`;
+- Deve preservar navegação por teclado e comportamento nativo de acessibilidade;
+- O valor deve seguir o formato esperado por `datetime-local`: `YYYY-MM-DDTHH:mm`;
+- O componente deve permanecer visualmente alinhado ao padrão de `Input` desta variante.
 
 ### 16.5. Tela de login
 
@@ -1437,7 +1437,7 @@ JetBrains Mono
 
 A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 
