@@ -82,6 +82,7 @@ Select
 Toggle
 Slider
 DateTimePicker
+Pagination
 LoginScreen
 Card
 Badge
@@ -882,7 +883,29 @@ Diretrizes:
 - O valor emitido por `onChange` deve permanecer no formato técnico `YYYY-MM-DDTHH:mm`;
 - Não utilizar o popup visual nativo de `datetime-local`, pois o calendário expandido faz parte do próprio Design System.
 
-### 16.5. Tela de login
+### 16.5. Paginação
+
+O componente `Pagination` deve oferecer navegação clara para coleções paginadas, mantendo baixa carga visual e linguagem coerente com a referência adotada.
+
+Diretrizes:
+
+- A página ativa deve usar formato circular e contraste forte;
+- No tema claro, a página ativa utiliza `primary` com texto branco;
+- No tema escuro, a página ativa utiliza `accent` com texto `primary`;
+- Exibir ações `Anterior` e `Próxima` acompanhadas por setas;
+- Desabilitar navegação anterior na primeira página e próxima na última;
+- Quando houver muitas páginas, utilizar elipses para reduzir ruído sem ocultar a primeira e a última página;
+- Exibir o intervalo atual e o total, por exemplo: `1–25 de 248 itens`;
+- Disponibilizar controle explícito de itens por página;
+- Opções padrão recomendadas: `10`, `25`, `50` e `100`;
+- Alterar a quantidade por página deve retornar à página `1`;
+- Calcular automaticamente o total de páginas a partir de `totalItems / pageSize`;
+- O componente deve oferecer estado controlado e não controlado para página e quantidade por página;
+- Props mínimas: `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, `onPageChange` e `onPageSizeChange`;
+- Utilizar `nav aria-label="Paginação"`, `aria-current="page"` e labels descritivos nos controles;
+- Em telas menores, permitir quebra responsiva sem perder acesso aos controles de total ou quantidade por página.
+
+### 16.6. Tela de login
 
 A variante `mongodb` utiliza `LoginScreen` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
 
@@ -1407,7 +1430,7 @@ Diretrizes:
 - Manter acessibilidade por teclado e ARIA;
 - Testar estados e variantes importantes sem acoplar os testes à ordem completa das classes.
 
-Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
+Componentes mais complexos como Modal, Tabs, Drawer e Popover devem ser criados quando um fluxo real exigir, preservando este mesmo contrato arquitetural. A variante `mongodb` já valida também `Toggle`, `Slider`, `DateTimePicker`, `Pagination` e `LoginScreen` como primitives/compostos reutilizáveis. `Toast`, `Breadcrumbs` e `Sidebar` fazem parte do conjunto já validado e devem seguir as regras específicas deste documento.
 
 ---
 

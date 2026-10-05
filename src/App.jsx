@@ -9,6 +9,7 @@ import { Icon } from './components/Icon.jsx'
 import { Input } from './components/Input.jsx'
 import { LoginScreen } from './components/LoginScreen.jsx'
 import { Modal } from './components/Modal.jsx'
+import { Pagination } from './components/Pagination.jsx'
 import { Sidebar } from './components/Sidebar.jsx'
 import { Table } from './components/Table.jsx'
 import { ThemeSelector } from './components/ThemeSelector.jsx'
@@ -225,6 +226,13 @@ function ComponentsPanel({ onOpenModal, onToast }) {
         <CardHeader eyebrow="Data display" title="Tabela" description="Separação por superfície e zebra striping, sem divisórias automáticas." />
         <div className="p-2 pt-3"><Table /></div>
       </Card>
+
+      <Card>
+        <CardHeader eyebrow="Navigation" title="Paginação" description="Navegação por páginas com total de itens e controle de quantidade exibida." />
+        <div className="p-5">
+          <Pagination totalItems={248} defaultPage={1} defaultPageSize={25} />
+        </div>
+      </Card>
     </div>
   )
 }
@@ -335,7 +343,7 @@ export default function App() {
           <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.16</span>
+              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.17</span>
             </div>
             <code className="font-mono">#001e2b · #023430 · #00ed64 · #00d95b · #fafafa</code>
           </footer>
