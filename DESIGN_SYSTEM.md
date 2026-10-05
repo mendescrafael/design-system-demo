@@ -871,7 +871,10 @@ A variante `mongodb` utiliza `LoginScreen` como **primeira tela obrigatória da 
 
 Estrutura visual:
 
-- Layout responsivo em duas áreas quando houver espaço;
+- O login deve ocupar integralmente o viewport: largura `100%` e altura mínima `100dvh`;
+- Não deve existir wrapper externo com `max-width`, padding de página, borda, sombra ou radius envolvendo a tela inteira;
+- Em desktop, o layout utiliza duas áreas lado a lado ocupando toda a largura e altura disponível;
+- Em telas menores, as áreas podem empilhar verticalmente preservando a rolagem natural;
 - Área institucional escura usando `primary`;
 - Formulário em `surface`;
 - Inputs com borda explícita;
@@ -1430,7 +1433,7 @@ JetBrains Mono
 
 A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, login como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita, toggles, sliders, calendário/data-hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

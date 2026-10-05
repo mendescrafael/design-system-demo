@@ -66,8 +66,8 @@ export function LoginScreen({ onAuthenticated }) {
   }
 
   return (
-    <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
-      <div className="grid min-h-[620px] lg:grid-cols-[1.08fr_0.92fr]">
+    <section className="min-h-[100dvh] w-full bg-surface text-text-primary">
+      <div className="grid min-h-[100dvh] w-full lg:grid-cols-[1.08fr_0.92fr]">
         <LoginBrandPanel />
 
         <div className="flex items-center justify-center p-6 sm:p-10">
