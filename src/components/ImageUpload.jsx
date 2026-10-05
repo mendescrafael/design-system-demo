@@ -138,7 +138,7 @@ export function ImageUpload({
       <input
         ref={inputRef}
         type="file"
-        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        accept={acceptedTypes.join(',')}
         multiple
         className="sr-only rounded-full"
         onChange={(event) => addFiles(event.target.files)}

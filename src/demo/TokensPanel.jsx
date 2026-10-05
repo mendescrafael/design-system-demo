@@ -49,7 +49,7 @@ export function TokensPanel() {
             <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Geometria</div>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge tone="accent">pill</Badge>
-              <span className="rounded-sm bg-surface px-3 py-2 text-xs font-medium shadow-xs">12px input</span>
+              <span className="rounded-full bg-surface px-3 py-2 text-xs font-medium shadow-xs">pill input</span>
               <span className="rounded-md bg-surface px-3 py-2 text-xs font-medium shadow-xs">16px card</span>
               <span className="rounded-xl bg-surface px-3 py-2 text-xs font-medium shadow-xs">24px modal</span>
             </div>

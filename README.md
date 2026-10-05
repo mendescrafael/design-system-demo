@@ -49,16 +49,18 @@ import {
   Pagination,
   Slider,
   Toggle,
-} from './components'
+} from './components/index.js'
 ```
 
 Arquivos em `src/demo/` demonstram composição e integração, mas não fazem parte da API de primitives do Design System.
+
+Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. O barrel file facilita descoberta e importação, mas alguns componentes exportados ainda preservam conteúdo específico da demonstração: `Breadcrumbs`, `Modal`, `Sidebar` e `Table`. O catálogo em `DESIGN_SYSTEM.md` registra explicitamente essas limitações para que o consumidor saiba quando parametrizar o componente antes do uso em domínio real.
 
 ## Diretrizes aplicadas
 
 - Paleta MongoDB: `#001e2b`, `#023430`, `#00ed64`, `#00d95b`, `#fafafa`, `#ffffff`, com neutros `#4c5c59`, `#72807d`, `#d9dfd5`, `#e8ece5` e `#bcc7c2`;
 - Temas `Claro`, `Escuro` e `Sistema` em menu suspenso somente com ícones, preservando acessibilidade, persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
-- Links: `#023430` com hover `#001e2b` no tema claro e `#00ed64` com hover `#00d95b` no tema escuro;
+- Links: `#023430` no tema claro e `#00ed64` no tema escuro, com hover CTA `#00d95b` e sem underline em ambos;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão, com exceção de inputs e controles de formulário desta variante, que usam borda neutra explícita;
@@ -79,10 +81,18 @@ Arquivos em `src/demo/` demonstram composição e integração, mas não fazem p
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
 
+## Dependências e fontes atuais
+
+- Runtime: React `19.3.0` e React DOM `19.3.0`;
+- UI: Tailwind CSS `4.3.3`, integrado por `@tailwindcss/vite` `4.3.3`;
+- Tooling: Vite `8.3.0` e `@vitejs/plugin-react` `6.1.1`;
+- Ícones: Lucide como fonte visual, por meio do subset local em `src/components/Icon.jsx`; `lucide-react` **não está instalado** nesta demo;
+- Fontes carregadas do Google Fonts: Inter `400/500/600`, JetBrains Mono `400/500/600` e Montserrat `600/700`.
+
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.23`.
+- Variante de paleta `mongodb`: `v0.0.24`.
 
 ## Origens
 

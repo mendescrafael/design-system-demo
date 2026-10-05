@@ -164,8 +164,9 @@ export function DateTimePicker({
   }
 
   const selectNow = () => {
-    updateValue(now.date, now.time)
-    const today = parseDate(now.date)
+    const current = getFortalezaNow()
+    updateValue(current.date, current.time)
+    const today = parseDate(current.date)
     setCursor({ year: today.year, month: today.month })
   }
 

@@ -32,7 +32,7 @@ export function Input({ label, hint, error, icon, clearable = false, size = 'md'
         {icon && <Icon name={icon} size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary/55" />}
         <input
           ref={inputRef}
-          className={`${inputSizeClass} w-full rounded-full border bg-surface px-3 text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 ${icon ? 'pl-10' : ''} ${clearable ? 'pr-10' : ''} ${error ? 'border-red-500 ring-2 ring-red-500/20 focus:border-red-500 focus:ring-3 focus:ring-red-500/30' : 'border-border hover:border-border-strong focus:border-accent focus:ring-3 focus:ring-accent/30'} ${inputClassName}`}
+          className={`${inputSizeClass} w-full rounded-full border bg-surface px-3 text-text-primary shadow-xs outline-none transition placeholder:text-text-secondary/45 disabled:cursor-not-allowed disabled:bg-background disabled:opacity-55 ${icon ? 'pl-10' : ''} ${clearable ? 'pr-10' : ''} ${error ? 'border-red-500 ring-2 ring-red-500/20 focus:border-red-500 focus:ring-3 focus:ring-red-500/30' : 'border-border hover:border-border-strong focus:border-accent focus:ring-3 focus:ring-accent/30'} ${inputClassName}`}
           onChange={handleChange}
           aria-invalid={error ? 'true' : undefined}
           {...props}

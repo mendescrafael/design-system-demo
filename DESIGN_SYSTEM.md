@@ -73,7 +73,7 @@ Exemplo conceitual:
 
 A UI não deve ser construída como um catálogo paralelo de classes CSS próprias para cada componente. Combinações recorrentes de utilities devem ser encapsuladas em componentes React.
 
-Componentes implementados e reutilizáveis da variante:
+Componentes implementados e exportados pela variante:
 
 ```text
 Badge
@@ -102,20 +102,29 @@ Composições específicas da aplicação demonstrativa devem ficar separadas em
 
 O arquivo `src/components/index.js` é o ponto oficial de exportação para facilitar descoberta, cópia e reutilização dos componentes entre projetos.
 
+Estar em `src/components/` significa fazer parte do catálogo exportado, mas não implica que toda API já seja completamente data-agnostic. Na implementação atual, `Breadcrumbs`, `Modal`, `Sidebar` e `Table` ainda preservam conteúdo específico da demonstração e devem ser parametrizados antes de uso em um domínio real quando esse conteúdo precisar variar.
+
 Não utilizar simultaneamente outro framework ou biblioteca de componentes, como Bootstrap, Material UI, Chakra ou equivalente, salvo decisão arquitetural futura explícita.
 
 ### 1.2. Política de dependências do Design System
 
-A camada visual deve permanecer enxuta e previsível. As dependências fundamentais permitidas para materializar o Design System são:
+A camada visual deve permanecer enxuta e previsível. A baseline instalada nesta branch é:
 
 ```text
-React
-React DOM
-Tailwind CSS
-Lucide React
+Runtime
+React                19.3.0
+React DOM            19.3.0
+
+UI / build
+Tailwind CSS         4.3.3
+@tailwindcss/vite    4.3.3
+Vite                 8.3.0
+@vitejs/plugin-react 6.1.1
 ```
 
-`Vite`, `@vitejs/plugin-react`, `@tailwindcss/vite` e ferramentas equivalentes de build/desenvolvimento são consideradas **tooling** e não fazem parte da API nem do contrato visual do Design System.
+Lucide é o sistema visual de ícones, mas **`lucide-react` não está instalado nesta demo**. O projeto usa um subset local dos SVG nodes do Lucide em `src/components/Icon.jsx`, mantendo o artefato autocontido.
+
+`Vite`, `@vitejs/plugin-react` e `@tailwindcss/vite` são tooling e não fazem parte da API pública dos componentes.
 
 Bibliotecas adicionais de UI, styling, composição de classes ou primitives não devem ser adicionadas sem necessidade arquitetural explícita. Dependências como Material UI, Chakra, Bootstrap, Radix UI, Headless UI, `clsx`, `classnames`, CVA ou equivalentes devem ser avaliadas caso a caso e não fazem parte da baseline do sistema.
 
@@ -149,7 +158,7 @@ Borda:             #d9dfd5
 Borda suave:       #e8ece5
 Borda forte:       #bcc7c2
 Link:              #023430
-Link hover:        #001e2b
+Link hover:        #00d95b
 ```
 
 ### Cor primária — `#001e2b`
@@ -200,7 +209,7 @@ No tema escuro:
 
 ```text
 Link:       #00ed64
-Link hover: #001e2b
+Link hover: #00d95b
 ```
 
 Em todos os temas, links não devem receber `underline` em hover. O hover deve usar a cor CTA hover `#00d95b` (`accent-soft`).
@@ -237,10 +246,17 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
     --color-border: rgb(188 199 194 / 0.20);
     --color-border-soft: rgb(188 199 194 / 0.12);
     --color-border-strong: rgb(188 199 194 / 0.38);
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.20);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 3px 8px rgb(0 0 0 / 0.16);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.24);
+    --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.28);
 }
 ```
 
 O modo `Sistema` deve continuar acompanhando `prefers-color-scheme`, inclusive mudanças durante a sessão, com persistência local da preferência quando possível.
+
+O `index.html` resolve a preferência persistida antes do bootstrap do React, aplicando `data-theme`, `data-theme-preference`, `color-scheme` e `meta[name="theme-color"]`. O `ThemeSelector` assume a atualização em runtime. Essa duplicação controlada evita flash de tema incorreto na carga inicial.
 
 
 #### ThemeSelector — menu suspenso somente com ícones
@@ -305,6 +321,8 @@ O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#02343
 
 A acessibilidade permanece requisito estrutural do Design System.
 
+**Nota de contraste conhecida:** o hover de link `#00d95b`, definido como regra visual desta variante, apresenta contraste aproximado de `1,82:1` sobre `#fafafa` e `1,90:1` sobre `#ffffff`. Portanto, esse estado transitório não atende WCAG AA de `4,5:1` para texto normal em superfícies claras. O estado normal do link permanece de alto contraste; se conformidade AA também for exigida durante hover, o token de hover deverá ser revisto.
+
 ---
 
 ### Origens da variante
@@ -327,6 +345,14 @@ Monoespaçado:  JetBrains Mono
 ```
 
 Essa separação deve ser mantida em toda a plataforma.
+
+Na demo atual, `src/index.css` carrega as famílias pelo Google Fonts com os seguintes pesos:
+
+```text
+Inter            400 / 500 / 600
+JetBrains Mono   400 / 500 / 600
+Montserrat       600 / 700
+```
 
 ---
 
@@ -498,17 +524,24 @@ A escala de referência validada no projeto demo é:
 
 ```css
 @theme static {
-    --text-xs: 0.875rem;   /* 14px */
-    --text-sm: 1rem;       /* 16px */
-    --text-base: 1.125rem; /* 18px */
-    --text-lg: 1.25rem;    /* 20px */
-    --text-xl: 1.5rem;     /* 24px */
-    --text-2xl: 1.75rem;   /* 28px */
-    --text-3xl: 2.125rem;  /* 34px */
+    --text-xs: 0.875rem;               /* 14px */
+    --text-xs--line-height: 1.25rem;     /* 20px */
+    --text-sm: 1rem;                     /* 16px */
+    --text-sm--line-height: 1.5rem;      /* 24px */
+    --text-base: 1.125rem;               /* 18px */
+    --text-base--line-height: 1.75rem;   /* 28px */
+    --text-lg: 1.25rem;                  /* 20px */
+    --text-lg--line-height: 1.875rem;    /* 30px */
+    --text-xl: 1.5rem;                   /* 24px */
+    --text-xl--line-height: 2rem;        /* 32px */
+    --text-2xl: 1.75rem;                 /* 28px */
+    --text-2xl--line-height: 2.25rem;    /* 36px */
+    --text-3xl: 2.125rem;                /* 34px */
+    --text-3xl--line-height: 2.625rem;   /* 42px */
 }
 ```
 
-Os respectivos `line-height` devem permanecer confortáveis e proporcionais, evitando compressão vertical excessiva. A hierarquia relativa entre `xs`, `sm`, `base`, `lg`, `xl`, `2xl` e `3xl` deve ser preservada em toda a aplicação.
+Os `line-height` acima são os valores efetivamente definidos em `src/index.css` e devem permanecer centralizados no tema, evitando divergência entre documentação e utilities geradas. A hierarquia relativa entre `xs`, `sm`, `base`, `lg`, `xl`, `2xl` e `3xl` deve ser preservada em toda a aplicação.
 
 Uso recomendado:
 
@@ -579,14 +612,14 @@ Aplicações sugeridas:
 
 ```text
 8px    → pequenos elementos internos e superfícies compactas
-12px   → inputs, selects e controles de formulário
-16px   → cards e componentes padrão
-20px   → dropdowns, popovers e superfícies elevadas
-24px   → modais e grandes superfícies
-9999px → botões, badges, chips, filtros, tabs e controles em formato pill
+12px   → superfícies compactas auxiliares, valores copiáveis e pequenos agrupamentos
+16px   → cards, dropdowns compactos e componentes padrão
+20px   → popovers e superfícies elevadas intermediárias
+24px   → modais, toasts e grandes superfícies
+9999px → inputs visíveis, selects, botões, badges, chips, filtros, tabs e itens de navegação pill
 ```
 
-O formato `pill` é uma característica visual preferencial para elementos de ação e seleção. Componentes de grande superfície, como cards e modais, devem usar radius alto sem distorcer sua geometria ou comprometer a densidade da interface.
+O formato `pill` é obrigatório para inputs visíveis nesta variante e é a característica visual preferencial para elementos de ação e seleção. Componentes de grande superfície, como cards e modais, devem usar radius alto sem distorcer sua geometria ou comprometer a densidade da interface.
 
 ---
 
@@ -601,27 +634,27 @@ Sugestão:
 ```css
 @theme static {
     --shadow-xs:
-        0 1px 2px rgba(19, 25, 33, 0.04);
+        0 1px 2px rgb(0 30 43 / 0.04);
 
     --shadow-sm:
-        0 1px 2px rgba(19, 25, 33, 0.05),
-        0 3px 8px rgba(19, 25, 33, 0.04);
+        0 1px 2px rgb(0 30 43 / 0.05),
+        0 3px 8px rgb(0 30 43 / 0.04);
 
     --shadow-md:
-        0 4px 16px rgba(19, 25, 33, 0.08);
+        0 4px 16px rgb(0 30 43 / 0.08);
 
     --shadow-lg:
-        0 10px 30px rgba(19, 25, 33, 0.10);
+        0 10px 30px rgb(0 30 43 / 0.10);
 }
 ```
 
 Uso:
 
 ```text
-shadow-xs → inputs e pequenos componentes elevados
-shadow-sm → cards
-shadow-md → dropdowns e popovers
-shadow-lg → modais e overlays
+shadow-xs → inputs, selects e pequenos controles elevados
+shadow-sm → cards e pequenos elementos internos que exigem separação
+shadow-md → toasts
+shadow-lg → modais, dropdowns e popovers
 ```
 
 ---
@@ -659,7 +692,9 @@ Exemplo:
 }
 ```
 
-Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas, badges ou demais primitives; inputs e controles de formulário da variante `mongodb` constituem a exceção documentada.
+Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas ou badges.
+
+Exceções atualmente implementadas incluem inputs e selects, trilha do `Toggle`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`.
 
 ---
 
@@ -709,7 +744,7 @@ A variante `primary` deve corresponder semanticamente a:
 
 ```text
 Background → #00ed64 / token accent
-Text       → #001e2b / token text-primary
+Text       → #001e2b / token primary
 Radius     → pill / token radius-full
 Font       → Inter
 Weight     → 600
@@ -760,7 +795,7 @@ Exemplo conceitual:
 <Button variant="danger">Excluir</Button>
 ```
 
-O componente deve preservar `type`, `disabled`, atributos `aria-*`, foco por teclado e estados de loading quando aplicáveis.
+O componente preserva `type`, `disabled`, atributos `aria-*` e foco por teclado. A implementação atual não expõe uma prop dedicada de `loading`; esse estado deve ser composto pelo consumidor até que uma API explícita seja adicionada.
 
 As variantes devem encapsular as combinações recorrentes de utilities Tailwind; as telas não devem reconstruir cada variante manualmente.
 
@@ -772,11 +807,11 @@ Uma sombra leve pode ser aplicada ao CTA principal apenas quando houver necessid
 
 ## 16. Inputs e formulários
 
-Campos de formulário devem ser implementados por componentes React reutilizáveis, como `Input` e `Select`, ou abstração equivalente coerente com a aplicação, usando Tailwind CSS.
+`Input` é o primitive reutilizável de campo textual da implementação atual. Não existe um componente `Select` standalone exportado nesta branch; o único `select` visível está encapsulado em `Pagination`.
 
 Características:
 
-- Fundo branco;
+- Fundo usando o token `surface` (`#ffffff` no tema claro e `#023430` no tema escuro);
 - Borda de `1px` por padrão usando `border` (`#d9dfd5` no tema claro), com reforço visual em hover, focus e erro;
 - Formato `pill` obrigatório, usando `radius-full / 9999px`;
 - Tipografia Inter;
@@ -795,9 +830,9 @@ Exemplo conceitual:
 />
 ```
 
-O foco deve utilizar `#00ed64` ou `#023430`, conforme o contexto do componente, por meio dos tokens/utilities do Tailwind, preferencialmente com `ring` perceptível. A borda deve permanecer visível em todos os estados; no foco, deve migrar para o acento verde e trabalhar em conjunto com o `ring` acessível.
+O foco dos inputs atuais utiliza `#00ed64` / token `accent`, com `ring` perceptível. A borda deve permanecer visível em todos os estados; no foco, deve migrar para o acento verde e trabalhar em conjunto com o `ring` acessível.
 
-Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind.
+Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind. Se um `Select` standalone for necessário futuramente, ele deve ser criado como primitive próprio e seguir o mesmo contrato pill/borda/foco.
 
 ### 16.1. Barras de busca e controles semelhantes
 
@@ -874,7 +909,7 @@ Diretrizes:
 - Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
 - Locale de apresentação: `pt-BR`;
 - Fuso de referência obrigatório para cálculos internos: `America/Fortaleza` (UTC−03:00); essa informação não deve ser exibida visualmente no componente;
-- O cálculo de `Hoje` e do horário atual deve usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
+- A identificação da data atual e o cálculo executado por `Agora` devem usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
 - Popover com cabeçalho de mês/ano em português e navegação por mês anterior/próximo;
 - Grade de sete colunas com dias da semana em português;
 - Dias de meses adjacentes podem permanecer visíveis com contraste reduzido;
@@ -937,6 +972,7 @@ Regras funcionais padrão:
 - Rejeitar arquivos acima do limite;
 - Evitar inclusão duplicada do mesmo arquivo;
 - Exibir uma mensagem objetiva de validação quando houver rejeição;
+- `acceptedTypes` deve alimentar tanto a validação quanto o atributo nativo `accept` do input;
 - Expor callback `onFilesChange` com a lista atual de `File`;
 - A demo não realiza upload para backend; apenas gerencia seleção local.
 
@@ -1051,7 +1087,7 @@ O tempo de exibição automático pode usar aproximadamente `4s` como referênci
 
 Toasts não devem substituir mensagens persistentes de validação de formulário, alerts críticos ou feedback que precise permanecer visível até resolução do usuário.
 
-A UI pode empilhar múltiplos toasts quando necessário, preservando espaçamento, legibilidade e ordem temporal.
+A implementação atual mantém **um toast visível por vez** no estado de `App.jsx`. Empilhamento de múltiplos toasts não está implementado e deve ser tratado como evolução futura, não como capacidade atual.
 
 ---
 
@@ -1097,25 +1133,21 @@ A área de navegação deve suportar crescimento do número de itens. Quando o c
 
 O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente.
 
+Na implementação atual, os itens de navegação, o item ativo e o bloco de perfil são dados fixos da demo. A API pública do componente expõe apenas `mobileOpen` e `onClose`; um projeto consumidor deve parametrizar itens, usuário e seleção ativa quando precisar de navegação dinâmica.
+
 ### 18.1. Breadcrumbs
 
 Breadcrumbs devem ser utilizados para comunicar contexto e hierarquia de navegação em páginas internas.
 
 A representação pode usar itens arredondados/chips, coerentes com a linguagem `pill`, desde que a hierarquia continue fácil de interpretar.
 
-Exemplo conceitual:
+Uso atual:
 
 ```jsx
-<Breadcrumbs aria-label="breadcrumb">
-    <Breadcrumb href="#" icon={<Home />}>
-        Workspace
-    </Breadcrumb>
-
-    <Breadcrumb current>
-        Visão geral
-    </Breadcrumb>
-</Breadcrumbs>
+<Breadcrumbs />
 ```
+
+A implementação desta demo não possui um primitive separado `Breadcrumb` e atualmente renderiza o caminho fixo `Workspace → Visão geral`. Para reutilização com hierarquias variáveis, o componente deve ser parametrizado antes do uso em produto.
 
 Diretrizes:
 
@@ -1129,7 +1161,7 @@ Diretrizes:
 
 ## 19. Tabelas e interfaces densas
 
-O padrão de tabela deve ser disponibilizado como primitive/componente React reutilizável, estilizado com Tailwind CSS, preservando semântica nativa de `table`, `thead`, `tbody`, `th` e `td`.
+`Table.jsx` preserva semântica nativa de `table`, `thead`, `tbody`, `th` e `td` e materializa o padrão visual da variante. **Na implementação atual, porém, as linhas e colunas são fixas e o componente não recebe props**, portanto ele é uma referência visual exportada, não uma tabela data-driven genérica. Um projeto consumidor deve parametrizar os dados/colunas antes de usá-lo como primitive de domínio.
 
 Em aplicações orientadas a dados e operações, grande parte da experiência pode envolver:
 
@@ -1195,9 +1227,9 @@ Diretrizes:
 Exemplo conceitual:
 
 ```css
-:root {
+* {
     scrollbar-width: thin;
-    scrollbar-color: rgb(35 47 62 / 28%) transparent;
+    scrollbar-color: rgb(76 92 89 / 0.28) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -1210,16 +1242,31 @@ Exemplo conceitual:
 }
 
 *::-webkit-scrollbar-thumb {
-    background: rgb(35 47 62 / 22%);
+    min-height: 36px;
     border: 3px solid transparent;
     border-radius: 9999px;
-    background-clip: padding-box;
+    background: rgb(76 92 89 / 0.28);
+    background-clip: content-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-    background: rgb(35 47 62 / 36%);
-    border: 3px solid transparent;
-    background-clip: padding-box;
+    border-width: 2px;
+    background: rgb(76 92 89 / 0.45);
+    background-clip: content-box;
+}
+
+[data-theme="dark"] * {
+    scrollbar-color: rgb(188 199 194 / 0.28) transparent;
+}
+
+[data-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: rgb(188 199 194 / 0.28);
+    background-clip: content-box;
+}
+
+[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+    background: rgb(188 199 194 / 0.46);
+    background-clip: content-box;
 }
 ```
 
@@ -1247,19 +1294,21 @@ Evitar movimentos puramente decorativos em áreas operacionais.
 
 ## 23. Ícones
 
-O sistema oficial de ícones da plataforma deve ser **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/.
+O sistema oficial de ícones da plataforma é **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/.
 
-Na aplicação React, a implementação preferencial e oficial deve utilizar o pacote **`lucide-react`**. Os ícones devem ser importados individualmente para preservar tree shaking e evitar inclusão desnecessária de código no bundle.
+A implementação **atual desta demo** é autocontida: `src/components/Icon.jsx` mantém localmente apenas os SVG nodes Lucide utilizados pelo projeto. Não há dependência `lucide-react` em `package.json` ou `package-lock.json`.
 
-Exemplo:
+Exemplo atual:
 
 ```jsx
-import { Search, Bell, Copy, Plus } from 'lucide-react';
+import { Icon } from './components/index.js'
+
+<Icon name="search" />
 ```
 
-Os componentes React devem reutilizar os ícones do Lucide em vez de misturar bibliotecas, SVGs equivalentes ou famílias visuais diferentes, salvo quando um ícone específico de marca ou domínio não existir no conjunto.
+Em um produto que já utilize dependências de ícones, `lucide-react` continua sendo a integração recomendada por ergonomia e tree shaking, mas essa é uma orientação de adoção futura — não a implementação presente desta branch.
 
-Não copiar ou manter manualmente SVG paths do Lucide dentro da aplicação principal. Essa abordagem só é aceitável em artefatos autocontidos, demos, documentação estática ou situações tecnicamente justificadas.
+Os componentes devem reutilizar exclusivamente a linguagem visual Lucide, salvo quando um ícone específico de marca ou domínio não existir no conjunto.
 
 Os ícones devem possuir linguagem visual consistente.
 
@@ -1339,7 +1388,7 @@ Exemplos:
 - Vermelho → erro ou ação destrutiva;
 - Montserrat → hierarquia editorial;
 - Inter → interface;
-- Lucide / `lucide-react` → sistema oficial de ícones;
+- Lucide → sistema oficial de ícones; nesta demo, via subset local em `Icon.jsx`;
 - Superfície branca → camada de conteúdo;
 - Ausência de borda → padrão estrutural geral; inputs e controles de formulário desta variante são exceção e utilizam borda neutra explícita;
 - Focus ring / outline acessível → indicador de interação, não borda decorativa;
@@ -1399,13 +1448,20 @@ Exemplo inicial:
     --font-mono: "JetBrains Mono", monospace;
 
     /* Type scale */
-    --text-xs: 0.875rem;   /* 14px */
-    --text-sm: 1rem;       /* 16px */
-    --text-base: 1.125rem; /* 18px */
-    --text-lg: 1.25rem;    /* 20px */
-    --text-xl: 1.5rem;     /* 24px */
-    --text-2xl: 1.75rem;   /* 28px */
-    --text-3xl: 2.125rem;  /* 34px */
+    --text-xs: 0.875rem;               /* 14px */
+    --text-xs--line-height: 1.25rem;     /* 20px */
+    --text-sm: 1rem;                     /* 16px */
+    --text-sm--line-height: 1.5rem;      /* 24px */
+    --text-base: 1.125rem;               /* 18px */
+    --text-base--line-height: 1.75rem;   /* 28px */
+    --text-lg: 1.25rem;                  /* 20px */
+    --text-lg--line-height: 1.875rem;    /* 30px */
+    --text-xl: 1.5rem;                   /* 24px */
+    --text-xl--line-height: 2rem;        /* 32px */
+    --text-2xl: 1.75rem;                 /* 28px */
+    --text-2xl--line-height: 2.25rem;    /* 36px */
+    --text-3xl: 2.125rem;                /* 34px */
+    --text-3xl--line-height: 2.625rem;   /* 42px */
 
     /* Radius */
     --radius-xs: 8px;
@@ -1429,17 +1485,17 @@ Exemplo inicial:
 
     /* Shadows */
     --shadow-xs:
-        0 1px 2px rgba(19, 25, 33, 0.04);
+        0 1px 2px rgb(0 30 43 / 0.04);
 
     --shadow-sm:
-        0 1px 2px rgba(19, 25, 33, 0.05),
-        0 3px 8px rgba(19, 25, 33, 0.04);
+        0 1px 2px rgb(0 30 43 / 0.05),
+        0 3px 8px rgb(0 30 43 / 0.04);
 
     --shadow-md:
-        0 4px 16px rgba(19, 25, 33, 0.08);
+        0 4px 16px rgb(0 30 43 / 0.08);
 
     --shadow-lg:
-        0 10px 30px rgba(19, 25, 33, 0.10);
+        0 10px 30px rgb(0 30 43 / 0.10);
 }
 ```
 
@@ -1477,7 +1533,7 @@ import {
   Pagination,
   Slider,
   Toggle,
-} from './components'
+} from './components/index.js'
 ```
 
 Ao copiar componentes para outro projeto, copiar também os componentes dos quais eles dependem e os tokens/utilities usados em `src/index.css`.
@@ -1487,7 +1543,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | Componente | Arquivo | Finalidade | Props/estados principais | Dependências internas | Uso mínimo |
 | --- | --- | --- | --- | --- | --- |
 | `Badge` | `src/components/Badge.jsx` | Status e rótulos compactos | `tone`, `children`; tons semânticos | Tailwind/tokens | `<Badge tone="success">Ativo</Badge>` |
-| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico do shell | Sem props na implementação atual | `Icon` | `<Breadcrumbs />` |
+| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico fixo da demo | Sem props; conteúdo atual `Workspace → Visão geral` | `Icon` | `<Breadcrumbs />` |
 | `Button` | `src/components/Button.jsx` | Ações primárias e secundárias | `variant`, `size`, `className`, props nativas | Tailwind/tokens | `<Button variant="primary">Salvar</Button>` |
 | `Card` / `CardHeader` | `src/components/Card.jsx` | Superfície e cabeçalho de conteúdo | `children`, `className`; `eyebrow`, `title`, `description`, `action` | Tailwind/tokens | `<Card><CardHeader title="Título" /></Card>` |
 | `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
@@ -1495,11 +1551,11 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
 | `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
-| `Modal` | `src/components/Modal.jsx` | Overlay/modal da demo | `open`, `onClose` | `Button`, `Icon` | `<Modal open={open} onClose={close} />` |
+| `Modal` | `src/components/Modal.jsx` | Modal de criação de projeto da demo | `open`, `onClose`; conteúdo interno fixo | `Button`, `CopyableValue`, `Icon`, `Input` | `<Modal open={open} onClose={close} />` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
-| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral do shell | `mobileOpen`, `onClose` | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
+| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral da demo | `mobileOpen`, `onClose`; itens/perfil fixos | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
 | `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo | `<Slider label="Uso" suffix="%" />` |
-| `Table` | `src/components/Table.jsx` | Tabela demonstrativa densa | Sem props na implementação atual | React/Tailwind | `<Table />` |
+| `Table` | `src/components/Table.jsx` | Referência visual de tabela densa | Sem props; linhas/colunas fixas na demo | `Badge`, React/Tailwind | `<Table />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
 | `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`; success/info/warning/error | `Icon` | `<Toast toast={toast} onClose={close} />` |
