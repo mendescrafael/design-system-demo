@@ -253,7 +253,7 @@ Escuro
 Sistema
 ```
 
-O seletor deve ficar em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação recomendada é um controle segmentado em formato `pill`, usando ícones Lucide equivalentes a `Sun`, `Moon` e `Monitor`.
+O seletor deve ficar em uma área global e de acesso imediato, preferencialmente no topo da aplicação junto à busca e demais controles globais. A apresentação adotada é um menu suspenso compacto em formato `pill`, usando ícones Lucide equivalentes a `Sun`, `Moon` e `Monitor`.
 
 Regras de comportamento:
 
@@ -331,7 +331,7 @@ Exemplo de seletor:
 />
 ```
 
-Cada opção deve expor estado acessível, por exemplo por `aria-pressed`, e possuir `aria-label`/`title` descritivos quando o rótulo textual não estiver visível.
+O gatilho deve expor estado de abertura por `aria-expanded`; as opções do menu devem expor seleção acessível por semântica equivalente a `menuitemradio`/`aria-checked`, mantendo `aria-label`/`title` descritivos sem rótulos textuais visíveis.
 
 
 #### ThemeSelector — menu suspenso somente com ícones
