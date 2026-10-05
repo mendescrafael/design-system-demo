@@ -5,7 +5,7 @@ Demonstração em React + Tailwind CSS de um Design System reutilizável para in
 ## Diretrizes aplicadas
 
 - Paleta principal: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2` e `#ffffff`;
-- Temas `Claro`, `Escuro` e `Sistema`, com persistência da preferência e acompanhamento de `prefers-color-scheme` no modo Sistema;
+- Temas `Claro`, `Escuro` e `Sistema` em menu suspenso, com persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
 - Links: `#2162a1` com hover `#0c3353` no tema claro e acentos quentes no tema escuro;
 - Montserrat para títulos, Inter para interface/corpo e JetBrains Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
@@ -21,7 +21,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.3`.
+- Variante de paleta `amazon`: `v0.0.4`.
 
 ## Origens
 
