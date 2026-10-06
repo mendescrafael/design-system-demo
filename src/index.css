@@ -6,6 +6,7 @@
   --color-primary: #131921;
   --color-secondary: #232f3e;
   --color-accent: #ffd814;
+  --color-accent-contrast: #131921;
   --color-brand-accent: #ff9900;
   --color-accent-soft: #febd69;
 
@@ -173,6 +174,8 @@ a:hover {
 [data-theme="dark"] {
   --color-background: #131921;
   --color-surface: #232f3e;
+  --color-accent: #2162a1;
+  --color-accent-contrast: #ffffff;
 
   --color-text-primary: #f0f2f2;
   --color-text-secondary: #e6e6e6;
@@ -189,6 +192,10 @@ a:hover {
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 3px 8px rgb(0 0 0 / 0.16);
   --shadow-md: 0 4px 16px rgb(0 0 0 / 0.24);
   --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.28);
+}
+
+[data-theme="dark"] .focus-ring:focus-visible {
+  outline-color: rgb(33 98 161 / 0.70);
 }
 
 [data-theme="dark"] * {

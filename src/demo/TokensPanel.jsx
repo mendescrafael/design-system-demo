@@ -1,31 +1,61 @@
 import { Badge, Card, CardHeader } from '../components/index.js'
 
-export function TokensPanel() {
-  const colors = [
-    ['Primária', '#131921'],
-    ['Secundária', '#232f3e'],
-    ['CTA', '#ffd814'],
-    ['Marca', '#ff9900'],
-    ['Acento suave', '#febd69'],
-    ['Background', '#f0f2f2'],
-    ['Surface', '#ffffff'],
-    ['Link', '#2162a1'],
-    ['Link hover', '#0c3353'],
-  ]
+const palettes = [
+  {
+    label: 'Tema claro',
+    colors: [
+      ['Primária', '#131921'],
+      ['Secundária', '#232f3e'],
+      ['Acento / seleção', '#ffd814'],
+      ['Texto sobre acento', '#131921'],
+      ['Marca / CTA', '#ff9900'],
+      ['Acento suave', '#febd69'],
+      ['Background', '#f0f2f2'],
+      ['Surface', '#ffffff'],
+      ['Link', '#2162a1'],
+      ['Link hover', '#0c3353'],
+    ],
+  },
+  {
+    label: 'Tema escuro',
+    colors: [
+      ['Primária', '#131921'],
+      ['Secundária', '#232f3e'],
+      ['Acento / seleção', '#2162a1'],
+      ['Texto sobre acento', '#ffffff'],
+      ['Marca / CTA', '#ff9900'],
+      ['Acento suave', '#febd69'],
+      ['Background', '#131921'],
+      ['Surface', '#232f3e'],
+      ['Texto principal', '#f0f2f2'],
+      ['Texto secundário', '#e6e6e6'],
+      ['Link', '#febd69'],
+      ['Link hover', '#ffd814'],
+    ],
+  },
+]
 
+export function TokensPanel() {
   return (
     <div className="grid gap-5 xl:grid-cols-2">
       <Card>
-        <CardHeader eyebrow="Foundation" title="Cores" description="Estrutura escura, superfícies neutras e acentos quentes para ação e marca." />
-        <div className="grid gap-3 p-5 sm:grid-cols-2">
-          {colors.map(([name, hex]) => (
-            <div key={name} className="flex items-center gap-3 rounded-sm bg-background/65 p-3">
-              <div className="h-11 w-11 shrink-0 rounded-full shadow-xs" style={{ backgroundColor: hex }} />
-              <div>
-                <div className="text-sm font-semibold text-text-primary">{name}</div>
-                <code className="font-mono text-xs text-text-secondary/55">{hex}</code>
+        <CardHeader eyebrow="Foundation" title="Cores" description="Tokens semânticos por tema: #2162a1 atua como link no claro e como acento/seleção no escuro." />
+        <div className="space-y-5 p-5">
+          {palettes.map(({ label, colors }) => (
+            <section key={label}>
+              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{label}</div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {colors.map(([name, hex]) => (
+                  <div key={`${label}-${name}`} className="flex items-center gap-3 rounded-sm bg-background/65 p-3">
+                    <div className="h-11 w-11 shrink-0 rounded-full shadow-xs" style={{ backgroundColor: hex }} />
+                    <div>
+                      <div className="text-sm font-semibold text-text-primary">{name}</div>
+                      <code className="font-mono text-xs text-text-secondary/55">{hex}</code>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+            </section>
           ))}
         </div>
       </Card>

@@ -5,7 +5,7 @@ function LoginBrandPanel() {
   return (
     <div className="flex h-full flex-col bg-primary p-7 text-white sm:p-9 lg:p-10">
       <div className="flex items-center gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-primary">N</div>
+        <div className="grid h-10 w-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-contrast">N</div>
         <div>
           <div className="font-heading text-base font-bold">NexaCloud</div>
           <div className="text-sm text-white/45">Control Center</div>
@@ -31,7 +31,7 @@ function LoginBrandPanel() {
             'Sessão demonstrativa isolada do backend',
           ].map((item) => (
             <div key={item} className="flex items-center gap-3 text-base text-white/75">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent dark:bg-accent/35 dark:text-accent-contrast">
                 <Icon name="check" size={14} />
               </span>
               {item}

@@ -58,7 +58,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 
 ## Diretrizes aplicadas
 
-- Paleta Amazon: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2`, `#ffffff`, com links `#2162a1` / `#0c3353` e neutro funcional `#e6e6e6`;
+- Paleta Amazon: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2`, `#ffffff`, com `#2162a1` como link no tema claro e acento/seleção no tema escuro, links hover `#0c3353` no claro e neutro funcional `#e6e6e6`;
 - Temas `Claro`, `Escuro` e `Sistema` em menu suspenso somente com ícones, preservando acessibilidade, persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
 - Links: `#2162a1` no tema claro com hover `#0c3353`; no tema escuro, `#febd69` com hover `#ffd814`; sem underline em ambos;
 - Ubuntu para títulos, Ubuntu Sans para interface/corpo e Ubuntu Sans Mono para dados técnicos;
@@ -69,7 +69,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
-- Estados selecionados no tema escuro usam contraste reforçado em tabs e itens ativos da sidebar;
+- Estados selecionados e controles baseados em `accent` no tema escuro usam `#2162a1`, com foreground claro para contraste;
 - Toggle, Slider e input compacto de data/hora com popover customizado, horário, formato `pt-BR`, ação `Agora` e cálculo interno em `America/Fortaleza`;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
 - O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados e, quando desativado, continua visível por borda e sombra;
@@ -92,7 +92,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.12`.
+- Variante de paleta `amazon`: `v0.0.13`.
 
 ## Origens
 

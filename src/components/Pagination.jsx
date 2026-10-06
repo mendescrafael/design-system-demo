@@ -157,7 +157,7 @@ export function Pagination({
                 aria-label={active ? `Página ${item}, atual` : `Ir para página ${item}`}
                 className={`focus-ring grid h-10 min-w-10 place-items-center rounded-full px-2 text-sm font-semibold transition ${
                   active
-                    ? 'bg-primary text-white shadow-xs dark:bg-accent dark:text-primary'
+                    ? 'bg-primary text-white shadow-xs dark:bg-accent dark:text-accent-contrast'
                     : 'text-text-primary hover:bg-background'
                 }`}
               >

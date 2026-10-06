@@ -196,7 +196,7 @@ export function DateTimePicker({
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/12 hover:text-accent"
+          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/12 hover:text-accent dark:hover:bg-accent dark:hover:text-accent-contrast"
           aria-label="Abrir calendário"
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -261,7 +261,7 @@ export function DateTimePicker({
                   aria-pressed={selected}
                   className={`focus-ring grid aspect-square min-h-9 place-items-center rounded-full text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-25 ${
                     selected
-                      ? 'bg-accent text-primary shadow-xs'
+                      ? 'bg-accent text-accent-contrast shadow-xs'
                       : today
                         ? 'ring-1 ring-accent/60 text-text-primary hover:bg-accent/10'
                         : cell.currentMonth
@@ -277,7 +277,7 @@ export function DateTimePicker({
 
           <div className="mt-4 border-t border-border-soft pt-4">
             <label className="flex items-center gap-3 rounded-md bg-background/70 px-3 py-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/12 text-accent">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/12 text-accent dark:bg-accent/35 dark:text-accent-contrast">
                 <Icon name="clock" size={16} />
               </span>
               <span className="min-w-0 flex-1">
@@ -298,7 +298,7 @@ export function DateTimePicker({
             <button
               type="button"
               onClick={selectNow}
-              className="focus-ring rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary shadow-xs transition hover:bg-accent-soft"
+              className="focus-ring rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-contrast shadow-xs transition hover:bg-accent-soft dark:hover:bg-accent/85"
             >
               Agora
             </button>

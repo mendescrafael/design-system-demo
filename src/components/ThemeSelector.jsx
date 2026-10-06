@@ -117,7 +117,7 @@ export function ThemeSelector() {
                 title={`Tema: ${option.label.toLowerCase()}`}
                 className={`focus-ring grid h-10 w-full place-items-center rounded-sm transition ${
                   active
-                    ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary'
+                    ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-accent-contrast'
                     : 'text-text-secondary/75 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
                 }`}
                 onClick={() => {

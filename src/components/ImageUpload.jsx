@@ -165,7 +165,7 @@ export function ImageUpload({
       >
         <span
           className={`mb-3 grid h-11 w-11 place-items-center rounded-full transition ${
-            dragging ? 'bg-accent/18 text-accent' : 'bg-surface text-text-secondary shadow-xs'
+            dragging ? 'bg-accent/18 text-accent dark:bg-accent/35 dark:text-accent-contrast' : 'bg-surface text-text-secondary shadow-xs'
           }`}
           aria-hidden="true"
         >

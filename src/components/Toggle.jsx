@@ -43,7 +43,7 @@ export function Toggle({
         <span
           className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full shadow-xs transition-transform ${
             active
-              ? 'translate-x-6 bg-primary'
+              ? 'translate-x-6 bg-accent-contrast'
               : 'translate-x-1 border border-border-strong bg-surface shadow-sm dark:border-white/30'
           }`}
         />

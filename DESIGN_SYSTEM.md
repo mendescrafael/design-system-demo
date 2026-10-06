@@ -58,6 +58,7 @@ Exemplo conceitual:
     --color-primary: #131921;
     --color-secondary: #232f3e;
     --color-accent: #ffd814;
+    --color-accent-contrast: #131921;
     --color-brand-accent: #ff9900;
     --color-accent-soft: #febd69;
     --color-background: #f0f2f2;
@@ -147,7 +148,11 @@ A referência à Amazon é exclusivamente cromática. Tipografia, geometria, com
 ```text
 Primária:              #131921
 Secundária:            #232f3e
-Acento/CTA:            #ffd814
+Acento (tema claro):   #ffd814
+Acento (tema escuro):  #2162a1
+Texto sobre acento:
+  claro:                #131921
+  escuro:               #ffffff
 Marca / botão primário:#ff9900
 Acento suave:          #febd69
 Background:            #f0f2f2
@@ -170,9 +175,9 @@ A cor primária representa a base estrutural mais escura da variante Amazon e po
 
 A cor secundária cria profundidade dentro da família de tons escuros da variante e pode ser utilizada em surfaces escuras, navegação e seleção.
 
-### Acento / CTA — `#ffd814`
+### Acento / estados interativos
 
-O amarelo funciona como acento complementar da variante e deve ser reservado para CTA, seleção, foco e destaques de alta prioridade.
+No tema claro, `#ffd814` funciona como acento complementar. No tema escuro, o token `accent` muda para `#2162a1` e deve ser usado em seleção, foco e controles interativos como Toggle, Slider, paginação e calendário. Elementos preenchidos com `accent` devem usar o token `accent-contrast` (`#131921` no claro e `#ffffff` no escuro).
 
 ### Marca e botão primário — `#ff9900`
 
@@ -239,6 +244,8 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
 [data-theme="dark"] {
     --color-background: #131921;
     --color-surface: #232f3e;
+    --color-accent: #2162a1;
+    --color-accent-contrast: #ffffff;
     --color-text-primary: #f0f2f2;
     --color-text-secondary: #e6e6e6;
     --color-text-muted: #e6e6e6;
@@ -278,7 +285,7 @@ O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles 
 
 #### Seleção no tema escuro
 
-Tabs selecionadas e itens ativos da `Sidebar` devem usar `#ffd814` (`accent`) com texto `#131921` (`primary`). Essa cor de seleção deve permanecer visualmente distinta de `background` e `surface` do tema escuro.
+Tabs selecionadas, itens ativos da `Sidebar`, opções selecionadas e controles baseados em `accent` devem usar `#2162a1` no tema escuro, com `#ffffff` (`accent-contrast`) como foreground quando houver conteúdo sobre o preenchimento. Essa cor deve permanecer visualmente distinta de `background` e `surface`.
 
 ---
 
@@ -289,6 +296,7 @@ Tabs selecionadas e itens ativos da `Sidebar` devem usar `#ffd814` (`accent`) co
     --color-primary: #131921;
     --color-secondary: #232f3e;
     --color-accent: #ffd814;
+    --color-accent-contrast: #131921;
     --color-brand-accent: #ff9900;
     --color-accent-soft: #febd69;
     --color-background: #f0f2f2;
@@ -317,10 +325,11 @@ Cores semânticas de sucesso, atenção, erro e informação continuam independe
 #131921 sobre #ffd814  → aproximadamente 12,69:1
 #131921 sobre #ff9900  → aproximadamente 8,25:1
 #2162a1 sobre #ffffff  → aproximadamente 6,31:1
+#ffffff sobre #2162a1  → aproximadamente 6,31:1
 #0c3353 sobre #ffffff  → aproximadamente 13,01:1
 ```
 
-O CTA complementar `#ffd814` e o botão primário `#ff9900` devem utilizar `#131921` (`primary`) como texto, refletindo o uso de `text-primary` nos componentes. No tema claro, links usam `#2162a1` com hover `#0c3353`; no tema escuro, usam `#febd69` com hover `#ffd814`. Links não utilizam underline em hover.
+No tema claro, superfícies preenchidas por `accent` (`#ffd814`) usam `#131921` como foreground; no tema escuro, `accent` passa a `#2162a1` e usa `#ffffff` por meio de `accent-contrast`. O botão primário de marca permanece `#ff9900` com texto `#131921`. Links usam `#2162a1` com hover `#0c3353` no claro e `#febd69` com hover `#ffd814` no escuro, sem underline em hover.
 
 A acessibilidade permanece requisito estrutural do Design System.
 
@@ -834,7 +843,7 @@ Exemplo conceitual:
 />
 ```
 
-O foco dos inputs atuais utiliza `#ffd814` / token `accent`, com `ring` perceptível. A borda deve permanecer visível em todos os estados; no foco, deve migrar para o acento amarelo e trabalhar em conjunto com o `ring` acessível.
+O foco dos inputs utiliza o token `accent`: `#ffd814` no tema claro e `#2162a1` no tema escuro, com `ring` perceptível. A borda deve permanecer visível em todos os estados e trabalhar em conjunto com o `ring` acessível.
 
 Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind. Se um `Select` standalone for necessário futuramente, ele deve ser criado como primitive próprio e seguir o mesmo contrato pill/borda/foco.
 
@@ -880,7 +889,7 @@ Regras:
 
 - Usar `role="switch"` e `aria-checked`;
 - Área clicável deve incluir controle e rótulo;
-- Estado ativo utiliza `#ffd814` / `accent`;
+- Estado ativo utiliza `accent`: `#ffd814` no tema claro e `#2162a1` no tema escuro;
 - Estado inativo utiliza trilha neutra e borda explícita;
 - O thumb deve permanecer centralizado verticalmente dentro da trilha em todos os estados, preferencialmente por posicionamento geométrico (`top: 50%` + transformação vertical), sem depender de offset fixo;
 - No estado desativado, o thumb deve permanecer claramente visível, usando `surface`, borda `border-strong` e sombra discreta; não deve se confundir com a trilha;
@@ -897,7 +906,7 @@ Deve oferecer:
 - `min`, `max`, `step`, `value` e `defaultValue`;
 - Valor atual visível;
 - Limites mínimo e máximo legíveis;
-- Cor de acento derivada de `#ffd814`;
+- Cor de acento derivada do token `accent`: `#ffd814` no claro e `#2162a1` no escuro;
 - Navegação nativa por teclado;
 - Possibilidade de unidade/sufixo, como `%` ou `dias`.
 
@@ -938,7 +947,7 @@ Diretrizes:
 
 - A página ativa deve usar formato circular e contraste forte;
 - No tema claro, a página ativa utiliza `primary` com texto branco;
-- No tema escuro, a página ativa utiliza `accent` com texto `primary`;
+- No tema escuro, a página ativa utiliza `accent` (`#2162a1`) com texto `accent-contrast` (`#ffffff`);
 - Exibir ações `Anterior` e `Próximo` em capitalização normal, sem `uppercase`, acompanhadas respectivamente pelos ícones Lucide `MoveLeft` e `MoveRight`;
 - Desabilitar navegação anterior na primeira página e próxima na última;
 - Quando houver muitas páginas, utilizar elipses para reduzir ruído sem ocultar a primeira e a última página;
@@ -1425,6 +1434,7 @@ Exemplo inicial:
     --color-primary: #131921;
     --color-secondary: #232f3e;
     --color-accent: #ffd814;
+    --color-accent-contrast: #131921;
     --color-brand-accent: #ff9900;
     --color-accent-soft: #febd69;
 
@@ -1625,7 +1635,7 @@ Ubuntu Sans Mono
 
 A referência à Amazon deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso dos acentos amarelo e laranja devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do amarelo e laranja no tema claro, com `#2162a1` como acento interativo no tema escuro, devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 
