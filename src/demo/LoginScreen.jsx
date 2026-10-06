@@ -3,36 +3,38 @@ import { Button, Icon, Input, Toggle } from '../components/index.js'
 
 function LoginBrandPanel() {
   return (
-    <div className="flex h-full flex-col bg-primary p-7 text-primary-contrast sm:p-9 lg:p-10">
-      <div className="my-auto py-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-contrast/8 px-3 py-1.5 text-sm font-semibold text-primary-contrast/70">
-          <span className="h-2 w-2 rounded-full bg-accent" />
-          Ambiente demonstrativo
-        </div>
-        <h2 className="max-w-lg font-heading text-4xl font-bold leading-tight sm:text-5xl">
-          Operações com clareza, do acesso ao resultado.
-        </h2>
-        <p className="mt-4 max-w-lg text-base leading-7 text-primary-contrast/58">
-          Uma entrada simples e segura para uma interface operacional de alta densidade, sem ruído visual.
-        </p>
+    <div className="login-panel-gradient relative h-full overflow-hidden bg-primary text-primary-contrast">
+      <div className="relative z-10 flex h-full flex-col p-7 sm:p-9 lg:p-10">
+        <div className="my-auto py-10">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-contrast/8 px-3 py-1.5 text-sm font-semibold text-primary-contrast/70">
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            Ambiente demonstrativo
+          </div>
+          <h2 className="max-w-lg font-heading text-4xl font-bold leading-tight sm:text-5xl">
+            Operações com clareza, do acesso ao resultado.
+          </h2>
+          <p className="mt-4 max-w-lg text-base leading-7 text-primary-contrast/58">
+            Uma entrada simples e segura para uma interface operacional de alta densidade, sem ruído visual.
+          </p>
 
-        <div className="mt-8 space-y-3">
-          {[
-            'Tema claro, escuro ou seguindo o sistema',
-            'Controles acessíveis e navegação por teclado',
-            'Sessão demonstrativa isolada do backend',
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-3 text-base text-primary-contrast/75">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent dark:bg-accent/35 dark:text-accent-contrast">
-                <Icon name="check" size={14} />
-              </span>
-              {item}
-            </div>
-          ))}
+          <div className="mt-8 space-y-3">
+            {[
+              'Tema claro, escuro ou seguindo o sistema',
+              'Controles acessíveis e navegação por teclado',
+              'Sessão demonstrativa isolada do backend',
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3 text-base text-primary-contrast/75">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent dark:bg-accent/35 dark:text-accent-contrast">
+                  <Icon name="check" size={14} />
+                </span>
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
+
+        <div className="text-sm text-primary-contrast/35">Design System Demo · variante Amazon</div>
       </div>
-
-      <div className="text-sm text-primary-contrast/35">Design System Demo · variante Amazon</div>
     </div>
   )
 }

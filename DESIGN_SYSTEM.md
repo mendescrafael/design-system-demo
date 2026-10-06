@@ -1057,6 +1057,7 @@ Estrutura visual:
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
 - Não exibir marca, nome `Cookies Tecnologia` ou logo institucional na tela de login;
+- O painel visual esquerdo usa a classe reutilizável `login-panel-gradient`, cujo valor vem de `--gradient-login-panel` em `src/index.css`; o gradiente deve consumir apenas tokens da paleta escura, sem asset de imagem ou hex duplicado no componente.
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
 - A autenticação demonstrativa deve persistir em `localStorage` para sobreviver a refresh da página;
 - A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
