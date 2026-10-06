@@ -32,7 +32,9 @@ function applyTheme(preference) {
   root.style.colorScheme = resolved
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-  metaThemeColor?.setAttribute('content', resolved === 'dark' ? '#001e2b' : '#fafafa')
+  const themeColorVariable = resolved === 'dark' ? '--palette-dark-background' : '--palette-light-background'
+  const themeColor = window.getComputedStyle(root).getPropertyValue(themeColorVariable).trim()
+  if (themeColor) metaThemeColor?.setAttribute('content', themeColor)
 }
 
 export function ThemeSelector() {
@@ -117,8 +119,8 @@ export function ThemeSelector() {
                 title={`Tema: ${option.label.toLowerCase()}`}
                 className={`focus-ring grid h-10 w-full place-items-center rounded-sm transition ${
                   active
-                    ? 'bg-secondary text-white shadow-xs dark:bg-accent dark:text-primary'
-                    : 'text-text-secondary/75 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-white/8'
+                    ? 'bg-selection text-selection-contrast shadow-xs'
+                    : 'text-text-secondary/75 hover:bg-background hover:text-text-primary'
                 }`}
                 onClick={() => {
                   setTheme(option.id)

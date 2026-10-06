@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Icon.jsx'
 
-const TIME_ZONE = 'America/Fortaleza'
-const LOCALE = 'pt-BR'
-const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const DEFAULT_TIME_ZONE = 'America/Fortaleza'
+const DEFAULT_LOCALE = 'pt-BR'
 const pad = (value) => String(value).padStart(2, '0')
 
-function getFortalezaNow() {
+function getNow(timeZone) {
   const formatter = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -48,20 +47,39 @@ function parseDate(value) {
   return { year, month: month - 1, day }
 }
 
-function formatDisplay(date, time) {
+function formatDisplay(date, time, locale) {
   if (!date) return ''
-  const [year, month, day] = date.split('-')
-  return `${day}/${month}/${year}${time ? ` ${time}` : ''}`
+  const [year, month, day] = date.split('-').map(Number)
+  const label = new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+
+  return `${label}${time ? ` ${time}` : ''}`
 }
 
-function formatMonth(year, month) {
-  const label = new Intl.DateTimeFormat(LOCALE, {
+function formatMonth(year, month, locale) {
+  const label = new Intl.DateTimeFormat(locale, {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year, month, 1)))
 
   return label.charAt(0).toUpperCase() + label.slice(1)
+}
+
+function getWeekdays(locale) {
+  const formatter = new Intl.DateTimeFormat(locale, {
+    weekday: 'short',
+    timeZone: 'UTC',
+  })
+
+  return Array.from({ length: 7 }, (_, index) => {
+    const label = formatter.format(new Date(Date.UTC(2024, 0, 7 + index))).replace('.', '')
+    return label.charAt(0).toUpperCase() + label.slice(1)
+  })
 }
 
 function shiftMonth(year, month, offset) {
@@ -96,9 +114,13 @@ export function DateTimePicker({
   onChange,
   min,
   max,
+  locale = DEFAULT_LOCALE,
+  timeZone = DEFAULT_TIME_ZONE,
+  placeholder = 'dd/mm/aaaa hh:mm',
   className = '',
 }) {
-  const now = useMemo(() => getFortalezaNow(), [])
+  const now = useMemo(() => getNow(timeZone), [timeZone])
+  const weekdays = useMemo(() => getWeekdays(locale), [locale])
   const initial = splitValue(defaultValue ?? joinValue(now.date, now.time))
   const [internalDate, setInternalDate] = useState(initial.date)
   const [internalTime, setInternalTime] = useState(initial.time)
@@ -164,7 +186,7 @@ export function DateTimePicker({
   }
 
   const selectNow = () => {
-    const current = getFortalezaNow()
+    const current = getNow(timeZone)
     updateValue(current.date, current.time)
     const today = parseDate(current.date)
     setCursor({ year: today.year, month: today.month })
@@ -176,7 +198,7 @@ export function DateTimePicker({
 
   const minDate = min?.split('T')[0]
   const maxDate = max?.split('T')[0]
-  const displayValue = formatDisplay(date, time)
+  const displayValue = formatDisplay(date, time, locale)
 
   return (
     <div ref={wrapperRef} className={`relative ${className}`}>
@@ -187,7 +209,7 @@ export function DateTimePicker({
           type="text"
           readOnly
           value={displayValue}
-          placeholder="dd/mm/aaaa hh:mm"
+          placeholder={placeholder}
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -196,7 +218,7 @@ export function DateTimePicker({
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/12 hover:text-accent"
+          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/20 hover:text-accent-contrast dark:hover:bg-accent/35"
           aria-label="Abrir calendário"
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -223,7 +245,7 @@ export function DateTimePicker({
 
             <div className="text-center">
               <div className="font-heading text-sm font-semibold text-text-primary">
-                {formatMonth(cursor.year, cursor.month)}
+                {formatMonth(cursor.year, cursor.month, locale)}
               </div>
             </div>
 
@@ -261,7 +283,7 @@ export function DateTimePicker({
                   aria-pressed={selected}
                   className={`focus-ring grid aspect-square min-h-9 place-items-center rounded-full text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-25 ${
                     selected
-                      ? 'bg-accent text-primary shadow-xs'
+                      ? 'bg-accent text-accent-contrast shadow-xs'
                       : today
                         ? 'ring-1 ring-accent/60 text-text-primary hover:bg-accent/10'
                         : cell.currentMonth
@@ -277,7 +299,7 @@ export function DateTimePicker({
 
           <div className="mt-4 border-t border-border-soft pt-4">
             <label className="flex items-center gap-3 rounded-md bg-background/70 px-3 py-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/12 text-accent">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/20 text-accent-contrast dark:bg-accent/35">
                 <Icon name="clock" size={16} />
               </span>
               <span className="min-w-0 flex-1">
@@ -298,7 +320,7 @@ export function DateTimePicker({
             <button
               type="button"
               onClick={selectNow}
-              className="focus-ring rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary shadow-xs transition hover:bg-accent-soft"
+              className="focus-ring rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-contrast shadow-xs transition hover:bg-accent-soft dark:hover:bg-accent/85"
             >
               Agora
             </button>

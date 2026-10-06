@@ -56,9 +56,15 @@ Exemplo conceitual:
 ```css
 @theme static {
     --color-primary: #001e2b;
+    --color-primary-contrast: #ffffff;
     --color-secondary: #023430;
+    --color-secondary-contrast: #ffffff;
+    --color-selection: #023430;
+    --color-selection-contrast: #ffffff;
     --color-accent: #00ed64;
+    --color-accent-contrast: #001e2b;
     --color-brand-accent: #00ed64;
+    --color-brand-accent-contrast: #001e2b;
     --color-accent-soft: #00d95b;
     --color-background: #fafafa;
     --color-surface: #ffffff;
@@ -82,27 +88,30 @@ Button
 Card / CardHeader
 CopyableValue
 DateTimePicker
+Footer
 Icon
 ImageUpload
 Input
 Modal
 Pagination
 Sidebar
+SocialIcon
 Slider
 Table
 Tabs
 ThemeSelector
+TypographySelector
 Toast
 Toggle
 ```
 
-Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas, preservar atributos HTML nativos quando aplicável e aceitar `className` como mecanismo complementar de composição.
+Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas e preservar atributos HTML nativos quando aplicável. `className` é um mecanismo complementar de composição somente nos componentes que o expõem em seu contrato público; o catálogo oficial abaixo registra as props principais de cada primitive.
 
-Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
+Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `CreateProjectModal`, `ProjectTable`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. `demoData.js` funciona como fonte única de conteúdo da demo: copy, labels, descrições, dados fictícios, navegação, branding, credenciais demonstrativas, referências externas e metadados de versão. Os demais arquivos de `src/demo/` devem concentrar apenas composição, comportamento e renderização. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
 
 O arquivo `src/components/index.js` é o ponto oficial de exportação para facilitar descoberta, cópia e reutilização dos componentes entre projetos.
 
-Estar em `src/components/` significa fazer parte do catálogo exportado, mas não implica que toda API já seja completamente data-agnostic. Na implementação atual, `Breadcrumbs`, `Modal`, `Sidebar` e `Table` ainda preservam conteúdo específico da demonstração e devem ser parametrizados antes de uso em um domínio real quando esse conteúdo precisar variar.
+`Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` devem permanecer data-agnostic: conteúdo de domínio, linhas/colunas, usuário, navegação, links sociais e textos institucionais entram por props. Dados específicos desta demo pertencem a `src/demo/demoData.js`; componentes e composições não devem duplicar copy de domínio inline quando esse conteúdo puder ser referenciado a partir desse módulo.
 
 Não utilizar simultaneamente outro framework ou biblioteca de componentes, como Bootstrap, Material UI, Chakra ou equivalente, salvo decisão arquitetural futura explícita.
 
@@ -136,7 +145,7 @@ Também não deve ser usado Tailwind via CDN em produção.
 
 ### 2.1. Cores principais
 
-A variante `mongodb` utiliza uma paleta inspirada na identidade visual do MongoDB. Os valores cromáticos foram consolidados a partir da referência de paleta fornecida para esta variante e confrontados visualmente com o site e os recursos oficiais de marca do MongoDB.
+A variante `mongodb` utiliza uma paleta inspirada na identidade visual do MongoDB. Os valores cromáticos foram consolidados a partir da referência de paleta desta variante e confrontados com o site e os recursos oficiais de marca do MongoDB.
 
 Referências externas:
 
@@ -146,36 +155,44 @@ Referências externas:
 A referência ao MongoDB é exclusivamente cromática. Tipografia, geometria, componentes, arquitetura React/Tailwind e demais regras do Design System permanecem próprias deste projeto.
 
 ```text
-Primária:          #001e2b
-Secundária:        #023430
-Acento/CTA:        #00ed64
-Acento hover:      #00d95b
-Background:        #fafafa
-Surface:           #ffffff
-Texto secundário:  #4c5c59
-Texto muted:       #72807d
-Borda:             #d9dfd5
-Borda suave:       #e8ece5
-Borda forte:       #bcc7c2
-Link:              #023430
-Link hover:        #00d95b
+Primária:              #001e2b
+Secundária:            #023430
+Seleção (tema claro):  #023430
+Seleção (tema escuro): #00ed64
+Acento (tema claro):   #00ed64
+Acento (tema escuro):  #00ed64
+Texto sobre acento:
+  claro:                #001e2b
+  escuro:               #001e2b
+Marca / botão primário:#00ed64
+Acento suave:          #00d95b
+Background:            #fafafa
+Surface:               #ffffff
+Texto principal:       #001e2b
+Texto secundário:      #4c5c59
+Texto muted:           #72807d
+Borda:                 #d9dfd5
+Borda suave:           #e8ece5
+Borda forte:           #bcc7c2
+Link:                  #023430
+Link hover:            #00d95b
 ```
 
 ### Cor primária — `#001e2b`
 
-A cor primária representa a base estrutural escura da variante MongoDB e pode ser utilizada em fundos de alta hierarquia, overlays e texto principal no tema claro.
+A cor primária representa a base estrutural mais escura da variante MongoDB e pode ser utilizada em fundos de alta hierarquia, overlays e áreas institucionais.
 
 ### Cor secundária — `#023430`
 
-A cor secundária cria profundidade dentro da mesma família de verdes escuros e pode ser utilizada em surfaces escuras, navegação, seleção e links no tema claro.
+A cor secundária cria profundidade dentro da família de tons escuros da variante e é usada por ações secundárias e estruturas equivalentes. O estado de seleção consome o token semântico `selection`, que aponta para `secondary` no tema claro.
 
-### Acento / CTA — `#00ed64`
+### Acento / estados interativos
 
-O verde vivo é o principal acento da variante e deve ser reservado para CTA, confirmação, foco e destaques de marca.
+O token `accent` utiliza `#00ed64` nos temas claro e escuro. Ele é usado em foco e controles interativos como Toggle, Slider e calendário; seleção de navegação e estados equivalentes usam o token separado `selection`. Elementos preenchidos com `accent` usam `#001e2b` por meio de `accent-contrast`.
 
-### Acento hover — `#00d95b`
+### Marca e botão primário — `#00ed64`
 
-O tom `#00d95b` é a variação interativa do acento principal para hover e active.
+O verde `#00ed64` representa a marca e também o acento principal desta variante. `Button.primary` usa `brand-accent` com foreground `#001e2b`; `#00d95b` funciona como `accent-soft` para hover/active.
 
 ### Background e surface
 
@@ -187,6 +204,7 @@ Surface:    #ffffff
 ### Neutros funcionais
 
 ```text
+Texto principal:  #001e2b
 Texto secundário: #4c5c59
 Texto muted:      #72807d
 Borda:            #d9dfd5
@@ -194,7 +212,7 @@ Borda suave:      #e8ece5
 Borda forte:      #bcc7c2
 ```
 
-Esses tons preservam a leve dominante esverdeada da paleta e evitam introduzir cinzas desconectados da identidade.
+Esses tons preservam a leve dominante esverdeada da paleta MongoDB e evitam introduzir neutros desconectados da identidade.
 
 ### Links
 
@@ -212,7 +230,7 @@ Link:       #00ed64
 Link hover: #00d95b
 ```
 
-Em todos os temas, links não devem receber `underline` em hover. O hover deve usar a cor CTA hover `#00d95b` (`accent-soft`).
+Em todos os temas, links semânticos não devem receber `underline` em hover. O tema claro usa `#023430` e o escuro `#00ed64`; o hover usa `#00d95b` em ambos. Essas cores devem ser declaradas pelos próprios componentes/utilities de link; a regra global `a:hover` não deve impor `color`, evitando sobrescrever estados de componentes que também utilizam elementos `<a>`.
 
 ### 2.2. Temas claro, escuro e sistema
 
@@ -237,6 +255,10 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
 [data-theme="dark"] {
     --color-background: #001e2b;
     --color-surface: #023430;
+    --color-selection: #00ed64;
+    --color-selection-contrast: #001e2b;
+    --color-accent: #00ed64;
+    --color-accent-contrast: #001e2b;
     --color-text-primary: #fafafa;
     --color-text-secondary: #d9dfd5;
     --color-text-muted: #bcc7c2;
@@ -273,10 +295,11 @@ O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles 
 - `Claro` e `Escuro` sobrescrevem a preferência do sistema operacional;
 - `Sistema` deve acompanhar `prefers-color-scheme` em tempo real enquanto permanecer selecionado;
 - A preferência deve continuar persistida em `localStorage` pela chave `design-system-demo-theme`.
+- Em runtime, `ThemeSelector` deve obter a cor de `meta[name="theme-color"]` a partir das CSS custom properties; os dois valores no script inline de `index.html` são uma exceção mínima e intencional para o bootstrap anterior ao carregamento do CSS/React.
 
-#### Seleção no tema escuro
+#### Seleção por tema
 
-Tabs selecionadas e itens ativos da `Sidebar` devem usar `#00ed64` (`accent`) com texto `#001e2b` (`primary`). Essa cor de seleção deve permanecer visualmente distinta de `background` e `surface` do tema escuro.
+O token `selection` consolida estados selecionados equivalentes: `#023430` no tema claro com `#ffffff` e `#00ed64` no tema escuro com `#001e2b`. Tabs, Sidebar, ThemeSelector, TypographySelector, Breadcrumb atual, paginação e hover dos links sociais devem consumir `selection` + `selection-contrast`, sem repetir condicionais cromáticas por tema.
 
 ---
 
@@ -287,6 +310,7 @@ Tabs selecionadas e itens ativos da `Sidebar` devem usar `#00ed64` (`accent`) co
     --color-primary: #001e2b;
     --color-secondary: #023430;
     --color-accent: #00ed64;
+    --color-accent-contrast: #001e2b;
     --color-brand-accent: #00ed64;
     --color-accent-soft: #00d95b;
     --color-background: #fafafa;
@@ -304,6 +328,8 @@ Tabs selecionadas e itens ativos da `Sidebar` devem usar `#00ed64` (`accent`) co
 
 Cores semânticas de sucesso, atenção, erro e informação continuam independentes da identidade de marca.
 
+Os valores cromáticos efetivos devem ter **uma única fonte de verdade** em CSS custom properties de origem (`--palette-*`) em `src/index.css`. Os tokens semânticos `--color-*` referenciam essas propriedades. A aba `Tokens` deve ler os valores das próprias custom properties, sem duplicar hex em JavaScript. `selection`, `*-contrast`, `background`, `surface`, textos, links e bordas devem ser nomeados pelo papel real que exercem, mesmo quando dois tokens coincidirem cromaticamente em um tema. Valores compostos reutilizáveis que não precisam gerar utilities Tailwind, como `--gradient-login-panel`, podem permanecer em `:root`, mas devem ser derivados exclusivamente dos tokens/paleta existentes e nunca duplicar cores hardcoded no componente.
+
 ---
 
 ## 4. Contraste e acessibilidade
@@ -317,11 +343,11 @@ Cores semânticas de sucesso, atenção, erro e informação continuam independe
 #00ed64 sobre #001e2b  → aproximadamente 10,89:1
 ```
 
-O CTA `#00ed64` deve utilizar texto `#001e2b`. No tema claro, links usam `#023430`; no tema escuro, usam `#00ed64`. Em ambos os casos, o hover usa CTA hover `#00d95b` (`accent-soft`) e não utiliza underline.
+Superfícies preenchidas por `accent` ou `brand-accent` (`#00ed64`) usam `#001e2b` como foreground nos dois temas. No tema claro, links usam `#023430`; no tema escuro, `#00ed64`; o hover usa `#00d95b` em ambos, sem underline.
 
 A acessibilidade permanece requisito estrutural do Design System.
 
-**Nota de contraste conhecida:** o hover de link `#00d95b`, definido como regra visual desta variante, apresenta contraste aproximado de `1,82:1` sobre `#fafafa` e `1,90:1` sobre `#ffffff`. Portanto, esse estado transitório não atende WCAG AA de `4,5:1` para texto normal em superfícies claras. O estado normal do link permanece de alto contraste; se conformidade AA também for exigida durante hover, o token de hover deverá ser revisto.
+**Contraste dos links:** `#023430` sobre `#ffffff` apresenta contraste alto para texto normal. O hover `#00d95b`, definido como regra visual desta variante, possui contraste reduzido sobre superfícies claras e não deve ser usado como cor de texto persistente; se conformidade AA também for exigida durante hover, esse token deverá ser revisto.
 
 ---
 
@@ -330,6 +356,7 @@ A acessibilidade permanece requisito estrutural do Design System.
 Os recursos externos utilizados pela variante devem permanecer centralizados também na aba `Origens` do demo.
 
 - Ícones: https://lucide.dev/icons/
+- Ícones sociais: https://www.mingcute.com/
 - Paleta: https://www.mongodb.com/
 - Tipografia: https://fonts.google.com/
 
@@ -337,43 +364,56 @@ Os recursos externos utilizados pela variante devem permanecer centralizados tam
 
 ## 5. Sistema tipográfico
 
-A identidade utiliza três famílias tipográficas com responsabilidades distintas.
+A variante `mongodb` utiliza três papéis tipográficos semânticos e oferece dois presets intercambiáveis em runtime.
 
 ```text
+Preset Ubuntu
 Títulos:       Ubuntu
 Corpo/UI:      Ubuntu Sans
 Monoespaçado:  Ubuntu Sans Mono
+
+Preset Montserrat
+Títulos:       Montserrat
+Corpo/UI:      Inter
+Monoespaçado:  JetBrains Mono
 ```
 
-Essa separação deve ser mantida em toda a plataforma.
+Os componentes nunca devem depender diretamente do nome de uma família. Eles consomem exclusivamente `font-heading`, `font-body` e `font-mono`. O preset ativo redefine esses três tokens por `data-typography` no elemento `<html>`.
 
-Na demo atual, `src/index.css` carrega as famílias pelo Google Fonts com os seguintes pesos:
+O preset padrão é `ubuntu`. O `TypographySelector` permite alternância imediata para `montserrat`, persistindo a preferência em `localStorage` pela chave `design-system-demo-typography`. O bootstrap em `index.html` restaura a preferência antes da inicialização do React para reduzir troca visual durante a carga.
+
+Na demo atual, `src/index.css` carrega pelo Google Fonts:
 
 ```text
-Ubuntu Sans            400 / 500 / 600
-Ubuntu Sans Mono   400 / 500 / 600
-Ubuntu       600 / 700
+Ubuntu Sans       400 / 500 / 600
+Ubuntu Sans Mono  400 / 500 / 600
+Ubuntu            600 / 700
+Inter             400 / 500 / 600
+JetBrains Mono    400 / 500 / 600
+Montserrat        600 / 700
 ```
 
 ---
 
-## 6. Ubuntu — títulos
+## 6. Papel tipográfico de títulos
 
-Ubuntu deve ser utilizada para elementos de maior hierarquia visual.
+`font-heading` representa elementos de maior hierarquia visual.
 
-Fonte: https://fonts.google.com/specimen/Ubuntu.
+Mapeamento por preset:
+
+```text
+ubuntu     → Ubuntu
+montserrat → Montserrat
+```
 
 Aplicações:
 
-- `h1`;
-- `h2`;
-- `h3`;
-- Títulos de páginas;
-- Títulos de cards;
+- `h1`, `h2` e `h3`;
+- Títulos de páginas e cards;
 - Chamadas de destaque;
 - Grandes métricas;
 - Elementos institucionais;
-- Headings de landing pages;
+- Headings de landing pages.
 
 Pesos recomendados:
 
@@ -389,36 +429,24 @@ Exemplo:
 <h3 className="font-heading font-semibold">Título secundário</h3>
 ```
 
-Ubuntu não deve ser usada como fonte principal para textos longos.
+As famílias de heading não devem substituir `font-body` em textos longos.
+
+Referências: https://fonts.google.com/specimen/Ubuntu e https://fonts.google.com/specimen/Montserrat.
 
 ---
 
-## 7. Ubuntu Sans — interface e conteúdo
+## 7. Papel tipográfico de interface e conteúdo
 
-Ubuntu Sans deve ser a fonte padrão da aplicação.
+`font-body` é a tipografia padrão da aplicação.
 
-Ela deve ser utilizada em praticamente todos os componentes funcionais da interface.
+Mapeamento por preset:
 
-Fonte: https://fonts.google.com/specimen/Ubuntu+Sans.
+```text
+ubuntu     → Ubuntu Sans
+montserrat → Inter
+```
 
-Exemplos:
-
-- Parágrafos;
-- Menus;
-- Tabelas;
-- Formulários;
-- Labels;
-- Botões;
-- Badges;
-- Filtros;
-- Modais;
-- Notificações;
-- Breadcrumbs;
-- Tooltips;
-- Textos auxiliares;
-- Sidebar;
-- Navegação;
-- Dashboards;
+Ela deve ser utilizada em parágrafos, menus, tabelas, formulários, labels, botões, badges, filtros, modais, notificações, breadcrumbs, tooltips, Sidebar, navegação e dashboards.
 
 Pesos recomendados:
 
@@ -426,14 +454,6 @@ Pesos recomendados:
 400 — Regular
 500 — Medium
 600 — SemiBold
-```
-
-Uso aproximado:
-
-```text
-400 → conteúdo e textos corridos
-500 → labels, menus e botões
-600 → destaque e subtítulos de interface
 ```
 
 Exemplo:
@@ -444,60 +464,38 @@ Exemplo:
 </p>
 ```
 
+Referências: https://fonts.google.com/specimen/Ubuntu+Sans e https://fonts.google.com/specimen/Inter.
+
 ---
 
-## 8. Ubuntu Sans Mono — dados técnicos
+## 8. Papel tipográfico monoespaçado
 
-Ubuntu Sans Mono deve possuir função semântica dentro da plataforma.
+`font-mono` possui função semântica e identifica conteúdo técnico ou estruturado.
 
-Sua utilização deve indicar ao usuário que determinado conteúdo representa um valor técnico ou estruturado.
-
-Fonte: https://fonts.google.com/specimen/Ubuntu+Sans+Mono.
-
-Pode ser aplicada em:
-
-- Chaves de acesso;
-- Tokens;
-- IDs;
-- UUIDs;
-- Hashes;
-- Códigos Pix;
-- Identificadores;
-- Comandos;
-- Trechos de terminal;
-- Logs;
-- IPs;
-- URLs técnicas;
-- Snippets;
-- Valores copiáveis;
-
-Exemplos:
+Mapeamento por preset:
 
 ```text
-AH-VWFXR1XZN5
-
-550e8400-e29b-41d4-a716-446655440000
-
-make payment-approve-dev CODE=AH-VWFXR1XZN5
+ubuntu     → Ubuntu Sans Mono
+montserrat → JetBrains Mono
 ```
 
-Exemplo React/Tailwind:
+Pode ser aplicado em chaves de acesso, tokens, IDs, UUIDs, hashes, códigos Pix, identificadores, comandos, terminal, logs, IPs, URLs técnicas, snippets e valores copiáveis.
+
+Exemplo:
 
 ```jsx
 <code className="font-mono">AH-VWFXR1XZN5</code>
 ```
 
-Ubuntu Sans Mono não deve ser utilizada meramente como elemento decorativo.
+A família monoespaçada não deve ser usada meramente como decoração.
 
-Se um conteúdo utiliza essa família, ele deve possuir significado técnico.
+Referências: https://fonts.google.com/specimen/Ubuntu+Sans+Mono e https://fonts.google.com/specimen/JetBrains+Mono.
 
 ---
 
-## 9. Tokens tipográficos
+## 9. Tokens e seleção tipográfica
 
-A implementação deve evitar referências diretas às fontes dentro dos componentes.
-
-Utilizar tokens:
+A implementação deve manter os tokens semânticos como único contrato entre componentes e tipografia.
 
 ```css
 @theme static {
@@ -505,9 +503,21 @@ Utilizar tokens:
     --font-body: "Ubuntu Sans", sans-serif;
     --font-mono: "Ubuntu Sans Mono", monospace;
 }
+
+[data-typography="ubuntu"] {
+    --font-heading: "Ubuntu", sans-serif;
+    --font-body: "Ubuntu Sans", sans-serif;
+    --font-mono: "Ubuntu Sans Mono", monospace;
+}
+
+[data-typography="montserrat"] {
+    --font-heading: "Montserrat", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
 ```
 
-Isso deve disponibilizar utilities semânticas como:
+As utilities continuam estáveis:
 
 ```text
 font-heading
@@ -515,48 +525,16 @@ font-body
 font-mono
 ```
 
-Os componentes React devem consumir essas utilities em vez de declarar famílias diretamente.
+O `TypographySelector` deve:
 
-### 9.1. Escala tipográfica
+- usar `role="menu"` e opções `menuitemradio`;
+- indicar o preset ativo por `aria-checked`;
+- fechar após seleção, clique externo ou `Escape`;
+- aplicar o preset por `document.documentElement.dataset.typography`;
+- persistir a escolha em `localStorage`;
+- manter `Ubuntu` como fallback quando a preferência persistida for inválida ou indisponível.
 
-A plataforma deve utilizar uma escala tipográfica ligeiramente ampliada em relação aos padrões compactos de frameworks, priorizando legibilidade, presença visual e uma aparência contemporânea sem perder densidade operacional.
-
-A escala de referência validada no projeto demo é:
-
-```css
-@theme static {
-    --text-xs: 0.875rem;               /* 14px */
-    --text-xs--line-height: 1.25rem;     /* 20px */
-    --text-sm: 1rem;                     /* 16px */
-    --text-sm--line-height: 1.5rem;      /* 24px */
-    --text-base: 1.125rem;               /* 18px */
-    --text-base--line-height: 1.75rem;   /* 28px */
-    --text-lg: 1.25rem;                  /* 20px */
-    --text-lg--line-height: 1.875rem;    /* 30px */
-    --text-xl: 1.5rem;                   /* 24px */
-    --text-xl--line-height: 2rem;        /* 32px */
-    --text-2xl: 1.75rem;                 /* 28px */
-    --text-2xl--line-height: 2.25rem;    /* 36px */
-    --text-3xl: 2.125rem;                /* 34px */
-    --text-3xl--line-height: 2.625rem;   /* 42px */
-}
-```
-
-Os `line-height` acima são os valores efetivamente definidos em `src/index.css` e devem permanecer centralizados no tema, evitando divergência entre documentação e utilities geradas. A hierarquia relativa entre `xs`, `sm`, `base`, `lg`, `xl`, `2xl` e `3xl` deve ser preservada em toda a aplicação.
-
-Uso recomendado:
-
-```text
-xs    → metadados, auxiliares e microcopy
-sm    → labels, badges, textos secundários e células compactas
-base  → corpo padrão da aplicação e controles
-lg    → subtítulos e destaques intermediários
-xl    → títulos de cards e seções
-2xl   → títulos de página
-3xl   → destaques principais, métricas e headings de alta hierarquia
-```
-
-A escala deve ser definida centralmente no tema Tailwind. Evitar ajustar tamanhos de fonte isoladamente em componentes sem uma justificativa semântica clara.
+A troca de preset não deve exigir condicionais tipográficas dentro dos componentes React.
 
 ---
 
@@ -662,7 +640,7 @@ shadow-lg → modais, dropdowns e popovers
 
 ## 13. Bordas
 
-Os elementos e componentes não devem possuir bordas por padrão, **com exceção dos inputs e controles de formulário da variante `mongodb`, que devem possuir borda neutra explícita**. Para os demais componentes, a separação visual deve seguir, preferencialmente, esta ordem:
+Os elementos e componentes não devem possuir bordas por padrão. **Inputs visíveis que precisam de affordance de campo usam borda neutra explícita**, enquanto controles com contrato visual próprio seguem sua semântica: o `Toggle` usa `border-soft` no estado inativo e o `Slider` permanece explicitamente sem borda. Para os demais componentes, a separação visual deve seguir, preferencialmente, esta ordem:
 
 ```text
 1. Espaçamento;
@@ -695,7 +673,7 @@ Exemplo:
 
 Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas ou badges.
 
-Exceções atualmente implementadas incluem inputs e selects, trilha do `Toggle`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`.
+Exceções atualmente implementadas incluem inputs e selects, trilha/thumb inativos do `Toggle` com `border-soft`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`. O `Slider` é uma exceção inversa: neutraliza a aparência nativa e mantém track/thumb sem borda. A variante `outline` deve consumir `border` / `border-strong`, e não `secondary`, para preservar contraste em ambos os temas.
 
 ---
 
@@ -739,22 +717,22 @@ Valores arbitrários devem ser evitados sempre que possível.
 
 Botões devem ser implementados como um componente React reutilizável `Button`, estilizado com Tailwind CSS.
 
-O CTA principal deve utilizar o verde de acento.
+O CTA principal deve utilizar o verde de marca.
 
 A variante `primary` deve corresponder semanticamente a:
 
 ```text
-Background → #00ed64 / token accent
+Background → #00ed64 / token brand-accent
 Text       → #001e2b / token primary
 Radius     → pill / token radius-full
-Font       → Ubuntu Sans
+Font       → `font-body` do preset ativo
 Weight     → 600
 ```
 
 Hover de referência:
 
 ```text
-#00d95b
+#00d95b / token accent-soft
 ```
 
 A API do componente deve prever ao menos:
@@ -775,7 +753,7 @@ Comportamento de referência:
 
 ```text
 Default → fundo transparente
-Hover   → cor secundária com baixa opacidade
+Hover   → cor secundária com baixa opacidade; em superfícies escuras, usar uma sobreposição clara sutil quando a cor secundária se confundir com a própria `surface`
 Active  → reforço sutil da mesma família cromática
 Texto   → text-primary / text-secondary conforme o contexto
 ```
@@ -815,7 +793,7 @@ Características:
 - Fundo usando o token `surface` (`#ffffff` no tema claro e `#023430` no tema escuro);
 - Borda de `1px` por padrão usando `border` (`#d9dfd5` no tema claro), com reforço visual em hover, focus e erro;
 - Formato `pill` obrigatório, usando `radius-full / 9999px`;
-- Tipografia Ubuntu Sans;
+- Tipografia de interface por `font-body`;
 - Boa área clicável;
 - Estados claros de focus, erro e disabled;
 - Associação acessível entre label, controle, ajuda e mensagem de erro.
@@ -831,7 +809,7 @@ Exemplo conceitual:
 />
 ```
 
-O foco dos inputs atuais utiliza `#00ed64` / token `accent`, com `ring` perceptível. A borda deve permanecer visível em todos os estados; no foco, deve migrar para o acento verde e trabalhar em conjunto com o `ring` acessível.
+O foco dos inputs utiliza `#00ed64` / token `accent` em ambos os temas, com `ring` perceptível. A borda deve permanecer visível em todos os estados e trabalhar em conjunto com o `ring` acessível. O focus ring global também deve derivar diretamente de `accent`, sem hardcode específico por tema.
 
 Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind. Se um `Select` standalone for necessário futuramente, ele deve ser criado como primitive próprio e seguir o mesmo contrato pill/borda/foco.
 
@@ -877,11 +855,11 @@ Regras:
 
 - Usar `role="switch"` e `aria-checked`;
 - Área clicável deve incluir controle e rótulo;
-- Estado ativo utiliza `#00ed64` / `accent`;
-- Estado inativo utiliza trilha neutra e borda explícita;
+- Estado ativo utiliza `accent` (`#00ed64`) nos temas claro e escuro;
+- Estado inativo utiliza trilha neutra e borda semântica `border-soft`;
 - O thumb deve permanecer centralizado verticalmente dentro da trilha em todos os estados, preferencialmente por posicionamento geométrico (`top: 50%` + transformação vertical), sem depender de offset fixo;
-- No estado desativado, o thumb deve permanecer claramente visível, usando `surface`, borda `border-strong` e sombra discreta; não deve se confundir com a trilha;
-- No tema escuro, o thumb inativo deve manter borda clara translúcida suficiente para preservar sua forma;
+- No estado inativo, o thumb deve permanecer claramente visível, usando `surface`, borda `border-soft` e sombra discreta; não deve se confundir com a trilha;
+- A mesma regra `border-soft` deve valer nos temas claro e escuro, deixando a custom property resolver a intensidade apropriada;
 - Deve oferecer estados `hover`, `focus` e `disabled`;
 - Rótulo e descrição devem permanecer independentes da geometria do switch.
 
@@ -894,7 +872,9 @@ Deve oferecer:
 - `min`, `max`, `step`, `value` e `defaultValue`;
 - Valor atual visível;
 - Limites mínimo e máximo legíveis;
-- Cor de acento derivada de `#00ed64`;
+- Cor de acento derivada do token `accent` (`#00ed64`) nos temas claro e escuro;
+- O controle deve neutralizar a aparência nativa (`appearance: none`) e estilizar track/progress/thumb de forma explícita; track e thumb não possuem borda em WebKit/Blink nem Firefox;
+- Geometria do Slider deve reutilizar `spacing`, `radius-full` e `shadow-xs`, enquanto progresso e trilha usam `accent` e `border-soft` respectivamente;
 - Navegação nativa por teclado;
 - Possibilidade de unidade/sufixo, como `%` ou `dias`.
 
@@ -907,10 +887,10 @@ O popover deve seguir uma composição moderna semelhante a um date picker dedic
 Diretrizes:
 
 - Campo fechado com label, borda neutra, valor formatado e ícone de calendário à direita;
+- Ícones sobre fundos translúcidos de `accent` devem usar `accent-contrast`, evitando `text-accent` sobre a mesma família cromática;
 - Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
-- Locale de apresentação: `pt-BR`;
-- Fuso de referência obrigatório para cálculos internos: `America/Fortaleza` (UTC−03:00); essa informação não deve ser exibida visualmente no componente;
-- A identificação da data atual e o cálculo executado por `Agora` devem usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
+- `locale` e `timeZone` devem ser parametrizáveis; os defaults da demo são `pt-BR` e `America/Fortaleza`;
+- A identificação da data atual e o cálculo executado por `Agora` devem usar o `timeZone` configurado, independentemente do timezone do navegador;
 - Popover com cabeçalho de mês/ano em português e navegação por mês anterior/próximo;
 - Grade de sete colunas com dias da semana em português;
 - Dias de meses adjacentes podem permanecer visíveis com contraste reduzido;
@@ -919,7 +899,7 @@ Diretrizes:
 - Incluir seletor de horário em formato de 24 horas dentro do próprio popover;
 - O indicador nativo do navegador no `input[type="time"]` deve permanecer oculto; a interface deve exibir somente o ícone de relógio controlado pelo próprio `DateTimePicker`;
 - Exibir ações `Agora` e `Limpar` na base do popover;
-- `Agora` deve definir simultaneamente a data atual e o horário atual calculados em `America/Fortaleza`;
+- `Agora` deve definir simultaneamente a data atual e o horário atual calculados no `timeZone` configurado;
 - `Limpar` remove data e horário;
 - O popover deve fechar por clique/toque em qualquer área externa ao componente ou pela tecla `Escape`; o listener de interação externa deve ser robusto mesmo quando outros elementos interrompem propagação de eventos;
 - O gatilho deve usar `aria-haspopup="dialog"` e `aria-expanded`;
@@ -934,8 +914,8 @@ O componente `Pagination` deve oferecer navegação clara para coleções pagina
 Diretrizes:
 
 - A página ativa deve usar formato circular e contraste forte;
-- No tema claro, a página ativa utiliza `primary` com texto branco;
-- No tema escuro, a página ativa utiliza `accent` com texto `primary`;
+- No tema claro, a página ativa utiliza `selection` (`#023430`) com texto `#ffffff`;
+- No tema escuro, a página ativa utiliza `selection`/`accent` (`#00ed64`) com texto `#001e2b`;
 - Exibir ações `Anterior` e `Próximo` em capitalização normal, sem `uppercase`, acompanhadas respectivamente pelos ícones Lucide `MoveLeft` e `MoveRight`;
 - Desabilitar navegação anterior na primeira página e próxima na última;
 - Quando houver muitas páginas, utilizar elipses para reduzir ruído sem ocultar a primeira e a última página;
@@ -961,6 +941,7 @@ Diretrizes visuais:
 - Texto principal: `Arraste suas imagens aqui ou selecione`;
 - Texto auxiliar deve informar formatos e limites;
 - Hover e drag-over usam `accent` de forma sutil, sem preencher a área com cor saturada;
+- Durante drag-over, ícones sobre fundo derivado de `accent` devem usar `accent-contrast` para preservar legibilidade nos dois temas;
 - Quando o limite for atingido, a área deve comunicar estado indisponível sem desaparecer.
 
 Regras funcionais padrão:
@@ -990,6 +971,24 @@ Acessibilidade:
 - O input de arquivo pode permanecer visualmente oculto, mas deve possuir label acessível;
 - Ações de remoção devem usar `aria-label` com o nome do arquivo.
 
+
+### Footer institucional
+
+O componente reutilizável `Footer` recebe conteúdo institucional e links por props; dados concretos da Cookies Tecnologia ficam na camada de demo.
+
+O footer da aplicação autenticada deve:
+
+- ser visualmente mais alto que a versão compacta original, com respiro vertical generoso;
+- ser separado do conteúdo por uma linha horizontal no topo usando o token `border`;
+- exibir à esquerda o logo recebido por `logoSrc`/`logoAlt`; a demo reutiliza `src/assets/logo.svg`, mantendo o componente independente do asset concreto;
+- exibir a versão sem `font-mono` e sem bloco `code` de paleta;
+- oferecer botões somente com ícones para LinkedIn, Instagram, site oficial, e-mail e WhatsApp;
+- fornecer `aria-label` e `title` descritivos em todos os links de ícone;
+- usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide;
+- exibir `© 2026 Cookies Tecnologia` imediatamente abaixo do nome da empresa e posicionar os botões sociais abaixo desse copyright;
+- alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão;
+- fazer o hover dos botões sociais consumir `selection` + `selection-contrast`, exatamente como Tabs e demais estados selecionados equivalentes.
+
 ### 16.7. Tela de login
 
 A variante `mongodb` utiliza `src/demo/LoginScreen.jsx` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
@@ -997,20 +996,25 @@ A variante `mongodb` utiliza `src/demo/LoginScreen.jsx` como **primeira tela obr
 Estrutura visual:
 
 - O login deve ocupar integralmente o viewport: largura `100%` e altura mínima `100dvh`;
+- O campo `Usuário` deve receber foco automático quando a tela de login for renderizada;
 - Não deve existir wrapper externo com `max-width`, padding de página, borda, sombra ou radius envolvendo a tela inteira;
 - Em desktop, o layout utiliza duas áreas lado a lado ocupando toda a largura e altura disponível;
 - Em telas menores, as áreas podem empilhar verticalmente preservando a rolagem natural;
-- Área institucional escura usando `primary`;
+- Área visual esquerda escura usando `login-panel-gradient`, composta por `primary`, `secondary`, `dark-background` e `dark-accent` derivados da própria paleta;
 - Formulário em `surface`;
 - A tela de login utiliza uma escala tipográfica maior do que a interface operacional: headings, textos auxiliares, labels, inputs, toggle, link auxiliar e CTA devem priorizar legibilidade e presença visual sem alterar a escala do restante da aplicação;
-- `Input` e `Toggle` podem expor uma variante de tamanho maior (`size="lg"`) especificamente para esse contexto;
+- `Input` usa `size="lg"` neste contexto; o Toggle `Manter conectado` usa `size="md"` e `fullWidth={false}`, consumindo `text-sm` e largura intrínseca sem valor arbitrário;
 - Inputs com borda explícita;
-- CTA principal em `accent`;
+- CTA principal em `brand-accent` (`#00ed64`), por meio de `Button.primary`;
 - Mensagem de erro persistente junto ao campo de senha;
-- Integração com `Toggle` para a opção de manter a sessão;
+- O Toggle `Manter conectado` é reutilizado visualmente neste formulário, mas na implementação atual seu estado não está conectado à política de persistência; ele funciona como demonstração do primitive;
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
+- Não exibir marca, nome `Cookies Tecnologia` ou logo institucional na tela de login;
+- O gradiente do painel esquerdo é centralizado em `--gradient-login-panel` dentro de `src/index.css`, não usa asset de imagem e não duplica hex no componente;
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
+- Na implementação atual, toda autenticação demonstrativa válida é persistida em `localStorage` para sobreviver a refresh da página, independentemente do estado do Toggle `Manter conectado`;
+- A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
 - O login não deve existir como aba dentro da aplicação autenticada.
 
 Credenciais internas da demonstração:
@@ -1084,7 +1088,7 @@ Warning / Error
 → aria-live="assertive"
 ```
 
-O tempo de exibição automático pode usar aproximadamente `4s` como referência para mensagens simples, desde que o conteúdo não exija leitura prolongada ou ação obrigatória.
+O tempo de exibição automático da implementação atual é de `5s`. O toast deve exibir uma barra de progresso horizontal sincronizada com esse tempo, iniciando cheia e diminuindo da direita para a esquerda até o auto-dismiss. O valor deve ter uma única fonte em `TOAST_DURATION_MS`; a animação recebe a duração pelo componente, sem repetir `5s` no CSS.
 
 Toasts não devem substituir mensagens persistentes de validação de formulário, alerts críticos ou feedback que precise permanecer visível até resolução do usuário.
 
@@ -1132,9 +1136,9 @@ A área de navegação deve suportar crescimento do número de itens. Quando o c
 - Tornar a lista de navegação rolável com `overflow-y-auto`;
 - Evitar que a rolagem interna desloque elementos estruturais que precisam permanecer disponíveis.
 
-O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente.
+O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente. Sua largura estrutural deve vir de `--spacing-sidebar`, consumida tanto pelo componente quanto pelo offset do shell. Ícones dos itens devem herdar `currentColor` do próprio item, mantendo exatamente a mesma cor do texto em estados ativo, inativo, hover e nos dois temas.
 
-Na implementação atual, os itens de navegação, o item ativo e o bloco de perfil são dados fixos da demo. A API pública do componente expõe apenas `mobileOpen` e `onClose`; um projeto consumidor deve parametrizar itens, usuário e seleção ativa quando precisar de navegação dinâmica.
+Na implementação atual, o `Sidebar` recebe `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose` e `onLogout`. Os dados concretos da demo ficam em `src/demo/demoData.js`.
 
 ### 18.1. Breadcrumbs
 
@@ -1145,10 +1149,10 @@ A representação pode usar itens arredondados/chips, coerentes com a linguagem 
 Uso atual:
 
 ```jsx
-<Breadcrumbs />
+<Breadcrumbs items={items} />
 ```
 
-A implementação desta demo não possui um primitive separado `Breadcrumb` e atualmente renderiza o caminho fixo `Workspace → Visão geral`. Para reutilização com hierarquias variáveis, o componente deve ser parametrizado antes do uso em produto.
+O componente recebe uma coleção `items` e decide semanticamente entre link, ação expansível e item atual. O caminho concreto `Workspace → Visão geral` pertence à configuração da demo, não ao primitive.
 
 Diretrizes:
 
@@ -1162,7 +1166,7 @@ Diretrizes:
 
 ## 19. Tabelas e interfaces densas
 
-`Table.jsx` preserva semântica nativa de `table`, `thead`, `tbody`, `th` e `td` e materializa o padrão visual da variante. **Na implementação atual, porém, as linhas e colunas são fixas e o componente não recebe props**, portanto ele é uma referência visual exportada, não uma tabela data-driven genérica. Um projeto consumidor deve parametrizar os dados/colunas antes de usá-lo como primitive de domínio.
+`Table.jsx` preserva semântica nativa de `table`, `thead`, `tbody`, `th` e `td` e recebe `columns`, `rows`, `getRowKey` e `className`. Renderizações de domínio ficam nas colunas por meio de `render`; a tabela de projetos da demo é composta em `src/demo/ProjectTable.jsx`.
 
 Em aplicações orientadas a dados e operações, grande parte da experiência pode envolver:
 
@@ -1186,7 +1190,7 @@ Tabelas devem utilizar principalmente:
 
 - Backgrounds claros;
 - Separação por espaçamento, contraste de superfície ou zebra striping; bordas suaves apenas quando estritamente necessárias;
-- Tipografia Ubuntu Sans;
+- Tipografia de interface por `font-body`;
 - Cabeçalhos discretos;
 - Status visualmente claros;
 
@@ -1206,7 +1210,7 @@ Exemplo conceitual:
 <CopyableValue value="AH-VWFXR1XZN5" />
 ```
 
-O componente deve combinar os tokens equivalentes a fundo `#fafafa`, texto `#001e2b`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Pode manter o comportamento específico já validado para dados copiáveis; a obrigatoriedade de borda desta variante aplica-se aos inputs e controles de formulário.
+O componente deve combinar os tokens equivalentes a fundo `#fafafa`, texto `#001e2b`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Pode manter o comportamento específico já validado para dados copiáveis; borda não deve ser inferida por pertencer a um controle — cada primitive segue seu contrato semântico.
 
 Quando adequado, o componente deve incluir uma ação explícita de copiar.
 
@@ -1295,9 +1299,9 @@ Evitar movimentos puramente decorativos em áreas operacionais.
 
 ## 23. Ícones
 
-O sistema oficial de ícones da plataforma é **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/.
+O sistema oficial de ícones da plataforma é **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/. Para ícones de marca ausentes no Lucide, a demo pode usar MingCute Core Regular como fonte complementar.
 
-A implementação **atual desta demo** é autocontida: `src/components/Icon.jsx` mantém localmente apenas os SVG nodes Lucide utilizados pelo projeto. Não há dependência `lucide-react` em `package.json` ou `package-lock.json`.
+A implementação **atual desta demo** é autocontida: `src/components/Icon.jsx` mantém localmente apenas os SVG nodes Lucide utilizados pelo projeto, enquanto `src/components/SocialIcon.jsx` mantém o subset MingCute Core Regular usado no footer. Não há dependência React de bibliotecas de ícones em `package.json` ou `package-lock.json`.
 
 Exemplo atual:
 
@@ -1383,28 +1387,29 @@ Um mesmo significado deve possuir sempre a mesma representação.
 
 Exemplos:
 
-- Verde `#00ed64` → ação/CTA e destaque de marca;
-- Verde escuro `#023430` → profundidade e seleção;
-- Ubuntu Sans Mono → informação técnica;
+- Verde `#00ed64` → ação primária, acento e destaque de marca;
+- Verde escuro `#023430` → profundidade e seleção no tema claro;
+- `font-mono` → informação técnica, independentemente do preset;
 - Vermelho → erro ou ação destrutiva;
-- Ubuntu → hierarquia editorial;
-- Ubuntu Sans → interface;
+- `font-heading` → hierarquia editorial;
+- `font-body` → interface;
 - Lucide → sistema oficial de ícones; nesta demo, via subset local em `Icon.jsx`;
 - Superfície branca → camada de conteúdo;
-- Ausência de borda → padrão estrutural geral; inputs e controles de formulário desta variante são exceção e utilizam borda neutra explícita;
+- Ausência de borda → padrão estrutural geral; inputs visíveis usam borda neutra explícita quando precisam de affordance de campo, `Toggle` inativo usa `border-soft` e `Slider` permanece borderless;
 - Focus ring / outline acessível → indicador de interação, não borda decorativa;
 - Radius alto / pill → linguagem geométrica preferencial;
 - Ghost → hover/ações discretas sem criar superfície sólida concorrente;
 - Inputs, busca e filtros compactos → formato pill obrigatório;
 - Toast → feedback transitório semântico de sucesso, informação, aviso e erro;
 - ThemeSelector → escolha global entre claro, escuro e sistema;
+- TypographySelector → escolha global e persistida entre os presets tipográficos `Ubuntu` e `Montserrat`;
 - Tema escuro → reutilização dos mesmos tokens de marca com surfaces e textos semanticamente invertidos;
 - Scrollbar clean → suporte de navegação discreto e não decorativo;
 - Sombra → mudança de elevação;
 
 A consistência semântica é mais importante do que variações decorativas.
 
-No tema escuro, tabs e itens ativos da Sidebar devem usar uma cor de seleção que contraste claramente com `background` e `surface`, evitando que o estado selecionado se confunda com a própria superfície.
+Estados selecionados equivalentes devem consumir `selection` / `selection-contrast`, permitindo que claro e escuro mudem de valor sem alterar a estrutura dos componentes.
 
 ---
 
@@ -1422,6 +1427,7 @@ Exemplo inicial:
     --color-primary: #001e2b;
     --color-secondary: #023430;
     --color-accent: #00ed64;
+    --color-accent-contrast: #001e2b;
     --color-brand-accent: #00ed64;
     --color-accent-soft: #00d95b;
 
@@ -1443,7 +1449,7 @@ Exemplo inicial:
     --color-border-soft: #e8ece5;
     --color-border-strong: #bcc7c2;
 
-    /* Typography */
+    /* Typography — default Ubuntu; data-typography may override at runtime */
     --font-heading: "Ubuntu", sans-serif;
     --font-body: "Ubuntu Sans", sans-serif;
     --font-mono: "Ubuntu Sans Mono", monospace;
@@ -1506,6 +1512,8 @@ Os componentes React devem consumir esses tokens por utilities Tailwind, evitand
 
 Valores que não devam gerar utilities podem permanecer como CSS custom properties comuns fora de `@theme`.
 
+Valores compartilhados que afetam múltiplas camadas não devem ser repetidos: a largura da Sidebar usa `--spacing-sidebar`; a duração padrão do Toast é exposta por `TOAST_DURATION_MS` e aplicada também à animação visual; estilos semânticos de feedback são centralizados em `semanticStyles.js`.
+
 ### 27.1. Organização para reutilização
 
 A separação de responsabilidades é obrigatória:
@@ -1521,6 +1529,9 @@ src/demo/
 
 src/App.jsx
 → orquestra autenticação, shell da aplicação e troca de painéis
+
+index.html + TypographySelector
+→ restauram e alteram o preset tipográfico por `data-typography`
 ```
 
 Outro projeto deve conseguir localizar um componente pelo nome do arquivo e importá-lo pelo barrel file:
@@ -1544,36 +1555,43 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | Componente | Arquivo | Finalidade | Props/estados principais | Dependências internas | Uso mínimo |
 | --- | --- | --- | --- | --- | --- |
 | `Badge` | `src/components/Badge.jsx` | Status e rótulos compactos | `tone`, `children`; tons semânticos | Tailwind/tokens | `<Badge tone="success">Ativo</Badge>` |
-| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico fixo da demo | Sem props; conteúdo atual `Workspace → Visão geral` | `Icon` | `<Breadcrumbs />` |
+| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico reutilizável | `items` com `label`, `href`, `icon`, `current`, `expandable`, `onClick` | `Icon` | `<Breadcrumbs items={items} />` |
 | `Button` | `src/components/Button.jsx` | Ações primárias e secundárias | `variant`, `size`, `className`, props nativas | Tailwind/tokens | `<Button variant="primary">Salvar</Button>` |
 | `Card` / `CardHeader` | `src/components/Card.jsx` | Superfície e cabeçalho de conteúdo | `children`, `className`; `eyebrow`, `title`, `description`, `action` | Tailwind/tokens | `<Card><CardHeader title="Título" /></Card>` |
 | `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
-| `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `className` | `Icon`, `Intl` | `<DateTimePicker onChange={setDateTime} />` |
+| `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `locale`, `timeZone`, `placeholder`, `className` | `Icon`, `Intl` | `<DateTimePicker timeZone="America/Fortaleza" />` |
+| `Footer` | `src/components/Footer.jsx` | Rodapé institucional reutilizável | `brandName`, `copyright`, `version`, `technologyLabel`, `socialLinks`, `logo`, `logoSrc`, `logoAlt`, `logoLabel`, `className` | `SocialIcon` | `<Footer brandName="Empresa" logoSrc={logo} socialLinks={links} />` |
 | `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
 | `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
-| `Modal` | `src/components/Modal.jsx` | Modal de criação de projeto da demo | `open`, `onClose`; conteúdo interno fixo | `Button`, `CopyableValue`, `Icon`, `Input` | `<Modal open={open} onClose={close} />` |
+| `Modal` | `src/components/Modal.jsx` | Shell reutilizável de diálogo | `open`, `onClose`, `eyebrow`, `title`, `description`, `children`, `footer`, `closeLabel` | `Icon` | `<Modal open={open} title="Título">…</Modal>` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
-| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral da demo | `mobileOpen`, `onClose`; itens/perfil fixos | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
-| `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo | `<Slider label="Uso" suffix="%" />` |
-| `Table` | `src/components/Table.jsx` | Referência visual de tabela densa | Sem props; linhas/colunas fixas na demo | `Badge`, React/Tailwind | `<Table />` |
+| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral reutilizável | `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose`, `onLogout` | `Icon` | `<Sidebar sections={sections} activeItemId="overview" />` |
+| `SocialIcon` | `src/components/SocialIcon.jsx` | Ícones sociais de marca usados pelo Footer | `name`, `size`, `className` | SVG nodes MingCute Core Regular | `<SocialIcon name="linkedin" />` |
+| `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo + classe reutilizável `slider-control` em `src/index.css` | `<Slider label="Uso" suffix="%" />` |
+| `Table` | `src/components/Table.jsx` | Tabela data-driven reutilizável | `columns`, `rows`, `getRowKey`, `className`; `column.render` opcional | React/Tailwind | `<Table columns={columns} rows={rows} />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
-| `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`; success/info/warning/error | `Icon` | `<Toast toast={toast} onClose={close} />` |
-| `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
+| `TypographySelector` | `src/components/TypographySelector.jsx` | Alternância entre presets tipográficos | Estado interno persistido; `TYPOGRAPHY_PRESETS`, `TYPOGRAPHY_STORAGE_KEY` | `Icon`, `localStorage`, `data-typography` | `<TypographySelector />` |
+| `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`, `duration`; success/info/warning/error | `Icon`, `feedbackTones` | `<Toast toast={toast} onClose={close} />` |
+| `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size`, `fullWidth` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
 
 ### 27.3. Composições da demo
 
 | Composição | Arquivo | Responsabilidade |
 | --- | --- | --- |
+| `CreateProjectModal` | `src/demo/CreateProjectModal.jsx` | Conteúdo de domínio para o shell reutilizável `Modal` |
 | `LoginScreen` | `src/demo/LoginScreen.jsx` | Gate de autenticação demonstrativo |
 | `MetricCard` | `src/demo/MetricCard.jsx` | Composição de métrica do dashboard |
+| `ProjectTable` | `src/demo/ProjectTable.jsx` | Colunas, linhas e células da tabela de projetos da demo |
 | `OverviewPanel` | `src/demo/OverviewPanel.jsx` | Conteúdo da aba Visão geral |
 | `ComponentsPanel` | `src/demo/ComponentsPanel.jsx` | Catálogo visual/interativo dos componentes |
-| `TokensPanel` | `src/demo/TokensPanel.jsx` | Demonstração de cores, tipografia e geometria |
+| `TokensPanel` | `src/demo/TokensPanel.jsx` | Auditoria visual dos tokens reais de CSS, tipografia e geometria |
 | `OriginsPanel` | `src/demo/OriginsPanel.jsx` | Referências externas da variante |
 
-As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos.
+`src/demo/demoData.js` centraliza todo o conteúdo específico da demonstração: marca, logo, labels, navegação, usuário, links sociais, copy do shell e login, dados de métricas/tabela, conteúdo do catálogo de componentes, modal de projeto, referências de Origins, definições descritivas da aba Tokens, credenciais demonstrativas e versão exibida. O asset `src/assets/logo.svg` é importado uma vez nessa configuração e reutilizado por Sidebar e Footer; a tela de login permanece sem marca institucional. Strings puramente estruturais — classes CSS, nomes de ícones, IDs, valores de `role`, variantes e chaves internas — permanecem junto da implementação que as consome.
+
+As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos. Ao alterar textos ou dados fictícios da demo, a mudança deve ocorrer em `demoData.js`; os arquivos de composição só devem ser alterados quando houver mudança de estrutura, comportamento ou contrato de renderização.
 
 
 ---
@@ -1583,29 +1601,29 @@ As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto
 A composição da variante `mongodb` deve construir a seguinte percepção:
 
 ```text
-Ubuntu
-→ marca, hierarquia e presença.
+font-heading
+→ hierarquia e presença; Ubuntu ou Montserrat conforme o preset ativo.
 
-Ubuntu Sans
-→ clareza, interface e produtividade.
+font-body
+→ clareza, interface e produtividade; Ubuntu Sans ou Inter.
 
-Ubuntu Sans Mono
-→ tecnologia, identificadores e dados estruturados.
+font-mono
+→ tecnologia, identificadores e dados estruturados; Ubuntu Sans Mono ou JetBrains Mono.
 
 #001e2b
-→ estrutura principal, contraste e texto de alta hierarquia.
+→ estrutura principal, foreground sobre acento e maior contraste.
 
 #023430
-→ profundidade, seleção e superfícies escuras secundárias.
+→ profundidade, seleção no tema claro e superfícies escuras secundárias.
 
 #00ed64
-→ ação principal, CTA, foco e destaque de marca.
+→ ação primária, acento, seleção no tema escuro e destaque de marca.
 
 #00d95b
-→ hover, active e variação interativa do verde principal.
+→ hover/active e variação interativa do verde principal.
 
-#4c5c59 / #72807d
-→ textos secundários e muted.
+#023430 / #00ed64
+→ links nos temas claro e escuro, respectivamente.
 
 #d9dfd5 / #e8ece5 / #bcc7c2
 → separadores e bordas de exceção.
@@ -1617,9 +1635,9 @@ Ubuntu Sans Mono
 → superfície principal de cards, formulários e conteúdo.
 ```
 
-A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
+A referência ao MongoDB deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — presets tipográficos, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System. A troca entre Ubuntu e Montserrat é uma preferência interna da mesma variante e não cria branches distintas.
 
-Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, `Toggle` inativo com borda suave, `Slider` sem borda e com track/thumb próprios, input de data/hora, login full-screen como gate inicial obrigatório da demo e painel esquerdo em gradiente escuro sem imagem, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do verde de acento `#00ed64` devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

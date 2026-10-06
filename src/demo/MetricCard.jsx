@@ -8,7 +8,7 @@ export function MetricCard({ metric, index }) {
           <p className="text-sm font-medium text-text-secondary/70">{metric.label}</p>
           <p className="mt-2 font-heading text-2xl font-bold tracking-tight text-text-primary">{metric.value}</p>
         </div>
-        <div className={`grid h-9 w-9 place-items-center rounded-full ${index === 0 ? 'bg-accent/45 text-primary' : 'bg-background text-secondary'}`}>
+        <div className={`grid h-9 w-9 place-items-center rounded-full ${index === 0 ? 'bg-accent/45 text-accent-contrast' : 'bg-background text-text-secondary'}`}>
           <Icon name={index === 0 ? 'chart' : index === 1 ? 'users' : 'arrowUp'} size={18} />
         </div>
       </div>

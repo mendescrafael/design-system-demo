@@ -8,6 +8,7 @@ export function Toggle({
   onChange,
   disabled = false,
   size = 'md',
+  fullWidth = true,
   className = '',
 }) {
   const [internalChecked, setInternalChecked] = useState(defaultChecked)
@@ -30,21 +31,21 @@ export function Toggle({
       aria-checked={active}
       disabled={disabled}
       onClick={handleToggle}
-      className={`focus-ring flex w-full items-center gap-3 rounded-sm px-2 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${className}`}
+      className={`focus-ring flex items-center gap-3 rounded-sm px-2 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${fullWidth ? 'w-full' : 'w-auto shrink-0'} ${className}`}
     >
       <span
         aria-hidden="true"
         className={`relative inline-flex h-7 w-12 shrink-0 rounded-full border transition-colors ${
           active
             ? 'border-accent bg-accent'
-            : 'border-border-strong bg-border-soft dark:bg-white/10'
+            : 'border-border-soft bg-border-soft dark:bg-primary-contrast/10'
         }`}
       >
         <span
           className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full shadow-xs transition-transform ${
             active
-              ? 'translate-x-6 bg-primary'
-              : 'translate-x-1 border border-border-strong bg-surface shadow-sm dark:border-white/30'
+              ? 'translate-x-6 bg-accent-contrast'
+              : 'translate-x-1 border border-border-soft bg-surface shadow-sm'
           }`}
         />
       </span>
