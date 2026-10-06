@@ -1,6 +1,6 @@
 import companyLogo from '../assets/logo.svg'
 
-export const variantVersion = 'v0.0.26'
+export const variantVersion = 'v0.0.27'
 export const AUTH_STORAGE_KEY = 'design-system-demo-authenticated'
 
 export const tabs = [

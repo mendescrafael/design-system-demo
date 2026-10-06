@@ -1334,7 +1334,7 @@ Escala sugerida:
 32px+ → estados vazios e destaques
 ```
 
-O laranja `#ff9900` deve ser preferido para destaque de marca em ícones; `#febd69` pode reforçar hover/active, enquanto `#ffd814` permanece como acento complementar. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
+O laranja `#ff9900` deve ser preferido para destaque de marca em ícones; `#febd69` pode reforçar hover/active, enquanto `#ffd814` permanece como acento complementar. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes; o primitive `Icon` usa `strokeWidth=1` como padrão e permite sobrescrita explícita pela prop `strokeWidth`.
 
 ---
 
