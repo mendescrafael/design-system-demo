@@ -6,6 +6,7 @@ import {
   Input,
   Modal,
   Sidebar,
+  SocialIcon,
   Tabs,
   ThemeSelector,
   Toast,
@@ -23,8 +24,41 @@ const tabs = [
   { id: 'origins', label: 'Origens' },
 ]
 
+const AUTH_STORAGE_KEY = 'design-system-demo-authenticated'
+
+const socialLinks = [
+  { id: 'linkedin', label: 'LinkedIn da Cookies Tecnologia', href: 'https://www.linkedin.com/company/cookies-tecnologia/', external: true },
+  { id: 'instagram', label: 'Instagram da Cookies Tecnologia', href: 'https://www.instagram.com/cookiestecnologia/', external: true },
+  { id: 'web', label: 'Site oficial da Cookies Tecnologia', href: 'https://cookiestecnologia.com.br/', external: true },
+  { id: 'mail', label: 'E-mail contato@cookiestecnologia.com.br', href: 'mailto:contato@cookiestecnologia.com.br', external: false },
+  { id: 'whatsapp', label: 'WhatsApp (99) 99999-9999', href: 'https://wa.me/5599999999999', external: true },
+]
+
+function getStoredAuthentication() {
+  if (typeof window === 'undefined') return false
+
+  try {
+    return window.localStorage.getItem(AUTH_STORAGE_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+function persistAuthentication(value) {
+  try {
+    if (value) {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, 'true')
+    } else {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY)
+    }
+  } catch {
+    // O demo continua funcional durante a sessão mesmo sem acesso ao localStorage.
+  }
+}
+
+
 export default function App() {
-  const [authenticated, setAuthenticated] = useState(false)
+  const [authenticated, setAuthenticated] = useState(getStoredAuthentication)
   const [activeTab, setActiveTab] = useState('overview')
   const [modalOpen, setModalOpen] = useState(false)
   const [toast, setToast] = useState(null)
@@ -40,13 +74,27 @@ export default function App() {
     setToast({ type, ...overrides, id: Date.now() })
   }
 
+  const handleAuthenticated = () => {
+    persistAuthentication(true)
+    setAuthenticated(true)
+  }
+
+  const handleLogout = () => {
+    persistAuthentication(false)
+    setAuthenticated(false)
+    setActiveTab('overview')
+    setModalOpen(false)
+    setToast(null)
+    setMobileMenu(false)
+  }
+
   if (!authenticated) {
-    return <LoginScreen onAuthenticated={() => setAuthenticated(true)} />
+    return <LoginScreen onAuthenticated={handleAuthenticated} />
   }
 
   return (
     <div className="min-h-screen bg-background text-text-primary">
-      <Sidebar mobileOpen={mobileMenu} onClose={() => setMobileMenu(false)} />
+      <Sidebar mobileOpen={mobileMenu} onClose={() => setMobileMenu(false)} onLogout={handleLogout} />
       <Toast toast={toast} onClose={() => setToast(null)} />
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} />
 
@@ -83,12 +131,36 @@ export default function App() {
           {activeTab === 'tokens' && <TokensPanel />}
           {activeTab === 'origins' && <OriginsPanel />}
 
-          <footer className="mt-9 flex flex-col gap-3 py-6 text-xs text-text-secondary/55 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3">
-              <span>Design System Demo · React + Tailwind CSS · Lucide</span>
-              <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 font-mono text-xs font-semibold text-white shadow-xs">v0.0.13</span>
+          <footer className="mt-12 min-h-44 border-t border-border py-10 text-sm text-text-secondary/65">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex items-center gap-4">
+                <div
+                  aria-label="Espaço reservado para o logo da Cookies Tecnologia"
+                  className="h-16 w-16 shrink-0 rounded-md bg-surface shadow-xs"
+                />
+                <div>
+                  <div className="font-heading text-base font-bold text-text-primary">Cookies Tecnologia</div>
+                  <div className="mt-1">Design System Demo · React + Tailwind CSS · Lucide + MingCute</div>
+                  <span className="mt-3 inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-white shadow-xs">v0.0.14</span>
+                </div>
+              </div>
+
+              <nav className="flex flex-wrap items-center gap-2" aria-label="Redes sociais e contatos da Cookies Tecnologia">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noreferrer noopener' : undefined}
+                    aria-label={link.label}
+                    title={link.label}
+                    className="focus-ring grid h-11 w-11 place-items-center rounded-full bg-surface text-text-secondary/70 shadow-xs transition hover:bg-accent/12 hover:text-accent dark:hover:bg-accent dark:hover:text-accent-contrast"
+                  >
+                    <SocialIcon name={link.id} size={20} />
+                  </a>
+                ))}
+              </nav>
             </div>
-            <code className="font-mono">#131921 · #232f3e · #ffd814 · #ff9900 · #f0f2f2</code>
           </footer>
         </main>
       </div>

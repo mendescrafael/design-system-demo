@@ -8,6 +8,12 @@ const origins = [
     description: 'Catálogo de ícones utilizado pela interface.',
   },
   {
+    type: 'Ícones de marca',
+    name: 'Ícones sociais: MingCute',
+    url: 'https://www.mingcute.com/',
+    description: 'Fonte dos ícones sociais utilizados no footer.',
+  },
+  {
     type: 'Paleta',
     name: 'Paleta: Amazon',
     url: 'https://www.amazon.com.br/',

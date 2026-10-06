@@ -7,7 +7,7 @@ const items = [
   ['Relatórios', 'chart'],
 ]
 
-export function Sidebar({ mobileOpen, onClose }) {
+export function Sidebar({ mobileOpen, onClose, onLogout }) {
   return (
     <>
       {mobileOpen && <button className="fixed inset-0 z-30 bg-primary/40 lg:hidden" onClick={onClose} aria-label="Fechar menu" />}
@@ -52,6 +52,14 @@ export function Sidebar({ mobileOpen, onClose }) {
               </div>
               <Icon name="chevron" size={16} className="text-text-secondary/45" />
             </div>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="focus-ring mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-background px-3 py-2 text-sm font-semibold text-text-secondary transition hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-300"
+            >
+              <Icon name="logOut" size={16} />
+              Sair
+            </button>
           </div>
         </div>
       </aside>

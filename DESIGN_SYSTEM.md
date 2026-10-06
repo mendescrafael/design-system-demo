@@ -342,6 +342,7 @@ A acessibilidade permanece requisito estrutural do Design System.
 Os recursos externos utilizados pela variante devem permanecer centralizados também na aba `Origens` do demo.
 
 - Ícones: https://lucide.dev/icons/
+- Ícones sociais: https://www.mingcute.com/
 - Paleta: https://www.amazon.com.br/
 - Tipografia: https://fonts.google.com/
 
@@ -1002,6 +1003,19 @@ Acessibilidade:
 - O input de arquivo pode permanecer visualmente oculto, mas deve possuir label acessível;
 - Ações de remoção devem usar `aria-label` com o nome do arquivo.
 
+
+### Footer institucional
+
+O footer da aplicação autenticada deve:
+
+- ser visualmente mais alto que a versão compacta original, com respiro vertical generoso;
+- ser separado do conteúdo por uma linha horizontal no topo usando o token `border`;
+- reservar um bloco à esquerda para o futuro logo da Cookies Tecnologia;
+- exibir a versão sem `font-mono` e sem bloco `code` de paleta;
+- oferecer botões somente com ícones para LinkedIn, Instagram, site oficial, e-mail e WhatsApp;
+- fornecer `aria-label` e `title` descritivos em todos os links de ícone;
+- usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide.
+
 ### 16.7. Tela de login
 
 A variante `amazon` utiliza `src/demo/LoginScreen.jsx` como **primeira tela obrigatória da experiência**. A aplicação demo (sidebar, header, tabs e conteúdo operacional) só deve ser renderizada após autenticação bem-sucedida.
@@ -1023,6 +1037,8 @@ Estrutura visual:
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
+- A autenticação demonstrativa deve persistir em `localStorage` para sobreviver a refresh da página;
+- A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
 - O login não deve existir como aba dentro da aplicação autenticada.
 
 Credenciais internas da demonstração:
@@ -1307,9 +1323,9 @@ Evitar movimentos puramente decorativos em áreas operacionais.
 
 ## 23. Ícones
 
-O sistema oficial de ícones da plataforma é **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/.
+O sistema oficial de ícones da plataforma é **Lucide**, usando como referência o catálogo em https://lucide.dev/icons/. Para ícones de marca ausentes no Lucide, a demo pode usar MingCute Core Regular como fonte complementar.
 
-A implementação **atual desta demo** é autocontida: `src/components/Icon.jsx` mantém localmente apenas os SVG nodes Lucide utilizados pelo projeto. Não há dependência `lucide-react` em `package.json` ou `package-lock.json`.
+A implementação **atual desta demo** é autocontida: `src/components/Icon.jsx` mantém localmente apenas os SVG nodes Lucide utilizados pelo projeto, enquanto `src/components/SocialIcon.jsx` mantém o subset MingCute Core Regular usado no footer. Não há dependência React de bibliotecas de ícones em `package.json` ou `package-lock.json`.
 
 Exemplo atual:
 

@@ -86,17 +86,18 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 - Runtime: React `19.3.0` e React DOM `19.3.0`;
 - UI: Tailwind CSS `4.3.3`, integrado por `@tailwindcss/vite` `4.3.3`;
 - Tooling: Vite `8.3.0` e `@vitejs/plugin-react` `6.1.1`;
-- Ícones: Lucide como fonte visual, por meio do subset local em `src/components/Icon.jsx`; `lucide-react` **não está instalado** nesta demo;
+- Ícones: Lucide como fonte visual principal via subset local em `src/components/Icon.jsx`; ícones sociais de marca no footer usam subset local MingCute Core Regular em `src/components/SocialIcon.jsx`; nenhuma biblioteca de ícones React está instalada;
 - Fontes carregadas do Google Fonts: Ubuntu Sans `400/500/600`, Ubuntu Sans Mono `400/500/600` e Ubuntu `600/700`.
 
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.13`.
+- Variante de paleta `amazon`: `v0.0.14`.
 
 ## Origens
 
 - Ícones: https://lucide.dev/icons/;
+- Ícones sociais: https://www.mingcute.com/;
 - Paleta: https://www.amazon.com.br/;
 - Tipografia: https://fonts.google.com/.
 
