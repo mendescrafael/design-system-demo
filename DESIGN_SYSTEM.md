@@ -219,7 +219,7 @@ Link:       #febd69
 Link hover: #ffd814
 ```
 
-Em todos os temas, links não devem receber `underline` em hover. No tema claro, o hover deve usar `#0c3353`; no tema escuro, `#ffd814`.
+Em todos os temas, links semânticos não devem receber `underline` em hover. No tema claro, o hover de links deve usar `#0c3353`; no tema escuro, `#ffd814`. Essas cores devem ser declaradas pelos próprios componentes/utilities de link; a regra global `a:hover` não deve impor `color`, evitando sobrescrever estados de componentes que também utilizam elementos `<a>`.
 
 ### 2.2. Temas claro, escuro e sistema
 
@@ -1017,7 +1017,7 @@ O footer da aplicação autenticada deve:
 - usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide;
 - exibir `© 2026 Cookies Tecnologia` imediatamente abaixo do nome da empresa e posicionar os botões sociais abaixo desse copyright;
 - alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão;
-- usar hover sólido com `accent` + `accent-contrast` nos botões sociais, garantindo o mesmo peso visual nos temas claro e escuro.
+- fazer o hover dos botões sociais espelhar o estado selecionado das Tabs: `secondary` + branco no tema claro e `accent` + `accent-contrast` no tema escuro, preservando contraste equivalente dos ícones.
 
 ### 16.7. Tela de login
 
