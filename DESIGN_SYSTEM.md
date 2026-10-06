@@ -1333,7 +1333,7 @@ Escala sugerida:
 32px+ → estados vazios e destaques
 ```
 
-O verde `#00ed64` deve ser preferido para destaque de marca em ícones; `#00d95b` pode reforçar hover/active sem abandonar a mesma família cromática. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes.
+O verde `#00ed64` deve ser preferido para destaque de marca em ícones; `#00d95b` pode reforçar hover/active sem abandonar a mesma família cromática. Ícones Lucide devem respeitar espessura e tamanho consistentes entre contextos equivalentes; o primitive `Icon` usa `strokeWidth=1` como padrão e permite sobrescrita explícita pela prop `strokeWidth`.
 
 ---
 

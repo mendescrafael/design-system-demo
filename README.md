@@ -72,7 +72,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Tipografia selecionável em tempo real por `TypographySelector`, com preset padrão `Ubuntu`, alternativa `Montserrat`, persistência em `localStorage` (`design-system-demo-typography`) e aplicação por `data-typography` no elemento `<html>`;
 - Links: `#023430` no tema claro e `#00ed64` no tema escuro, ambos com hover `#00d95b` e sem underline;
 - Dois presets tipográficos em runtime: `Ubuntu` (`Ubuntu` / `Ubuntu Sans` / `Ubuntu Sans Mono`) e `Montserrat` (`Montserrat` / `Inter` / `JetBrains Mono`), mantendo `font-heading`, `font-body` e `font-mono` como contratos semânticos;
-- Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
+- Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido), com `strokeWidth=1` como espessura padrão;
 - Componentes sem borda por padrão; inputs visíveis usam borda neutra explícita, enquanto controles com contrato próprio seguem sua semântica — o `Toggle` inativo usa `border-soft` e o `Slider` é explicitamente borderless;
 - Todos os inputs visíveis usam formato `pill` (`radius-full`);
 - Links não utilizam underline em hover e usam `#00d95b` como hover em ambos os temas;
@@ -108,7 +108,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `mongodb`: `v0.0.29`.
+- Variante de paleta `mongodb`: `v0.0.30`.
 - Branch canônica da variante: `mongodb`; diferenças tipográficas são presets internos, não branches separadas.
 
 ## Origens

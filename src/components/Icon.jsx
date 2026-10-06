@@ -157,7 +157,7 @@ const iconNodes = {
   ],
 }
 
-export function Icon({ name, size = 20, className = '', strokeWidth = 2 }) {
+export function Icon({ name, size = 20, className = '', strokeWidth = 1 }) {
   const nodes = iconNodes[name] ?? iconNodes.grid
 
   return (
