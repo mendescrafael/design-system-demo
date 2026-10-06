@@ -95,6 +95,7 @@ Input
 Modal
 Pagination
 Sidebar
+SocialIcon
 Slider
 Table
 Tabs
@@ -103,7 +104,7 @@ Toast
 Toggle
 ```
 
-Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas, preservar atributos HTML nativos quando aplicável e aceitar `className` como mecanismo complementar de composição.
+Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas e preservar atributos HTML nativos quando aplicável. `className` é um mecanismo complementar de composição somente nos componentes que o expõem em seu contrato público; o catálogo oficial abaixo registra as props principais de cada primitive.
 
 Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `CreateProjectModal`, `ProjectTable`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. `demoData.js` funciona como fonte única de conteúdo da demo: copy, labels, descrições, dados fictícios, navegação, branding, credenciais demonstrativas, referências externas e metadados de versão. Os demais arquivos de `src/demo/` devem concentrar apenas composição, comportamento e renderização. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
 
@@ -1055,13 +1056,13 @@ Estrutura visual:
 - Inputs com borda explícita;
 - CTA principal em `brand-accent` (`#ff9900`), por meio de `Button.primary`;
 - Mensagem de erro persistente junto ao campo de senha;
-- Integração com `Toggle` para a opção de manter a sessão;
+- O Toggle `Manter conectado` é reutilizado visualmente neste formulário, mas na implementação atual seu estado não está conectado à política de persistência; ele funciona como demonstração do primitive;
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
 - Não exibir marca, nome `Cookies Tecnologia` ou logo institucional na tela de login;
 - O gradiente do painel esquerdo é centralizado em `--gradient-login-panel` dentro de `src/index.css`, não usa asset de imagem e não duplica hex no componente;
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
-- A autenticação demonstrativa deve persistir em `localStorage` para sobreviver a refresh da página;
+- Na implementação atual, toda autenticação demonstrativa válida é persistida em `localStorage` para sobreviver a refresh da página, independentemente do estado do Toggle `Manter conectado`;
 - A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
 - O login não deve existir como aba dentro da aplicação autenticada.
 
@@ -1611,6 +1612,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Modal` | `src/components/Modal.jsx` | Shell reutilizável de diálogo | `open`, `onClose`, `eyebrow`, `title`, `description`, `children`, `footer`, `closeLabel` | `Icon` | `<Modal open={open} title="Título">…</Modal>` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
 | `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral reutilizável | `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose`, `onLogout` | `Icon` | `<Sidebar sections={sections} activeItemId="overview" />` |
+| `SocialIcon` | `src/components/SocialIcon.jsx` | Ícones sociais de marca usados pelo Footer | `name`, `size`, `className` | SVG nodes MingCute Core Regular | `<SocialIcon name="linkedin" />` |
 | `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo + classe reutilizável `slider-control` em `src/index.css` | `<Slider label="Uso" suffix="%" />` |
 | `Table` | `src/components/Table.jsx` | Tabela data-driven reutilizável | `columns`, `rows`, `getRowKey`, `className`; `column.render` opcional | React/Tailwind | `<Table columns={columns} rows={rows} />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
