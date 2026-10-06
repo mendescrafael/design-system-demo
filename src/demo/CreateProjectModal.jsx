@@ -1,25 +1,32 @@
 import { Button, CopyableValue, Icon, Input, Modal } from '../components/index.js'
+import { createProjectModalContent } from './demoData.js'
 
 export function CreateProjectModal({ open, onClose }) {
+  const { eyebrow, title, description, cancelLabel, submitLabel, fields, generatedKey } = createProjectModalContent
+
   return (
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow="Workspace"
-      title="Criar novo projeto"
-      description="Configure os dados iniciais. Você poderá alterar tudo depois."
+      eyebrow={eyebrow}
+      title={title}
+      description={description}
       footer={(
         <>
-          <Button variant="ghost" onClick={onClose}>Cancelar</Button>
-          <Button onClick={onClose}><Icon name="plus" size={17} /> Criar projeto</Button>
+          <Button variant="ghost" onClick={onClose}>{cancelLabel}</Button>
+          <Button onClick={onClose}><Icon name="plus" size={17} /> {submitLabel}</Button>
         </>
       )}
     >
-      <Input label="Nome do projeto" placeholder="Ex.: Portal de clientes" />
-      <Input label="Identificador" defaultValue="PRJ-8NK2M4" hint="Identificadores usam Ubuntu Sans Mono na apresentação final." />
+      <Input label={fields.name.label} placeholder={fields.name.placeholder} />
+      <Input
+        label={fields.identifier.label}
+        defaultValue={fields.identifier.defaultValue}
+        hint={fields.identifier.hint}
+      />
       <div>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">Chave gerada</div>
-        <CopyableValue value="sk_live_8NK2M4XQ" />
+        <div className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{generatedKey.label}</div>
+        <CopyableValue value={generatedKey.value} />
       </div>
     </Modal>
   )

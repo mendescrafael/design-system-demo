@@ -62,7 +62,7 @@ import {
 
 Arquivos em `src/demo/` demonstram composição e integração, mas não fazem parte da API de primitives do Design System.
 
-Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. `Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` recebem conteúdo/estado por props; os dados específicos da demonstração ficam em `src/demo/`, com configurações compartilhadas em `demoData.js` e composições como `CreateProjectModal` e `ProjectTable`. O logo demonstrativo fica em `src/assets/logo.svg` e é referenciado uma única vez por `demoData.js`, sendo reutilizado por Sidebar e Footer.
+Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. `Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` recebem conteúdo/estado por props. Todo o conteúdo textual e os dados de domínio específicos da demonstração ficam centralizados em `src/demo/demoData.js`; os demais arquivos de `src/demo/` concentram composição, comportamento e renderização. O logo demonstrativo fica em `src/assets/logo.svg` e é referenciado uma única vez por `demoData.js`, sendo reutilizado por Sidebar e Footer.
 
 ## Diretrizes aplicadas
 
@@ -80,6 +80,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Estados selecionados equivalentes usam o token `selection`: `#232f3e` no tema claro e `#2162a1` no escuro, com `selection-contrast` como foreground;
 - Estados de hover, foco, seleção e ícones auxiliares usam tokens semânticos equivalentes entre claro e escuro, evitando combinações de baixo contraste;
 - A paleta possui uma única fonte de verdade em CSS custom properties; a aba Tokens lê esses valores diretamente, sem duplicar hex em JavaScript;
+- `src/demo/demoData.js` é a fonte única de copy e dados fictícios da demonstração: shell, login, catálogo de componentes, overview, tabela, modal, Tokens e Origins consomem esse módulo em vez de manter textos de domínio inline;
 - Valores semânticos compartilhados de feedback (success/info/warning/danger), largura da Sidebar e duração dos Toasts foram centralizados para evitar divergência entre componentes;
 - Toggle, Slider e input compacto de data/hora com popover customizado; `DateTimePicker` aceita `locale` e `timeZone`, usando `pt-BR` e `America/Fortaleza` como defaults da demo;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
@@ -104,7 +105,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.23`.
+- Variante de paleta `amazon`: `v0.0.24`.
 
 ## Origens
 

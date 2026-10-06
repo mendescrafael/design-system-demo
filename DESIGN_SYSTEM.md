@@ -105,11 +105,11 @@ Toggle
 
 Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas, preservar atributos HTML nativos quando aplicável e aceitar `className` como mecanismo complementar de composição.
 
-Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `CreateProjectModal`, `ProjectTable`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`, além de `demoData.js` para dados/configurações do exemplo. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
+Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `CreateProjectModal`, `ProjectTable`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. `demoData.js` funciona como fonte única de conteúdo da demo: copy, labels, descrições, dados fictícios, navegação, branding, credenciais demonstrativas, referências externas e metadados de versão. Os demais arquivos de `src/demo/` devem concentrar apenas composição, comportamento e renderização. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
 
 O arquivo `src/components/index.js` é o ponto oficial de exportação para facilitar descoberta, cópia e reutilização dos componentes entre projetos.
 
-`Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` devem permanecer data-agnostic: conteúdo de domínio, linhas/colunas, usuário, navegação, links sociais e textos institucionais entram por props. Dados específicos desta demo pertencem a `src/demo/`.
+`Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` devem permanecer data-agnostic: conteúdo de domínio, linhas/colunas, usuário, navegação, links sociais e textos institucionais entram por props. Dados específicos desta demo pertencem a `src/demo/demoData.js`; componentes e composições não devem duplicar copy de domínio inline quando esse conteúdo puder ser referenciado a partir desse módulo.
 
 Não utilizar simultaneamente outro framework ou biblioteca de componentes, como Bootstrap, Material UI, Chakra ou equivalente, salvo decisão arquitetural futura explícita.
 
@@ -1631,9 +1631,9 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `TokensPanel` | `src/demo/TokensPanel.jsx` | Auditoria visual dos tokens reais de CSS, tipografia e geometria |
 | `OriginsPanel` | `src/demo/OriginsPanel.jsx` | Referências externas da variante |
 
-`src/demo/demoData.js` centraliza marca, logo, labels, navegação, usuário, links sociais, textos institucionais e versão exibida pelo shell da demonstração. O asset `src/assets/logo.svg` é importado uma vez nessa configuração e reutilizado por Sidebar e Footer; a tela de login permanece sem marca institucional.
+`src/demo/demoData.js` centraliza todo o conteúdo específico da demonstração: marca, logo, labels, navegação, usuário, links sociais, copy do shell e login, dados de métricas/tabela, conteúdo do catálogo de componentes, modal de projeto, referências de Origins, definições descritivas da aba Tokens, credenciais demonstrativas e versão exibida. O asset `src/assets/logo.svg` é importado uma vez nessa configuração e reutilizado por Sidebar e Footer; a tela de login permanece sem marca institucional. Strings puramente estruturais — classes CSS, nomes de ícones, IDs, valores de `role`, variantes e chaves internas — permanecem junto da implementação que as consome.
 
-As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos.
+As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos. Ao alterar textos ou dados fictícios da demo, a mudança deve ocorrer em `demoData.js`; os arquivos de composição só devem ser alterados quando houver mudança de estrutura, comportamento ou contrato de renderização.
 
 
 ---
