@@ -151,7 +151,7 @@ export default function App() {
                         rel={link.external ? 'noreferrer noopener' : undefined}
                         aria-label={link.label}
                         title={link.label}
-                        className="focus-ring grid h-11 w-11 place-items-center rounded-full bg-surface text-text-secondary/70 shadow-xs transition hover:bg-accent/12 hover:text-accent dark:hover:bg-accent dark:hover:text-accent-contrast"
+                        className="focus-ring grid h-11 w-11 place-items-center rounded-full bg-surface text-text-secondary/70 shadow-xs transition hover:bg-accent hover:text-accent-contrast"
                       >
                         <SocialIcon name={link.id} size={20} />
                       </a>
@@ -162,7 +162,7 @@ export default function App() {
 
               <div className="lg:text-right">
                 <div>Design System Demo · React + Tailwind CSS · Lucide + MingCute</div>
-                <span className="mt-3 inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-white shadow-xs">v0.0.15</span>
+                <span className="mt-3 inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-white shadow-xs">v0.0.16</span>
               </div>
             </div>
           </footer>

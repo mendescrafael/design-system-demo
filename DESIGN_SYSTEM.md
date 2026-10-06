@@ -1016,7 +1016,8 @@ O footer da aplicação autenticada deve:
 - fornecer `aria-label` e `title` descritivos em todos os links de ícone;
 - usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide;
 - exibir `© 2026 Cookies Tecnologia` imediatamente abaixo do nome da empresa e posicionar os botões sociais abaixo desse copyright;
-- alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão.
+- alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão;
+- usar hover sólido com `accent` + `accent-contrast` nos botões sociais, garantindo o mesmo peso visual nos temas claro e escuro.
 
 ### 16.7. Tela de login
 
