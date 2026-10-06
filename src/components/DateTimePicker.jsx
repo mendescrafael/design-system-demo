@@ -196,7 +196,7 @@ export function DateTimePicker({
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/12 hover:text-accent dark:hover:bg-accent dark:hover:text-accent-contrast"
+          className="focus-ring absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-text-secondary/60 transition hover:bg-accent/20 hover:text-accent-contrast dark:hover:bg-accent/35"
           aria-label="Abrir calendário"
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -277,7 +277,7 @@ export function DateTimePicker({
 
           <div className="mt-4 border-t border-border-soft pt-4">
             <label className="flex items-center gap-3 rounded-md bg-background/70 px-3 py-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/12 text-accent dark:bg-accent/35 dark:text-accent-contrast">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/20 text-accent-contrast dark:bg-accent/35">
                 <Icon name="clock" size={16} />
               </span>
               <span className="min-w-0 flex-1">

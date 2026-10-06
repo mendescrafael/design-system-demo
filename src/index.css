@@ -153,8 +153,8 @@ a:hover {
 }
 
 ::selection {
-  background: rgb(255 216 20 / 0.48);
-  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-accent) 48%, transparent);
+  color: var(--color-accent-contrast);
 }
 
 .scrollbar-soft {
@@ -163,7 +163,7 @@ a:hover {
 }
 
 .focus-ring:focus-visible {
-  outline: 3px solid rgb(255 216 20 / 0.55);
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
   outline-offset: 2px;
 }
 
@@ -191,10 +191,6 @@ a:hover {
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 3px 8px rgb(0 0 0 / 0.16);
   --shadow-md: 0 4px 16px rgb(0 0 0 / 0.24);
   --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.28);
-}
-
-[data-theme="dark"] .focus-ring:focus-visible {
-  outline-color: rgb(33 98 161 / 0.70);
 }
 
 [data-theme="dark"] * {

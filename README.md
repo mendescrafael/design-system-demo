@@ -70,6 +70,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
 - Estados selecionados e controles baseados em `accent` no tema escuro usam `#2162a1`, com foreground claro para contraste;
+- Estados de hover, foco, seleção e ícones auxiliares usam tokens semânticos equivalentes entre claro e escuro, evitando combinações de baixo contraste;
 - Toggle, Slider e input compacto de data/hora com popover customizado, horário, formato `pt-BR`, ação `Agora` e cálculo interno em `America/Fortaleza`;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
 - O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados e, quando desativado, continua visível por borda e sombra;
@@ -92,7 +93,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.17`.
+- Variante de paleta `amazon`: `v0.0.18`.
 
 ## Origens
 

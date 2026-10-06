@@ -708,7 +708,7 @@ Exemplo:
 
 Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas ou badges.
 
-Exceções atualmente implementadas incluem inputs e selects, trilha do `Toggle`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`.
+Exceções atualmente implementadas incluem inputs e selects, trilha do `Toggle`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`. A variante `outline` deve consumir `border` / `border-strong`, e não `secondary`, para preservar contraste em ambos os temas.
 
 ---
 
@@ -788,7 +788,7 @@ Comportamento de referência:
 
 ```text
 Default → fundo transparente
-Hover   → cor secundária com baixa opacidade
+Hover   → cor secundária com baixa opacidade; em superfícies escuras, usar uma sobreposição clara sutil quando a cor secundária se confundir com a própria `surface`
 Active  → reforço sutil da mesma família cromática
 Texto   → text-primary / text-secondary conforme o contexto
 ```
@@ -844,7 +844,7 @@ Exemplo conceitual:
 />
 ```
 
-O foco dos inputs utiliza o token `accent`: `#ffd814` no tema claro e `#2162a1` no tema escuro, com `ring` perceptível. A borda deve permanecer visível em todos os estados e trabalhar em conjunto com o `ring` acessível.
+O foco dos inputs utiliza o token `accent`: `#ffd814` no tema claro e `#2162a1` no tema escuro, com `ring` perceptível. A borda deve permanecer visível em todos os estados e trabalhar em conjunto com o `ring` acessível. O focus ring global também deve derivar diretamente de `accent`, sem hardcode específico por tema.
 
 Não criar classes CSS paralelas `.input`, `.select`, `.field` quando a mesma decisão puder ser encapsulada pelo componente React e pelas utilities Tailwind. Se um `Select` standalone for necessário futuramente, ele deve ser criado como primitive próprio e seguir o mesmo contrato pill/borda/foco.
 
@@ -920,6 +920,7 @@ O popover deve seguir uma composição moderna semelhante a um date picker dedic
 Diretrizes:
 
 - Campo fechado com label, borda neutra, valor formatado e ícone de calendário à direita;
+- Ícones sobre fundos translúcidos de `accent` devem usar `accent-contrast`, evitando `text-accent` sobre a mesma família cromática;
 - Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
 - Locale de apresentação: `pt-BR`;
 - Fuso de referência obrigatório para cálculos internos: `America/Fortaleza` (UTC−03:00); essa informação não deve ser exibida visualmente no componente;
@@ -974,6 +975,7 @@ Diretrizes visuais:
 - Texto principal: `Arraste suas imagens aqui ou selecione`;
 - Texto auxiliar deve informar formatos e limites;
 - Hover e drag-over usam `accent` de forma sutil, sem preencher a área com cor saturada;
+- Durante drag-over, ícones sobre fundo derivado de `accent` devem usar `accent-contrast` para preservar legibilidade nos dois temas;
 - Quando o limite for atingido, a área deve comunicar estado indisponível sem desaparecer.
 
 Regras funcionais padrão:

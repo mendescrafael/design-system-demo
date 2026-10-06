@@ -162,7 +162,7 @@ export default function App() {
 
               <div className="lg:text-right">
                 <div>Design System Demo · React + Tailwind CSS · Lucide + MingCute</div>
-                <span className="mt-3 inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-white shadow-xs">v0.0.17</span>
+                <span className="mt-3 inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-white shadow-xs">v0.0.18</span>
               </div>
             </div>
           </footer>
