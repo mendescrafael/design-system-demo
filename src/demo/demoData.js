@@ -1,6 +1,6 @@
 import companyLogo from '../assets/logo.svg'
 
-export const variantVersion = 'v0.0.21'
+export const variantVersion = 'v0.0.22'
 
 export const tabs = [
   { id: 'overview', label: 'Visão geral' },

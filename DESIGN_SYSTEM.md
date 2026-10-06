@@ -904,10 +904,10 @@ Regras:
 - Usar `role="switch"` e `aria-checked`;
 - Área clicável deve incluir controle e rótulo;
 - Estado ativo utiliza `accent`: `#ffd814` no tema claro e `#2162a1` no tema escuro;
-- Estado inativo utiliza trilha neutra e borda explícita;
+- Estado inativo utiliza trilha neutra e borda semântica `border-soft`;
 - O thumb deve permanecer centralizado verticalmente dentro da trilha em todos os estados, preferencialmente por posicionamento geométrico (`top: 50%` + transformação vertical), sem depender de offset fixo;
-- No estado desativado, o thumb deve permanecer claramente visível, usando `surface`, borda `border-strong` e sombra discreta; não deve se confundir com a trilha;
-- No tema escuro, o thumb inativo deve manter borda clara translúcida suficiente para preservar sua forma;
+- No estado inativo, o thumb deve permanecer claramente visível, usando `surface`, borda `border-soft` e sombra discreta; não deve se confundir com a trilha;
+- A mesma regra `border-soft` deve valer nos temas claro e escuro, deixando a custom property resolver a intensidade apropriada;
 - Deve oferecer estados `hover`, `focus` e `disabled`;
 - Rótulo e descrição devem permanecer independentes da geometria do switch.
 
@@ -921,6 +921,8 @@ Deve oferecer:
 - Valor atual visível;
 - Limites mínimo e máximo legíveis;
 - Cor de acento derivada do token `accent`: `#ffd814` no claro e `#2162a1` no escuro;
+- O controle deve neutralizar a aparência nativa (`appearance: none`) e estilizar track/progress/thumb de forma explícita; track e thumb não possuem borda em WebKit/Blink nem Firefox;
+- Geometria do Slider deve reutilizar `spacing`, `radius-full` e `shadow-xs`, enquanto progresso e trilha usam `accent` e `border-soft` respectivamente;
 - Navegação nativa por teclado;
 - Possibilidade de unidade/sufixo, como `%` ou `dias`.
 

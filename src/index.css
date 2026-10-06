@@ -220,6 +220,62 @@ a:hover {
   background: var(--gradient-login-panel);
 }
 
+.slider-control {
+  height: var(--spacing-5);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+}
+
+.slider-control::-webkit-slider-runnable-track {
+  height: var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0%,
+    var(--color-accent) var(--slider-progress),
+    var(--color-border-soft) var(--slider-progress),
+    var(--color-border-soft) 100%
+  );
+}
+
+.slider-control::-webkit-slider-thumb {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  margin-top: calc((var(--spacing-2) - var(--spacing-5)) / 2);
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.slider-control::-moz-range-track {
+  height: var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border-soft);
+}
+
+.slider-control::-moz-range-progress {
+  height: var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.slider-control::-moz-range-thumb {
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-xs);
+}
+
 /* Theme system: the resolved theme is applied to <html data-theme="...">. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
