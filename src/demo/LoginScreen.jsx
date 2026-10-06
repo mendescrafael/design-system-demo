@@ -4,14 +4,6 @@ import { Button, Icon, Input, Toggle } from '../components/index.js'
 function LoginBrandPanel() {
   return (
     <div className="flex h-full flex-col bg-primary p-7 text-primary-contrast sm:p-9 lg:p-10">
-      <div className="flex items-center gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-contrast">N</div>
-        <div>
-          <div className="font-heading text-base font-bold">NexaCloud</div>
-          <div className="text-sm text-primary-contrast/45">Control Center</div>
-        </div>
-      </div>
-
       <div className="my-auto py-10">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-contrast/8 px-3 py-1.5 text-sm font-semibold text-primary-contrast/70">
           <span className="h-2 w-2 rounded-full bg-accent" />
@@ -102,7 +94,7 @@ export function LoginScreen({ onAuthenticated }) {
               />
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <Toggle label="Manter conectado" defaultChecked size="lg" />
+                <Toggle label="Manter conectado" defaultChecked size="md" fullWidth={false} />
                 <button type="button" className="text-left text-sm font-semibold text-link transition hover:text-link-hover">
                   Esqueci minha senha
                 </button>

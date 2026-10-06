@@ -1026,7 +1026,7 @@ O footer da aplicação autenticada deve:
 
 - ser visualmente mais alto que a versão compacta original, com respiro vertical generoso;
 - ser separado do conteúdo por uma linha horizontal no topo usando o token `border`;
-- reservar um bloco à esquerda para o futuro logo da Cookies Tecnologia;
+- exibir à esquerda o logo recebido por `logoSrc`/`logoAlt`; a demo reutiliza `src/assets/logo.svg`, mantendo o componente independente do asset concreto;
 - exibir a versão sem `font-mono` e sem bloco `code` de paleta;
 - oferecer botões somente com ícones para LinkedIn, Instagram, site oficial, e-mail e WhatsApp;
 - fornecer `aria-label` e `title` descritivos em todos os links de ícone;
@@ -1049,13 +1049,14 @@ Estrutura visual:
 - Área institucional escura usando `primary`;
 - Formulário em `surface`;
 - A tela de login utiliza uma escala tipográfica maior do que a interface operacional: headings, textos auxiliares, labels, inputs, toggle, link auxiliar e CTA devem priorizar legibilidade e presença visual sem alterar a escala do restante da aplicação;
-- `Input` e `Toggle` podem expor uma variante de tamanho maior (`size="lg"`) especificamente para esse contexto;
+- `Input` usa `size="lg"` neste contexto; o Toggle `Manter conectado` usa `size="md"` e `fullWidth={false}`, consumindo `text-sm` e largura intrínseca sem valor arbitrário;
 - Inputs com borda explícita;
 - CTA principal em `brand-accent` (`#ff9900`), por meio de `Button.primary`;
 - Mensagem de erro persistente junto ao campo de senha;
 - Integração com `Toggle` para a opção de manter a sessão;
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
+- Não exibir marca, nome `Cookies Tecnologia` ou logo institucional na tela de login;
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
 - A autenticação demonstrativa deve persistir em `localStorage` para sobreviver a refresh da página;
 - A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
@@ -1180,7 +1181,7 @@ A área de navegação deve suportar crescimento do número de itens. Quando o c
 - Tornar a lista de navegação rolável com `overflow-y-auto`;
 - Evitar que a rolagem interna desloque elementos estruturais que precisam permanecer disponíveis.
 
-O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente. Sua largura estrutural deve vir de `--spacing-sidebar`, consumida tanto pelo componente quanto pelo offset do shell.
+O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente. Sua largura estrutural deve vir de `--spacing-sidebar`, consumida tanto pelo componente quanto pelo offset do shell. Ícones dos itens devem herdar `currentColor` do próprio item, mantendo exatamente a mesma cor do texto em estados ativo, inativo, hover e nos dois temas.
 
 Na implementação atual, o `Sidebar` recebe `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose` e `onLogout`. Os dados concretos da demo ficam em `src/demo/demoData.js`.
 
@@ -1600,7 +1601,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Card` / `CardHeader` | `src/components/Card.jsx` | Superfície e cabeçalho de conteúdo | `children`, `className`; `eyebrow`, `title`, `description`, `action` | Tailwind/tokens | `<Card><CardHeader title="Título" /></Card>` |
 | `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
 | `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `locale`, `timeZone`, `placeholder`, `className` | `Icon`, `Intl` | `<DateTimePicker timeZone="America/Fortaleza" />` |
-| `Footer` | `src/components/Footer.jsx` | Rodapé institucional reutilizável | `brandName`, `copyright`, `version`, `technologyLabel`, `socialLinks`, `logo`, `logoLabel`, `className` | `SocialIcon` | `<Footer brandName="Empresa" socialLinks={links} />` |
+| `Footer` | `src/components/Footer.jsx` | Rodapé institucional reutilizável | `brandName`, `copyright`, `version`, `technologyLabel`, `socialLinks`, `logo`, `logoSrc`, `logoAlt`, `logoLabel`, `className` | `SocialIcon` | `<Footer brandName="Empresa" logoSrc={logo} socialLinks={links} />` |
 | `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
 | `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
@@ -1612,7 +1613,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
 | `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`, `duration`; success/info/warning/error | `Icon`, `feedbackTones` | `<Toast toast={toast} onClose={close} />` |
-| `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
+| `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size`, `fullWidth` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
 
 ### 27.3. Composições da demo
 
@@ -1627,7 +1628,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `TokensPanel` | `src/demo/TokensPanel.jsx` | Auditoria visual dos tokens reais de CSS, tipografia e geometria |
 | `OriginsPanel` | `src/demo/OriginsPanel.jsx` | Referências externas da variante |
 
-`src/demo/demoData.js` centraliza labels, navegação, usuário, links sociais, textos institucionais e versão exibida pelo shell da demonstração.
+`src/demo/demoData.js` centraliza marca, logo, labels, navegação, usuário, links sociais, textos institucionais e versão exibida pelo shell da demonstração. O asset `src/assets/logo.svg` é importado uma vez nessa configuração e reutilizado por Sidebar e Footer; a tela de login permanece sem marca institucional.
 
 As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos.
 

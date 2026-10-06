@@ -8,6 +8,8 @@ A API visual reutilizável fica concentrada em `src/components/`. Composições 
 
 ```text
 src/
+├── assets/
+│   └── logo.svg
 ├── components/
 │   ├── Badge.jsx
 │   ├── Breadcrumbs.jsx
@@ -60,7 +62,7 @@ import {
 
 Arquivos em `src/demo/` demonstram composição e integração, mas não fazem parte da API de primitives do Design System.
 
-Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. `Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` recebem conteúdo/estado por props; os dados específicos da demonstração ficam em `src/demo/`, com configurações compartilhadas em `demoData.js` e composições como `CreateProjectModal` e `ProjectTable`.
+Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. `Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` recebem conteúdo/estado por props; os dados específicos da demonstração ficam em `src/demo/`, com configurações compartilhadas em `demoData.js` e composições como `CreateProjectModal` e `ProjectTable`. O logo demonstrativo fica em `src/assets/logo.svg` e é referenciado uma única vez por `demoData.js`, sendo reutilizado por Sidebar e Footer.
 
 ## Diretrizes aplicadas
 
@@ -101,7 +103,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.19`.
+- Variante de paleta `amazon`: `v0.0.20`.
 
 ## Origens
 

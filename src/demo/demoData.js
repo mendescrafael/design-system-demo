@@ -1,4 +1,6 @@
-export const variantVersion = 'v0.0.19'
+import companyLogo from '../assets/logo.svg'
+
+export const variantVersion = 'v0.0.20'
 
 export const tabs = [
   { id: 'overview', label: 'Visão geral' },
@@ -12,10 +14,10 @@ export const breadcrumbs = [
   { id: 'overview', label: 'Visão geral', current: true, expandable: true },
 ]
 
-export const sidebarBrand = {
-  mark: 'N',
-  name: 'NexaCloud',
-  subtitle: 'Control Center',
+export const appBrand = {
+  name: 'Cookies Tecnologia',
+  logoSrc: companyLogo,
+  logoAlt: 'Logo da Cookies Tecnologia',
 }
 
 export const sidebarSections = [
@@ -48,7 +50,8 @@ export const footerContent = {
   brandName: 'Cookies Tecnologia',
   copyright: '© 2026 Cookies Tecnologia',
   technologyLabel: 'Design System Demo · React + Tailwind CSS · Lucide + MingCute',
-  logoLabel: 'Espaço reservado para o logo da Cookies Tecnologia',
+  logoSrc: companyLogo,
+  logoAlt: 'Logo da Cookies Tecnologia',
 }
 
 export const socialLinks = [

@@ -8,6 +8,7 @@ export function Toggle({
   onChange,
   disabled = false,
   size = 'md',
+  fullWidth = true,
   className = '',
 }) {
   const [internalChecked, setInternalChecked] = useState(defaultChecked)
@@ -30,7 +31,7 @@ export function Toggle({
       aria-checked={active}
       disabled={disabled}
       onClick={handleToggle}
-      className={`focus-ring flex w-full items-center gap-3 rounded-sm px-2 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${className}`}
+      className={`focus-ring flex items-center gap-3 rounded-sm px-2 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-45 ${fullWidth ? 'w-full' : 'w-auto shrink-0'} ${className}`}
     >
       <span
         aria-hidden="true"

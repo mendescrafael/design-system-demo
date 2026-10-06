@@ -17,7 +17,7 @@ import {
   AUTH_STORAGE_KEY,
   breadcrumbs,
   footerContent,
-  sidebarBrand,
+  appBrand,
   sidebarSections,
   sidebarUser,
   socialLinks,
@@ -92,7 +92,7 @@ export default function App() {
       <Sidebar
         mobileOpen={mobileMenu}
         onClose={() => setMobileMenu(false)}
-        brand={sidebarBrand}
+        brand={appBrand}
         sections={sidebarSections}
         activeItemId="overview"
         user={sidebarUser}

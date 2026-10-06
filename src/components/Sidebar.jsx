@@ -17,11 +17,17 @@ export function Sidebar({
         {brand && (
           <div className="flex h-18 items-center px-5">
             <div className="flex items-center gap-3">
-              {brand.mark && (
+              {brand.logoSrc ? (
+                <img
+                  src={brand.logoSrc}
+                  alt={brand.logoAlt ?? brand.name ?? 'Logo'}
+                  className="h-9 w-9 shrink-0 object-contain"
+                />
+              ) : brand.mark ? (
                 <div className="grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-contrast shadow-sm">
                   <span className="font-heading text-sm font-bold">{brand.mark}</span>
                 </div>
-              )}
+              ) : null}
               <div>
                 <div className="font-heading text-sm font-bold tracking-tight">{brand.name}</div>
                 {brand.subtitle && <div className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-text-secondary/55">{brand.subtitle}</div>}
@@ -45,7 +51,7 @@ export function Sidebar({
                       onClick={() => onItemSelect?.(item.id)}
                       className={`focus-ring relative flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-sm font-medium transition ${active ? 'bg-selection text-selection-contrast shadow-xs' : 'text-text-secondary/70 hover:bg-secondary/7 hover:text-text-primary dark:hover:bg-surface'}`}
                     >
-                      {item.icon && <Icon name={item.icon} size={19} className={active ? 'text-brand-accent dark:text-selection-contrast' : 'text-text-secondary/50'} />}
+                      {item.icon && <Icon name={item.icon} size={19} />}
                       <span className="flex-1">{item.label}</span>
                     </button>
                   )
