@@ -1,32 +1,76 @@
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@600;700&family=Ubuntu+Sans:wght@400;500;600&family=Ubuntu+Sans+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
+:root {
+  /* Palette sources — single source of truth for theme colors. */
+  --palette-primary: #131921;
+  --palette-secondary: #232f3e;
+  --palette-on-dark: #ffffff;
+  --palette-brand-accent: #ff9900;
+  --palette-accent-soft: #febd69;
+
+  --palette-light-accent: #ffd814;
+  --palette-light-accent-contrast: #131921;
+  --palette-light-background: #f0f2f2;
+  --palette-light-surface: #ffffff;
+  --palette-light-text-primary: #0f1111;
+  --palette-light-text-secondary: #232f3e;
+  --palette-light-text-muted: #232f3e;
+  --palette-light-link: #2162a1;
+  --palette-light-link-hover: #0c3353;
+  --palette-light-border: #e6e6e6;
+  --palette-light-border-soft: #f0f2f2;
+  --palette-light-border-strong: #232f3e;
+
+  --palette-dark-accent: #2162a1;
+  --palette-dark-accent-contrast: #ffffff;
+  --palette-dark-background: #131921;
+  --palette-dark-surface: #232f3e;
+  --palette-dark-text-primary: #f0f2f2;
+  --palette-dark-text-secondary: #e6e6e6;
+  --palette-dark-text-muted: #e6e6e6;
+  --palette-dark-link: #febd69;
+  --palette-dark-link-hover: #ffd814;
+  --palette-dark-border: rgb(230 230 230 / 0.14);
+  --palette-dark-border-soft: rgb(230 230 230 / 0.08);
+  --palette-dark-border-strong: rgb(230 230 230 / 0.32);
+
+  --scrollbar-thumb: rgb(35 47 62 / 0.28);
+  --scrollbar-thumb-hover: rgb(35 47 62 / 0.45);
+  --body-accent-glow: rgb(255 153 0 / 0.08);
+}
+
 @theme static {
   /* Brand */
-  --color-primary: #131921;
-  --color-secondary: #232f3e;
-  --color-accent: #ffd814;
-  --color-accent-contrast: #131921;
-  --color-brand-accent: #ff9900;
-  --color-accent-soft: #febd69;
+  --color-primary: var(--palette-primary);
+  --color-primary-contrast: var(--palette-on-dark);
+  --color-secondary: var(--palette-secondary);
+  --color-secondary-contrast: var(--palette-on-dark);
+  --color-selection: var(--palette-secondary);
+  --color-selection-contrast: var(--palette-on-dark);
+  --color-accent: var(--palette-light-accent);
+  --color-accent-contrast: var(--palette-light-accent-contrast);
+  --color-brand-accent: var(--palette-brand-accent);
+  --color-brand-accent-contrast: var(--palette-primary);
+  --color-accent-soft: var(--palette-accent-soft);
 
   /* Surfaces */
-  --color-background: #f0f2f2;
-  --color-surface: #ffffff;
+  --color-background: var(--palette-light-background);
+  --color-surface: var(--palette-light-surface);
 
   /* Text */
-  --color-text-primary: #0f1111;
-  --color-text-secondary: #232f3e;
-  --color-text-muted: #232f3e;
+  --color-text-primary: var(--palette-light-text-primary);
+  --color-text-secondary: var(--palette-light-text-secondary);
+  --color-text-muted: var(--palette-light-text-muted);
 
   /* Links */
-  --color-link: #2162a1;
-  --color-link-hover: #0c3353;
+  --color-link: var(--palette-light-link);
+  --color-link-hover: var(--palette-light-link-hover);
 
   /* Borders — exceptions only */
-  --color-border: #e6e6e6;
-  --color-border-soft: #f0f2f2;
-  --color-border-strong: #232f3e;
+  --color-border: var(--palette-light-border);
+  --color-border-soft: var(--palette-light-border-soft);
+  --color-border-strong: var(--palette-light-border-strong);
 
   /* Typography */
   --font-heading: "Ubuntu", sans-serif;
@@ -68,6 +112,7 @@
   --spacing-10: 40px;
   --spacing-12: 48px;
   --spacing-16: 64px;
+  --spacing-sidebar: 260px;
 
   /* Shadows */
   --shadow-xs: 0 1px 2px rgb(19 25 33 / 0.04);
@@ -92,7 +137,7 @@ body {
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
-  scrollbar-color: rgb(35 47 62 / 0.28) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -108,13 +153,13 @@ body {
   min-height: 36px;
   border: 3px solid transparent;
   border-radius: 9999px;
-  background: rgb(35 47 62 / 0.28);
+  background: var(--scrollbar-thumb);
   background-clip: content-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
   border-width: 2px;
-  background: rgb(35 47 62 / 0.45);
+  background: var(--scrollbar-thumb-hover);
   background-clip: content-box;
 }
 
@@ -127,7 +172,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 86% 0%, rgb(255 153 0 / 0.08), transparent 25rem),
+    radial-gradient(circle at 86% 0%, var(--body-accent-glow), transparent 25rem),
     var(--color-background);
 }
 
@@ -159,7 +204,7 @@ a:hover {
 
 .scrollbar-soft {
   scrollbar-width: thin;
-  scrollbar-color: rgb(35 47 62 / 0.28) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 .focus-ring:focus-visible {
@@ -171,21 +216,26 @@ a:hover {
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 [data-theme="dark"] {
-  --color-background: #131921;
-  --color-surface: #232f3e;
-  --color-accent: #2162a1;
-  --color-accent-contrast: #ffffff;
+  --color-background: var(--palette-dark-background);
+  --color-surface: var(--palette-dark-surface);
+  --color-selection: var(--palette-dark-accent);
+  --color-selection-contrast: var(--palette-dark-accent-contrast);
+  --color-accent: var(--palette-dark-accent);
+  --color-accent-contrast: var(--palette-dark-accent-contrast);
 
-  --color-text-primary: #f0f2f2;
-  --color-text-secondary: #e6e6e6;
-  --color-text-muted: #e6e6e6;
+  --color-text-primary: var(--palette-dark-text-primary);
+  --color-text-secondary: var(--palette-dark-text-secondary);
+  --color-text-muted: var(--palette-dark-text-muted);
 
-  --color-link: #febd69;
-  --color-link-hover: #ffd814;
+  --color-link: var(--palette-dark-link);
+  --color-link-hover: var(--palette-dark-link-hover);
 
-  --color-border: rgb(230 230 230 / 0.14);
-  --color-border-soft: rgb(230 230 230 / 0.08);
-  --color-border-strong: rgb(230 230 230 / 0.32);
+  --color-border: var(--palette-dark-border);
+  --color-border-soft: var(--palette-dark-border-soft);
+  --color-border-strong: var(--palette-dark-border-strong);
+
+  --scrollbar-thumb: rgb(230 230 230 / 0.25);
+  --scrollbar-thumb-hover: rgb(230 230 230 / 0.42);
 
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.20);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22), 0 3px 8px rgb(0 0 0 / 0.16);
@@ -194,16 +244,16 @@ a:hover {
 }
 
 [data-theme="dark"] * {
-  scrollbar-color: rgb(230 230 230 / 0.25) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 [data-theme="dark"] *::-webkit-scrollbar-thumb {
-  background: rgb(230 230 230 / 0.25);
+  background: var(--scrollbar-thumb);
   background-clip: content-box;
 }
 
 [data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
-  background: rgb(230 230 230 / 0.42);
+  background: var(--scrollbar-thumb-hover);
   background-clip: content-box;
 }
 
@@ -229,7 +279,7 @@ a:hover {
 /* Toast: barra de tempo de 5s, esvaziando da direita para a esquerda. */
 .toast-progress {
   transform-origin: left center;
-  animation: toast-countdown 5s linear forwards;
+  animation: toast-countdown linear forwards;
 }
 
 @keyframes toast-countdown {

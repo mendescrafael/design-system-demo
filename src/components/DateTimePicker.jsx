@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './Icon.jsx'
 
-const TIME_ZONE = 'America/Fortaleza'
-const LOCALE = 'pt-BR'
-const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const DEFAULT_TIME_ZONE = 'America/Fortaleza'
+const DEFAULT_LOCALE = 'pt-BR'
 const pad = (value) => String(value).padStart(2, '0')
 
-function getFortalezaNow() {
+function getNow(timeZone) {
   const formatter = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TIME_ZONE,
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -48,20 +47,39 @@ function parseDate(value) {
   return { year, month: month - 1, day }
 }
 
-function formatDisplay(date, time) {
+function formatDisplay(date, time, locale) {
   if (!date) return ''
-  const [year, month, day] = date.split('-')
-  return `${day}/${month}/${year}${time ? ` ${time}` : ''}`
+  const [year, month, day] = date.split('-').map(Number)
+  const label = new Intl.DateTimeFormat(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+
+  return `${label}${time ? ` ${time}` : ''}`
 }
 
-function formatMonth(year, month) {
-  const label = new Intl.DateTimeFormat(LOCALE, {
+function formatMonth(year, month, locale) {
+  const label = new Intl.DateTimeFormat(locale, {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year, month, 1)))
 
   return label.charAt(0).toUpperCase() + label.slice(1)
+}
+
+function getWeekdays(locale) {
+  const formatter = new Intl.DateTimeFormat(locale, {
+    weekday: 'short',
+    timeZone: 'UTC',
+  })
+
+  return Array.from({ length: 7 }, (_, index) => {
+    const label = formatter.format(new Date(Date.UTC(2024, 0, 7 + index))).replace('.', '')
+    return label.charAt(0).toUpperCase() + label.slice(1)
+  })
 }
 
 function shiftMonth(year, month, offset) {
@@ -96,9 +114,13 @@ export function DateTimePicker({
   onChange,
   min,
   max,
+  locale = DEFAULT_LOCALE,
+  timeZone = DEFAULT_TIME_ZONE,
+  placeholder = 'dd/mm/aaaa hh:mm',
   className = '',
 }) {
-  const now = useMemo(() => getFortalezaNow(), [])
+  const now = useMemo(() => getNow(timeZone), [timeZone])
+  const weekdays = useMemo(() => getWeekdays(locale), [locale])
   const initial = splitValue(defaultValue ?? joinValue(now.date, now.time))
   const [internalDate, setInternalDate] = useState(initial.date)
   const [internalTime, setInternalTime] = useState(initial.time)
@@ -164,7 +186,7 @@ export function DateTimePicker({
   }
 
   const selectNow = () => {
-    const current = getFortalezaNow()
+    const current = getNow(timeZone)
     updateValue(current.date, current.time)
     const today = parseDate(current.date)
     setCursor({ year: today.year, month: today.month })
@@ -176,7 +198,7 @@ export function DateTimePicker({
 
   const minDate = min?.split('T')[0]
   const maxDate = max?.split('T')[0]
-  const displayValue = formatDisplay(date, time)
+  const displayValue = formatDisplay(date, time, locale)
 
   return (
     <div ref={wrapperRef} className={`relative ${className}`}>
@@ -187,7 +209,7 @@ export function DateTimePicker({
           type="text"
           readOnly
           value={displayValue}
-          placeholder="dd/mm/aaaa hh:mm"
+          placeholder={placeholder}
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -223,7 +245,7 @@ export function DateTimePicker({
 
             <div className="text-center">
               <div className="font-heading text-sm font-semibold text-text-primary">
-                {formatMonth(cursor.year, cursor.month)}
+                {formatMonth(cursor.year, cursor.month, locale)}
               </div>
             </div>
 

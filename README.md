@@ -15,13 +15,16 @@ src/
 │   ├── Card.jsx
 │   ├── CopyableValue.jsx
 │   ├── DateTimePicker.jsx
+│   ├── Footer.jsx
 │   ├── Icon.jsx
 │   ├── ImageUpload.jsx
 │   ├── Input.jsx
 │   ├── Modal.jsx
 │   ├── Pagination.jsx
+│   ├── semanticStyles.js
 │   ├── Sidebar.jsx
 │   ├── Slider.jsx
+│   ├── SocialIcon.jsx
 │   ├── Table.jsx
 │   ├── Tabs.jsx
 │   ├── ThemeSelector.jsx
@@ -30,10 +33,13 @@ src/
 │   └── index.js
 ├── demo/
 │   ├── ComponentsPanel.jsx
+│   ├── CreateProjectModal.jsx
+│   ├── demoData.js
 │   ├── LoginScreen.jsx
 │   ├── MetricCard.jsx
 │   ├── OriginsPanel.jsx
 │   ├── OverviewPanel.jsx
+│   ├── ProjectTable.jsx
 │   └── TokensPanel.jsx
 └── App.jsx
 ```
@@ -54,7 +60,7 @@ import {
 
 Arquivos em `src/demo/` demonstram composição e integração, mas não fazem parte da API de primitives do Design System.
 
-Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. O barrel file facilita descoberta e importação, mas alguns componentes exportados ainda preservam conteúdo específico da demonstração: `Breadcrumbs`, `Modal`, `Sidebar` e `Table`. O catálogo em `DESIGN_SYSTEM.md` registra explicitamente essas limitações para que o consumidor saiba quando parametrizar o componente antes do uso em domínio real.
+Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/utilities necessários de `src/index.css`. `Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` recebem conteúdo/estado por props; os dados específicos da demonstração ficam em `src/demo/`, com configurações compartilhadas em `demoData.js` e composições como `CreateProjectModal` e `ProjectTable`.
 
 ## Diretrizes aplicadas
 
@@ -69,9 +75,11 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
 - Sombras discretas para separar superfícies;
 - Sidebar com hover `ghost` e rolagem interna clean;
-- Estados selecionados e controles baseados em `accent` no tema escuro usam `#2162a1`, com foreground claro para contraste;
+- Estados selecionados equivalentes usam o token `selection`: `#232f3e` no tema claro e `#2162a1` no escuro, com `selection-contrast` como foreground;
 - Estados de hover, foco, seleção e ícones auxiliares usam tokens semânticos equivalentes entre claro e escuro, evitando combinações de baixo contraste;
-- Toggle, Slider e input compacto de data/hora com popover customizado, horário, formato `pt-BR`, ação `Agora` e cálculo interno em `America/Fortaleza`;
+- A paleta possui uma única fonte de verdade em CSS custom properties; a aba Tokens lê esses valores diretamente, sem duplicar hex em JavaScript;
+- Valores semânticos compartilhados de feedback (success/info/warning/danger), largura da Sidebar e duração dos Toasts foram centralizados para evitar divergência entre componentes;
+- Toggle, Slider e input compacto de data/hora com popover customizado; `DateTimePicker` aceita `locale` e `timeZone`, usando `pt-BR` e `America/Fortaleza` como defaults da demo;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
 - O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados e, quando desativado, continua visível por borda e sombra;
 - Paginação reutilizável com página ativa circular, navegação `Anterior`/`Próximo` usando ícones Lucide `MoveLeft`/`MoveRight`, elipses, total de itens e seletor de itens por página;
@@ -93,7 +101,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.18`.
+- Variante de paleta `amazon`: `v0.0.19`.
 
 ## Origens
 

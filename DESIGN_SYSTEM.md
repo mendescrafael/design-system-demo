@@ -56,10 +56,15 @@ Exemplo conceitual:
 ```css
 @theme static {
     --color-primary: #131921;
+    --color-primary-contrast: #ffffff;
     --color-secondary: #232f3e;
+    --color-secondary-contrast: #ffffff;
+    --color-selection: #232f3e;
+    --color-selection-contrast: #ffffff;
     --color-accent: #ffd814;
     --color-accent-contrast: #131921;
     --color-brand-accent: #ff9900;
+    --color-brand-accent-contrast: #131921;
     --color-accent-soft: #febd69;
     --color-background: #f0f2f2;
     --color-surface: #ffffff;
@@ -83,6 +88,7 @@ Button
 Card / CardHeader
 CopyableValue
 DateTimePicker
+Footer
 Icon
 ImageUpload
 Input
@@ -99,11 +105,11 @@ Toggle
 
 Esses componentes vivem em `src/components/` e devem expor variantes e estados por props semânticas, preservar atributos HTML nativos quando aplicável e aceitar `className` como mecanismo complementar de composição.
 
-Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
+Composições específicas da aplicação demonstrativa devem ficar separadas em `src/demo/`. Atualmente isso inclui `LoginScreen`, `CreateProjectModal`, `ProjectTable`, `MetricCard`, `OverviewPanel`, `ComponentsPanel`, `TokensPanel` e `OriginsPanel`, além de `demoData.js` para dados/configurações do exemplo. Esses arquivos servem como exemplos de integração e **não constituem a API de primitives do Design System**.
 
 O arquivo `src/components/index.js` é o ponto oficial de exportação para facilitar descoberta, cópia e reutilização dos componentes entre projetos.
 
-Estar em `src/components/` significa fazer parte do catálogo exportado, mas não implica que toda API já seja completamente data-agnostic. Na implementação atual, `Breadcrumbs`, `Modal`, `Sidebar` e `Table` ainda preservam conteúdo específico da demonstração e devem ser parametrizados antes de uso em um domínio real quando esse conteúdo precisar variar.
+`Breadcrumbs`, `Modal`, `Sidebar`, `Table` e `Footer` devem permanecer data-agnostic: conteúdo de domínio, linhas/colunas, usuário, navegação, links sociais e textos institucionais entram por props. Dados específicos desta demo pertencem a `src/demo/`.
 
 Não utilizar simultaneamente outro framework ou biblioteca de componentes, como Bootstrap, Material UI, Chakra ou equivalente, salvo decisão arquitetural futura explícita.
 
@@ -148,6 +154,8 @@ A referência à Amazon é exclusivamente cromática. Tipografia, geometria, com
 ```text
 Primária:              #131921
 Secundária:            #232f3e
+Seleção (tema claro):  #232f3e
+Seleção (tema escuro): #2162a1
 Acento (tema claro):   #ffd814
 Acento (tema escuro):  #2162a1
 Texto sobre acento:
@@ -173,11 +181,11 @@ A cor primária representa a base estrutural mais escura da variante Amazon e po
 
 ### Cor secundária — `#232f3e`
 
-A cor secundária cria profundidade dentro da família de tons escuros da variante e pode ser utilizada em surfaces escuras, navegação e seleção.
+A cor secundária cria profundidade dentro da família de tons escuros da variante e é usada por ações secundárias e estruturas equivalentes. O estado de seleção consome o token semântico `selection`, que aponta para `secondary` no tema claro.
 
 ### Acento / estados interativos
 
-No tema claro, `#ffd814` funciona como acento complementar. No tema escuro, o token `accent` muda para `#2162a1` e deve ser usado em seleção, foco e controles interativos como Toggle, Slider, paginação e calendário. Elementos preenchidos com `accent` devem usar o token `accent-contrast` (`#131921` no claro e `#ffffff` no escuro).
+No tema claro, `#ffd814` funciona como acento complementar. No tema escuro, o token `accent` muda para `#2162a1`. `accent` é usado em foco e controles interativos como Toggle, Slider e calendário; seleção de navegação e estados equivalentes usam o token separado `selection`. Elementos preenchidos com `accent` usam `accent-contrast` (`#131921` no claro e `#ffffff` no escuro).
 
 ### Marca e botão primário — `#ff9900`
 
@@ -244,6 +252,8 @@ O seletor deve permanecer em uma área global e de acesso imediato, preferencial
 [data-theme="dark"] {
     --color-background: #131921;
     --color-surface: #232f3e;
+    --color-selection: #2162a1;
+    --color-selection-contrast: #ffffff;
     --color-accent: #2162a1;
     --color-accent-contrast: #ffffff;
     --color-text-primary: #f0f2f2;
@@ -282,10 +292,11 @@ O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles 
 - `Claro` e `Escuro` sobrescrevem a preferência do sistema operacional;
 - `Sistema` deve acompanhar `prefers-color-scheme` em tempo real enquanto permanecer selecionado;
 - A preferência deve continuar persistida em `localStorage` pela chave `design-system-demo-theme`.
+- Em runtime, `ThemeSelector` deve obter a cor de `meta[name="theme-color"]` a partir das CSS custom properties; os dois valores no script inline de `index.html` são uma exceção mínima e intencional para o bootstrap anterior ao carregamento do CSS/React.
 
-#### Seleção no tema escuro
+#### Seleção por tema
 
-Tabs selecionadas, itens ativos da `Sidebar`, opções selecionadas e controles baseados em `accent` devem usar `#2162a1` no tema escuro, com `#ffffff` (`accent-contrast`) como foreground quando houver conteúdo sobre o preenchimento. Essa cor deve permanecer visualmente distinta de `background` e `surface`.
+O token `selection` consolida estados selecionados equivalentes: `#232f3e` no tema claro e `#2162a1` no tema escuro. `selection-contrast` fornece o foreground correspondente. Tabs, Sidebar, ThemeSelector, Breadcrumb atual, paginação e hover dos links sociais devem consumir esses tokens, sem repetir condicionais cromáticas por tema.
 
 ---
 
@@ -313,6 +324,8 @@ Tabs selecionadas, itens ativos da `Sidebar`, opções selecionadas e controles 
 ```
 
 Cores semânticas de sucesso, atenção, erro e informação continuam independentes da identidade de marca.
+
+Os valores cromáticos efetivos devem ter **uma única fonte de verdade** em CSS custom properties de origem (`--palette-*`) em `src/index.css`. Os tokens semânticos `--color-*` referenciam essas propriedades. A aba `Tokens` deve ler os valores das próprias custom properties, sem duplicar hex em JavaScript. `selection`, `*-contrast`, `background`, `surface`, textos, links e bordas devem ser nomeados pelo papel real que exercem, mesmo quando dois tokens coincidirem cromaticamente em um tema.
 
 ---
 
@@ -922,9 +935,8 @@ Diretrizes:
 - Campo fechado com label, borda neutra, valor formatado e ícone de calendário à direita;
 - Ícones sobre fundos translúcidos de `accent` devem usar `accent-contrast`, evitando `text-accent` sobre a mesma família cromática;
 - Valor visível no formato brasileiro `dd/mm/aaaa HH:mm`;
-- Locale de apresentação: `pt-BR`;
-- Fuso de referência obrigatório para cálculos internos: `America/Fortaleza` (UTC−03:00); essa informação não deve ser exibida visualmente no componente;
-- A identificação da data atual e o cálculo executado por `Agora` devem usar explicitamente `America/Fortaleza`, independentemente do timezone configurado no navegador;
+- `locale` e `timeZone` devem ser parametrizáveis; os defaults da demo são `pt-BR` e `America/Fortaleza`;
+- A identificação da data atual e o cálculo executado por `Agora` devem usar o `timeZone` configurado, independentemente do timezone do navegador;
 - Popover com cabeçalho de mês/ano em português e navegação por mês anterior/próximo;
 - Grade de sete colunas com dias da semana em português;
 - Dias de meses adjacentes podem permanecer visíveis com contraste reduzido;
@@ -933,7 +945,7 @@ Diretrizes:
 - Incluir seletor de horário em formato de 24 horas dentro do próprio popover;
 - O indicador nativo do navegador no `input[type="time"]` deve permanecer oculto; a interface deve exibir somente o ícone de relógio controlado pelo próprio `DateTimePicker`;
 - Exibir ações `Agora` e `Limpar` na base do popover;
-- `Agora` deve definir simultaneamente a data atual e o horário atual calculados em `America/Fortaleza`;
+- `Agora` deve definir simultaneamente a data atual e o horário atual calculados no `timeZone` configurado;
 - `Limpar` remove data e horário;
 - O popover deve fechar por clique/toque em qualquer área externa ao componente ou pela tecla `Escape`; o listener de interação externa deve ser robusto mesmo quando outros elementos interrompem propagação de eventos;
 - O gatilho deve usar `aria-haspopup="dialog"` e `aria-expanded`;
@@ -1008,6 +1020,8 @@ Acessibilidade:
 
 ### Footer institucional
 
+O componente reutilizável `Footer` recebe conteúdo institucional e links por props; dados concretos da Cookies Tecnologia ficam na camada de demo.
+
 O footer da aplicação autenticada deve:
 
 - ser visualmente mais alto que a versão compacta original, com respiro vertical generoso;
@@ -1019,7 +1033,7 @@ O footer da aplicação autenticada deve:
 - usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide;
 - exibir `© 2026 Cookies Tecnologia` imediatamente abaixo do nome da empresa e posicionar os botões sociais abaixo desse copyright;
 - alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão;
-- fazer o hover dos botões sociais espelhar o estado selecionado das Tabs: `secondary` + branco no tema claro e `accent` + `accent-contrast` no tema escuro, preservando contraste equivalente dos ícones.
+- fazer o hover dos botões sociais consumir `selection` + `selection-contrast`, exatamente como Tabs e demais estados selecionados equivalentes.
 
 ### 16.7. Tela de login
 
@@ -1037,7 +1051,7 @@ Estrutura visual:
 - A tela de login utiliza uma escala tipográfica maior do que a interface operacional: headings, textos auxiliares, labels, inputs, toggle, link auxiliar e CTA devem priorizar legibilidade e presença visual sem alterar a escala do restante da aplicação;
 - `Input` e `Toggle` podem expor uma variante de tamanho maior (`size="lg"`) especificamente para esse contexto;
 - Inputs com borda explícita;
-- CTA principal em `accent`;
+- CTA principal em `brand-accent` (`#ff9900`), por meio de `Button.primary`;
 - Mensagem de erro persistente junto ao campo de senha;
 - Integração com `Toggle` para a opção de manter a sessão;
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
@@ -1118,7 +1132,7 @@ Warning / Error
 → aria-live="assertive"
 ```
 
-O tempo de exibição automático da implementação atual é de `5s`. O toast deve exibir uma barra de progresso horizontal sincronizada com esse tempo, iniciando cheia e diminuindo da direita para a esquerda até o auto-dismiss.
+O tempo de exibição automático da implementação atual é de `5s`. O toast deve exibir uma barra de progresso horizontal sincronizada com esse tempo, iniciando cheia e diminuindo da direita para a esquerda até o auto-dismiss. O valor deve ter uma única fonte em `TOAST_DURATION_MS`; a animação recebe a duração pelo componente, sem repetir `5s` no CSS.
 
 Toasts não devem substituir mensagens persistentes de validação de formulário, alerts críticos ou feedback que precise permanecer visível até resolução do usuário.
 
@@ -1166,9 +1180,9 @@ A área de navegação deve suportar crescimento do número de itens. Quando o c
 - Tornar a lista de navegação rolável com `overflow-y-auto`;
 - Evitar que a rolagem interna desloque elementos estruturais que precisam permanecer disponíveis.
 
-O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente.
+O `Sidebar` deve usar a mesma cor de fundo da página para integração visual. O divisor vertical fornece separação suficiente sem criar uma superfície concorrente. Sua largura estrutural deve vir de `--spacing-sidebar`, consumida tanto pelo componente quanto pelo offset do shell.
 
-Na implementação atual, os itens de navegação, o item ativo e o bloco de perfil são dados fixos da demo. A API pública do componente expõe apenas `mobileOpen` e `onClose`; um projeto consumidor deve parametrizar itens, usuário e seleção ativa quando precisar de navegação dinâmica.
+Na implementação atual, o `Sidebar` recebe `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose` e `onLogout`. Os dados concretos da demo ficam em `src/demo/demoData.js`.
 
 ### 18.1. Breadcrumbs
 
@@ -1179,10 +1193,10 @@ A representação pode usar itens arredondados/chips, coerentes com a linguagem 
 Uso atual:
 
 ```jsx
-<Breadcrumbs />
+<Breadcrumbs items={items} />
 ```
 
-A implementação desta demo não possui um primitive separado `Breadcrumb` e atualmente renderiza o caminho fixo `Workspace → Visão geral`. Para reutilização com hierarquias variáveis, o componente deve ser parametrizado antes do uso em produto.
+O componente recebe uma coleção `items` e decide semanticamente entre link, ação expansível e item atual. O caminho concreto `Workspace → Visão geral` pertence à configuração da demo, não ao primitive.
 
 Diretrizes:
 
@@ -1196,7 +1210,7 @@ Diretrizes:
 
 ## 19. Tabelas e interfaces densas
 
-`Table.jsx` preserva semântica nativa de `table`, `thead`, `tbody`, `th` e `td` e materializa o padrão visual da variante. **Na implementação atual, porém, as linhas e colunas são fixas e o componente não recebe props**, portanto ele é uma referência visual exportada, não uma tabela data-driven genérica. Um projeto consumidor deve parametrizar os dados/colunas antes de usá-lo como primitive de domínio.
+`Table.jsx` preserva semântica nativa de `table`, `thead`, `tbody`, `th` e `td` e recebe `columns`, `rows`, `getRowKey` e `className`. Renderizações de domínio ficam nas colunas por meio de `render`; a tabela de projetos da demo é composta em `src/demo/ProjectTable.jsx`.
 
 Em aplicações orientadas a dados e operações, grande parte da experiência pode envolver:
 
@@ -1438,7 +1452,7 @@ Exemplos:
 
 A consistência semântica é mais importante do que variações decorativas.
 
-No tema escuro, tabs e itens ativos da Sidebar devem usar uma cor de seleção que contraste claramente com `background` e `surface`, evitando que o estado selecionado se confunda com a própria superfície.
+Estados selecionados equivalentes devem consumir `selection` / `selection-contrast`, permitindo que claro e escuro mudem de valor sem alterar a estrutura dos componentes.
 
 ---
 
@@ -1541,6 +1555,8 @@ Os componentes React devem consumir esses tokens por utilities Tailwind, evitand
 
 Valores que não devam gerar utilities podem permanecer como CSS custom properties comuns fora de `@theme`.
 
+Valores compartilhados que afetam múltiplas camadas não devem ser repetidos: a largura da Sidebar usa `--spacing-sidebar`; a duração padrão do Toast é exposta por `TOAST_DURATION_MS` e aplicada também à animação visual; estilos semânticos de feedback são centralizados em `semanticStyles.js`.
+
 ### 27.1. Organização para reutilização
 
 A separação de responsabilidades é obrigatória:
@@ -1579,34 +1595,39 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | Componente | Arquivo | Finalidade | Props/estados principais | Dependências internas | Uso mínimo |
 | --- | --- | --- | --- | --- | --- |
 | `Badge` | `src/components/Badge.jsx` | Status e rótulos compactos | `tone`, `children`; tons semânticos | Tailwind/tokens | `<Badge tone="success">Ativo</Badge>` |
-| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico fixo da demo | Sem props; conteúdo atual `Workspace → Visão geral` | `Icon` | `<Breadcrumbs />` |
+| `Breadcrumbs` | `src/components/Breadcrumbs.jsx` | Contexto hierárquico reutilizável | `items` com `label`, `href`, `icon`, `current`, `expandable`, `onClick` | `Icon` | `<Breadcrumbs items={items} />` |
 | `Button` | `src/components/Button.jsx` | Ações primárias e secundárias | `variant`, `size`, `className`, props nativas | Tailwind/tokens | `<Button variant="primary">Salvar</Button>` |
 | `Card` / `CardHeader` | `src/components/Card.jsx` | Superfície e cabeçalho de conteúdo | `children`, `className`; `eyebrow`, `title`, `description`, `action` | Tailwind/tokens | `<Card><CardHeader title="Título" /></Card>` |
 | `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
-| `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `className` | `Icon`, `Intl` | `<DateTimePicker onChange={setDateTime} />` |
+| `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `locale`, `timeZone`, `placeholder`, `className` | `Icon`, `Intl` | `<DateTimePicker timeZone="America/Fortaleza" />` |
+| `Footer` | `src/components/Footer.jsx` | Rodapé institucional reutilizável | `brandName`, `copyright`, `version`, `technologyLabel`, `socialLinks`, `logo`, `logoLabel`, `className` | `SocialIcon` | `<Footer brandName="Empresa" socialLinks={links} />` |
 | `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
 | `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
-| `Modal` | `src/components/Modal.jsx` | Modal de criação de projeto da demo | `open`, `onClose`; conteúdo interno fixo | `Button`, `CopyableValue`, `Icon`, `Input` | `<Modal open={open} onClose={close} />` |
+| `Modal` | `src/components/Modal.jsx` | Shell reutilizável de diálogo | `open`, `onClose`, `eyebrow`, `title`, `description`, `children`, `footer`, `closeLabel` | `Icon` | `<Modal open={open} title="Título">…</Modal>` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
-| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral da demo | `mobileOpen`, `onClose`; itens/perfil fixos | `Icon` | `<Sidebar mobileOpen={open} onClose={close} />` |
+| `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral reutilizável | `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose`, `onLogout` | `Icon` | `<Sidebar sections={sections} activeItemId="overview" />` |
 | `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo | `<Slider label="Uso" suffix="%" />` |
-| `Table` | `src/components/Table.jsx` | Referência visual de tabela densa | Sem props; linhas/colunas fixas na demo | `Badge`, React/Tailwind | `<Table />` |
+| `Table` | `src/components/Table.jsx` | Tabela data-driven reutilizável | `columns`, `rows`, `getRowKey`, `className`; `column.render` opcional | React/Tailwind | `<Table columns={columns} rows={rows} />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
-| `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`; success/info/warning/error | `Icon` | `<Toast toast={toast} onClose={close} />` |
+| `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`, `duration`; success/info/warning/error | `Icon`, `feedbackTones` | `<Toast toast={toast} onClose={close} />` |
 | `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
 
 ### 27.3. Composições da demo
 
 | Composição | Arquivo | Responsabilidade |
 | --- | --- | --- |
+| `CreateProjectModal` | `src/demo/CreateProjectModal.jsx` | Conteúdo de domínio para o shell reutilizável `Modal` |
 | `LoginScreen` | `src/demo/LoginScreen.jsx` | Gate de autenticação demonstrativo |
 | `MetricCard` | `src/demo/MetricCard.jsx` | Composição de métrica do dashboard |
+| `ProjectTable` | `src/demo/ProjectTable.jsx` | Colunas, linhas e células da tabela de projetos da demo |
 | `OverviewPanel` | `src/demo/OverviewPanel.jsx` | Conteúdo da aba Visão geral |
 | `ComponentsPanel` | `src/demo/ComponentsPanel.jsx` | Catálogo visual/interativo dos componentes |
-| `TokensPanel` | `src/demo/TokensPanel.jsx` | Demonstração de cores, tipografia e geometria |
+| `TokensPanel` | `src/demo/TokensPanel.jsx` | Auditoria visual dos tokens reais de CSS, tipografia e geometria |
 | `OriginsPanel` | `src/demo/OriginsPanel.jsx` | Referências externas da variante |
+
+`src/demo/demoData.js` centraliza labels, navegação, usuário, links sociais, textos institucionais e versão exibida pelo shell da demonstração.
 
 As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto consumidor não deve depender delas para acessar os componentes básicos.
 

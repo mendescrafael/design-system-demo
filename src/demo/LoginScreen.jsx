@@ -3,24 +3,24 @@ import { Button, Icon, Input, Toggle } from '../components/index.js'
 
 function LoginBrandPanel() {
   return (
-    <div className="flex h-full flex-col bg-primary p-7 text-white sm:p-9 lg:p-10">
+    <div className="flex h-full flex-col bg-primary p-7 text-primary-contrast sm:p-9 lg:p-10">
       <div className="flex items-center gap-3">
         <div className="grid h-10 w-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-contrast">N</div>
         <div>
           <div className="font-heading text-base font-bold">NexaCloud</div>
-          <div className="text-sm text-white/45">Control Center</div>
+          <div className="text-sm text-primary-contrast/45">Control Center</div>
         </div>
       </div>
 
       <div className="my-auto py-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1.5 text-sm font-semibold text-white/70">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-contrast/8 px-3 py-1.5 text-sm font-semibold text-primary-contrast/70">
           <span className="h-2 w-2 rounded-full bg-accent" />
           Ambiente demonstrativo
         </div>
         <h2 className="max-w-lg font-heading text-4xl font-bold leading-tight sm:text-5xl">
           Operações com clareza, do acesso ao resultado.
         </h2>
-        <p className="mt-4 max-w-lg text-base leading-7 text-white/58">
+        <p className="mt-4 max-w-lg text-base leading-7 text-primary-contrast/58">
           Uma entrada simples e segura para uma interface operacional de alta densidade, sem ruído visual.
         </p>
 
@@ -30,7 +30,7 @@ function LoginBrandPanel() {
             'Controles acessíveis e navegação por teclado',
             'Sessão demonstrativa isolada do backend',
           ].map((item) => (
-            <div key={item} className="flex items-center gap-3 text-base text-white/75">
+            <div key={item} className="flex items-center gap-3 text-base text-primary-contrast/75">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/16 text-accent dark:bg-accent/35 dark:text-accent-contrast">
                 <Icon name="check" size={14} />
               </span>
@@ -40,7 +40,7 @@ function LoginBrandPanel() {
         </div>
       </div>
 
-      <div className="text-sm text-white/35">Design System Demo · variante Amazon</div>
+      <div className="text-sm text-primary-contrast/35">Design System Demo · variante Amazon</div>
     </div>
   )
 }

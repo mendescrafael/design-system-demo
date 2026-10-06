@@ -1,37 +1,40 @@
 import { Icon } from './Icon.jsx'
+import { feedbackTones } from './semanticStyles.js'
+
+export const TOAST_DURATION_MS = 5000
 
 const variants = {
   success: {
     icon: 'circleCheck',
-    iconClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    progressClass: 'bg-emerald-500',
+    iconClass: feedbackTones.success.icon,
+    progressClass: feedbackTones.success.progress,
     title: 'Operação concluída',
     message: 'As alterações foram salvas com sucesso.',
   },
   info: {
     icon: 'info',
-    iconClass: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
-    progressClass: 'bg-sky-500',
+    iconClass: feedbackTones.info.icon,
+    progressClass: feedbackTones.info.progress,
     title: 'Informação',
     message: 'Há uma atualização disponível para este workspace.',
   },
   warning: {
     icon: 'alertTriangle',
-    iconClass: 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-200',
-    progressClass: 'bg-amber-500',
+    iconClass: feedbackTones.warning.icon,
+    progressClass: feedbackTones.warning.progress,
     title: 'Atenção necessária',
     message: 'Revise os dados antes de continuar com esta operação.',
   },
   error: {
     icon: 'circleX',
-    iconClass: 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300',
-    progressClass: 'bg-red-500',
+    iconClass: feedbackTones.danger.icon,
+    progressClass: feedbackTones.danger.progress,
     title: 'Não foi possível concluir',
     message: 'Ocorreu um erro ao processar a solicitação. Tente novamente.',
   },
 }
 
-export function Toast({ toast, onClose }) {
+export function Toast({ toast, onClose, duration = TOAST_DURATION_MS }) {
   const show = Boolean(toast)
   const variant = variants[toast?.type] ?? variants.info
   const title = toast?.title ?? variant.title
@@ -68,6 +71,7 @@ export function Toast({ toast, onClose }) {
             <div
               key={toast?.id}
               className={`toast-progress h-full w-full ${variant.progressClass}`}
+              style={{ animationDuration: `${duration}ms` }}
             />
           )}
         </div>

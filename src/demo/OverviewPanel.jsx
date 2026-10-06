@@ -5,9 +5,9 @@ import {
   CardHeader,
   CopyableValue,
   Icon,
-  Table,
 } from '../components/index.js'
 import { MetricCard } from './MetricCard.jsx'
+import { ProjectTable } from './ProjectTable.jsx'
 
 const metrics = [
   { label: 'Receita mensal', value: 'R$ 84,2 mil', change: '+12,4%', detail: 'vs. mês anterior' },
@@ -25,22 +25,22 @@ export function OverviewPanel({ onOpenModal, onToast }) {
       <div className="grid gap-5 xl:grid-cols-[1.45fr_0.55fr]">
         <Card>
           <CardHeader eyebrow="Operations" title="Projetos recentes" description="Visão consolidada dos workspaces em operação." action={<Button variant="ghost" size="sm">Ver todos <Icon name="chevron" size={14} /></Button>} />
-          <div className="p-2 pt-3"><Table /></div>
+          <div className="p-2 pt-3"><ProjectTable /></div>
         </Card>
 
         <div className="space-y-5">
           <Card>
-            <div className="bg-primary p-5 text-white">
+            <div className="bg-primary p-5 text-primary-contrast">
               <div className="flex items-center justify-between">
                 <Badge tone="accent">Growth</Badge>
                 <Icon name="spark" className="text-brand-accent" />
               </div>
               <h3 className="mt-5 font-heading text-lg font-bold">Uso da plataforma</h3>
-              <p className="mt-1 text-sm leading-5 text-white/60">Seu workspace está usando 68% da capacidade mensal.</p>
-              <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
+              <p className="mt-1 text-sm leading-5 text-primary-contrast/60">Seu workspace está usando 68% da capacidade mensal.</p>
+              <div className="mt-5 h-2 overflow-hidden rounded-full bg-primary-contrast/10">
                 <div className="h-full w-[68%] rounded-full bg-accent" />
               </div>
-              <div className="mt-2 flex justify-between font-mono text-xs text-white/45"><span>68%</span><span>100%</span></div>
+              <div className="mt-2 flex justify-between font-mono text-xs text-primary-contrast/45"><span>68%</span><span>100%</span></div>
             </div>
             <div className="p-5">
               <Button className="w-full" onClick={onOpenModal}><Icon name="plus" size={17} /> Novo projeto</Button>

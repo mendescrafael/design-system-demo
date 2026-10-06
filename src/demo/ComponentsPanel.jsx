@@ -9,9 +9,9 @@ import {
   Input,
   Pagination,
   Slider,
-  Table,
   Toggle,
 } from '../components/index.js'
+import { ProjectTable } from './ProjectTable.jsx'
 
 export function ComponentsPanel({ onOpenModal, onToast }) {
   return (
@@ -45,7 +45,7 @@ export function ComponentsPanel({ onOpenModal, onToast }) {
         </Card>
 
         <Card>
-          <CardHeader eyebrow="Forms" title="Inputs" description="Campos em formato pill, com borda neutra, superfície clara e ring de foco no acento amarelo." />
+          <CardHeader eyebrow="Forms" title="Inputs" description="Campos em formato pill, com borda neutra, surface e ring de foco derivado do token accent." />
           <div className="grid gap-4 p-5 sm:grid-cols-2">
             <Input label="Pesquisar" icon="search" clearable placeholder="Buscar cliente..." />
             <Input label="E-mail" placeholder="nome@empresa.com" hint="Usado para notificações da conta." />
@@ -82,7 +82,7 @@ export function ComponentsPanel({ onOpenModal, onToast }) {
 
       <Card>
         <CardHeader eyebrow="Data display" title="Tabela" description="Separação por superfície e zebra striping, sem divisórias automáticas." />
-        <div className="p-2 pt-3"><Table /></div>
+        <div className="p-2 pt-3"><ProjectTable /></div>
       </Card>
 
       <Card>
