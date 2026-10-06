@@ -325,7 +325,7 @@ O token `selection` consolida estados selecionados equivalentes: `#232f3e` no te
 
 Cores semânticas de sucesso, atenção, erro e informação continuam independentes da identidade de marca.
 
-Os valores cromáticos efetivos devem ter **uma única fonte de verdade** em CSS custom properties de origem (`--palette-*`) em `src/index.css`. Os tokens semânticos `--color-*` referenciam essas propriedades. A aba `Tokens` deve ler os valores das próprias custom properties, sem duplicar hex em JavaScript. `selection`, `*-contrast`, `background`, `surface`, textos, links e bordas devem ser nomeados pelo papel real que exercem, mesmo quando dois tokens coincidirem cromaticamente em um tema.
+Os valores cromáticos efetivos devem ter **uma única fonte de verdade** em CSS custom properties de origem (`--palette-*`) em `src/index.css`. Os tokens semânticos `--color-*` referenciam essas propriedades. A aba `Tokens` deve ler os valores das próprias custom properties, sem duplicar hex em JavaScript. `selection`, `*-contrast`, `background`, `surface`, textos, links e bordas devem ser nomeados pelo papel real que exercem, mesmo quando dois tokens coincidirem cromaticamente em um tema. Valores compostos reutilizáveis que não precisam gerar utilities Tailwind, como `--gradient-login-panel`, podem permanecer em `:root`, mas devem ser derivados exclusivamente dos tokens/paleta existentes e nunca duplicar cores hardcoded no componente.
 
 ---
 
@@ -688,7 +688,7 @@ shadow-lg → modais, dropdowns e popovers
 
 ## 13. Bordas
 
-Os elementos e componentes não devem possuir bordas por padrão, **com exceção dos inputs e controles de formulário da variante `amazon`, que devem possuir borda neutra explícita**. Para os demais componentes, a separação visual deve seguir, preferencialmente, esta ordem:
+Os elementos e componentes não devem possuir bordas por padrão. **Inputs visíveis que precisam de affordance de campo usam borda neutra explícita**, enquanto controles com contrato visual próprio seguem sua semântica: o `Toggle` usa `border-soft` no estado inativo e o `Slider` permanece explicitamente sem borda. Para os demais componentes, a separação visual deve seguir, preferencialmente, esta ordem:
 
 ```text
 1. Espaçamento;
@@ -721,7 +721,7 @@ Exemplo:
 
 Os tokens de borda devem permanecer disponíveis para exceções. Seu uso deve ser explícito e justificado no componente; não aplicar `border` automaticamente em cards, tabelas ou badges.
 
-Exceções atualmente implementadas incluem inputs e selects, trilha do `Toggle`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`. A variante `outline` deve consumir `border` / `border-strong`, e não `secondary`, para preservar contraste em ambos os temas.
+Exceções atualmente implementadas incluem inputs e selects, trilha/thumb inativos do `Toggle` com `border-soft`, variante `outline` de `Button`, divisor estrutural do `Sidebar`, dropzone/previews do `ImageUpload` e popover do `DateTimePicker`. O `Slider` é uma exceção inversa: neutraliza a aparência nativa e mantém track/thumb sem borda. A variante `outline` deve consumir `border` / `border-strong`, e não `secondary`, para preservar contraste em ambos os temas.
 
 ---
 
@@ -1048,7 +1048,7 @@ Estrutura visual:
 - Não deve existir wrapper externo com `max-width`, padding de página, borda, sombra ou radius envolvendo a tela inteira;
 - Em desktop, o layout utiliza duas áreas lado a lado ocupando toda a largura e altura disponível;
 - Em telas menores, as áreas podem empilhar verticalmente preservando a rolagem natural;
-- Área institucional escura usando `primary`;
+- Área visual esquerda escura usando `login-panel-gradient`, composta por `primary`, `secondary`, `dark-background` e `dark-accent` derivados da própria paleta;
 - Formulário em `surface`;
 - A tela de login utiliza uma escala tipográfica maior do que a interface operacional: headings, textos auxiliares, labels, inputs, toggle, link auxiliar e CTA devem priorizar legibilidade e presença visual sem alterar a escala do restante da aplicação;
 - `Input` usa `size="lg"` neste contexto; o Toggle `Manter conectado` usa `size="md"` e `fullWidth={false}`, consumindo `text-sm` e largura intrínseca sem valor arbitrário;
@@ -1059,7 +1059,7 @@ Estrutura visual:
 - O formulário não deve exibir um bloco com as credenciais demonstrativas;
 - Não utilizar badge textual `Acesso seguro` acima do título do formulário;
 - Não exibir marca, nome `Cookies Tecnologia` ou logo institucional na tela de login;
-- O painel visual esquerdo usa a classe reutilizável `login-panel-gradient`, cujo valor vem de `--gradient-login-panel` em `src/index.css`; o gradiente deve consumir apenas tokens da paleta escura, sem asset de imagem ou hex duplicado no componente.
+- O gradiente do painel esquerdo é centralizado em `--gradient-login-panel` dentro de `src/index.css`, não usa asset de imagem e não duplica hex no componente;
 - Após credenciais válidas, `LoginScreen` deve entregar o controle ao `App`, que então renderiza a aplicação demo;
 - A autenticação demonstrativa deve persistir em `localStorage` para sobreviver a refresh da página;
 - A tela de login só deve voltar a ser exibida após logout explícito pelo botão `Sair`, que remove o estado persistido e encerra a sessão demonstrativa;
@@ -1258,7 +1258,7 @@ Exemplo conceitual:
 <CopyableValue value="AH-VWFXR1XZN5" />
 ```
 
-O componente deve combinar os tokens equivalentes a fundo `#f0f2f2`, texto `#0f1111`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Pode manter o comportamento específico já validado para dados copiáveis; a obrigatoriedade de borda desta variante aplica-se aos inputs e controles de formulário.
+O componente deve combinar os tokens equivalentes a fundo `#f0f2f2`, texto `#0f1111`, radius arredondado (preferencialmente `12px` ou superior), tipografia monoespaçada e ação explícita de copiar quando aplicável. Pode manter o comportamento específico já validado para dados copiáveis; borda não deve ser inferida por pertencer a um controle — cada primitive segue seu contrato semântico.
 
 Quando adequado, o componente deve incluir uma ação explícita de copiar.
 
@@ -1443,7 +1443,7 @@ Exemplos:
 - Ubuntu Sans → interface;
 - Lucide → sistema oficial de ícones; nesta demo, via subset local em `Icon.jsx`;
 - Superfície branca → camada de conteúdo;
-- Ausência de borda → padrão estrutural geral; inputs e controles de formulário desta variante são exceção e utilizam borda neutra explícita;
+- Ausência de borda → padrão estrutural geral; inputs visíveis usam borda neutra explícita quando precisam de affordance de campo, `Toggle` inativo usa `border-soft` e `Slider` permanece borderless;
 - Focus ring / outline acessível → indicador de interação, não borda decorativa;
 - Radius alto / pill → linguagem geométrica preferencial;
 - Ghost → hover/ações discretas sem criar superfície sólida concorrente;
@@ -1611,7 +1611,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Modal` | `src/components/Modal.jsx` | Shell reutilizável de diálogo | `open`, `onClose`, `eyebrow`, `title`, `description`, `children`, `footer`, `closeLabel` | `Icon` | `<Modal open={open} title="Título">…</Modal>` |
 | `Pagination` | `src/components/Pagination.jsx` | Navegação, total e page size | `totalItems`, `page`, `defaultPage`, `pageSize`, `defaultPageSize`, `pageSizeOptions`, callbacks | `Icon` | `<Pagination totalItems={248} />` |
 | `Sidebar` | `src/components/Sidebar.jsx` | Navegação lateral reutilizável | `brand`, `sections`, `activeItemId`, `onItemSelect`, `user`, `mobileOpen`, `onClose`, `onLogout` | `Icon` | `<Sidebar sections={sections} activeItemId="overview" />` |
-| `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo | `<Slider label="Uso" suffix="%" />` |
+| `Slider` | `src/components/Slider.jsx` | Seleção numérica por intervalo | `label`, `min`, `max`, `step`, `value`, `defaultValue`, `suffix`, `onChange` | input range nativo + classe reutilizável `slider-control` em `src/index.css` | `<Slider label="Uso" suffix="%" />` |
 | `Table` | `src/components/Table.jsx` | Tabela data-driven reutilizável | `columns`, `rows`, `getRowKey`, `className`; `column.render` opcional | React/Tailwind | `<Table columns={columns} rows={rows} />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
@@ -1682,7 +1682,7 @@ Ubuntu Sans Mono
 
 A referência à Amazon deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
 
-Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, toggles, sliders, input de data/hora, login full-screen como gate inicial obrigatório da demo, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do amarelo e laranja no tema claro, com `#2162a1` como acento interativo no tema escuro, devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
+Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, `Toggle` inativo com borda suave, `Slider` sem borda e com track/thumb próprios, input de data/hora, login full-screen como gate inicial obrigatório da demo e painel esquerdo em gradiente escuro sem imagem, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do amarelo e laranja no tema claro, com `#2162a1` como acento interativo no tema escuro, devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 
 O Design System deve funcionar como infraestrutura visual do produto: **Tailwind CSS** materializa tokens/utilities e **React** materializa os componentes reutilizáveis.
 

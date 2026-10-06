@@ -71,7 +71,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Links: `#2162a1` no tema claro com hover `#0c3353`; no tema escuro, `#febd69` com hover `#ffd814`; sem underline em ambos;
 - Ubuntu para títulos, Ubuntu Sans para interface/corpo e Ubuntu Sans Mono para dados técnicos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
-- Componentes sem borda por padrão, com exceção de inputs e controles de formulário desta variante, que usam borda neutra explícita;
+- Componentes sem borda por padrão; inputs visíveis usam borda neutra explícita, enquanto controles com contrato próprio seguem sua semântica — o `Toggle` inativo usa `border-soft` e o `Slider` é explicitamente borderless;
 - Todos os inputs visíveis usam formato `pill` (`radius-full`);
 - Links não utilizam underline em hover e mudam para a cor de hover definida pelo tema (`#0c3353` no claro e `#ffd814` no escuro);
 - Radius alto, com elementos de ação/seleção e busca em formato pill;
@@ -83,11 +83,12 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - Valores semânticos compartilhados de feedback (success/info/warning/danger), largura da Sidebar e duração dos Toasts foram centralizados para evitar divergência entre componentes;
 - Toggle, Slider e input compacto de data/hora com popover customizado; `DateTimePicker` aceita `locale` e `timeZone`, usando `pt-BR` e `America/Fortaleza` como defaults da demo;
 - O campo de horário oculta o indicador nativo do navegador e mantém apenas o ícone de relógio do próprio componente;
-- O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados e, quando desativado, continua visível por borda e sombra;
+- O thumb do Toggle permanece centralizado verticalmente na trilha em todos os estados; quando inativo, trilha e thumb usam `border-soft`, com `surface` e sombra discreta preservando a forma do thumb;
+- O `Slider` neutraliza a aparência nativa do navegador e estiliza track, progress e thumb por uma única classe reutilizável `slider-control`; track e thumb não possuem borda em WebKit/Blink nem Firefox, e reutilizam `accent`, `border-soft`, `spacing`, `radius-full` e `shadow-xs`;
 - Paginação reutilizável com página ativa circular, navegação `Anterior`/`Próximo` usando ícones Lucide `MoveLeft`/`MoveRight`, elipses, total de itens e seletor de itens por página;
 - O seletor de itens por página usa `ChevronDown` Lucide próprio, com espaçamento interno controlado, em vez da seta nativa do navegador;
 - Upload de imagens com drag & drop, seleção por clique, JPEG/PNG/WebP, até 5 arquivos de 5 MB cada, previews e remoção individual;
-- Tela de login em tela cheia (`100dvh × 100%`) como porta de entrada obrigatória da demo, com escala tipográfica ampliada; após autenticação com `demo` / `demo`, a aplicação é exibida;
+- Tela de login em tela cheia (`100dvh × 100%`) como porta de entrada obrigatória da demo, sem marca institucional no login; o painel esquerdo usa o gradiente reutilizável `login-panel-gradient`, derivado apenas da paleta escura e sem asset de imagem; após autenticação com `demo` / `demo`, a sessão é persistida localmente até logout explícito;
 - Toasts semânticos para sucesso, informação, aviso e erro, com auto-dismiss em 5 segundos e barra regressiva visual.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
@@ -103,7 +104,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.22`.
+- Variante de paleta `amazon`: `v0.0.23`.
 
 ## Origens
 
