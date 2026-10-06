@@ -1,8 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Badge, Card, CardHeader } from '../components/index.js'
+import { Badge, Card, CardHeader, TYPOGRAPHY_PRESETS } from '../components/index.js'
 import { tokensContent } from './demoData.js'
 
 const { tokenDefinitions, themes, colorsHeader, typography } = tokensContent
+
+function useTypographyPreset() {
+  const getCurrent = () => {
+    if (typeof document === 'undefined') return TYPOGRAPHY_PRESETS[0]
+    const id = document.documentElement.dataset.typography
+    return TYPOGRAPHY_PRESETS.find((preset) => preset.id === id) ?? TYPOGRAPHY_PRESETS[0]
+  }
+
+  const [preset, setPreset] = useState(getCurrent)
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => setPreset(getCurrent()))
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-typography'],
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  return preset
+}
 
 function usePaletteValues() {
   const variables = useMemo(
@@ -51,6 +72,7 @@ function TokenTheme({ theme, values }) {
 
 export function TokensPanel() {
   const values = usePaletteValues()
+  const typographyPreset = useTypographyPreset()
 
   return (
     <div className="space-y-5">
@@ -62,18 +84,18 @@ export function TokensPanel() {
       </Card>
 
       <Card>
-        <CardHeader {...typography.header} />
+        <CardHeader {...typography.header} action={<Badge tone="accent">{typographyPreset.label}</Badge>} />
         <div className="space-y-5 p-5">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typography.heading.label}</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typographyPreset.families.heading} · {typography.heading.role}</div>
             <div className="mt-1 font-heading text-2xl font-bold text-text-primary">{typography.heading.sample}</div>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typography.body.label}</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typographyPreset.families.body} · {typography.body.role}</div>
             <p className="mt-1 max-w-xl text-sm leading-6 text-text-secondary/75">{typography.body.sample}</p>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typography.mono.label}</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary/55">{typographyPreset.families.mono} · {typography.mono.role}</div>
             <code className="mt-1 block font-mono text-sm font-medium text-text-primary">{typography.mono.sample}</code>
           </div>
           <div className="rounded-sm bg-background p-4">

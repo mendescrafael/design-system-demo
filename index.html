@@ -7,21 +7,39 @@
     <meta name="description" content="Demonstração de Design System em React e Tailwind CSS" />
     <script>
       (() => {
-        const storageKey = 'design-system-demo-theme';
-        let preference = 'system';
+        const themeStorageKey = 'design-system-demo-theme';
+        let themePreference = 'system';
         try {
-          const stored = localStorage.getItem(storageKey);
-          if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored;
+          const storedTheme = localStorage.getItem(themeStorageKey);
+          if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
+            themePreference = storedTheme;
+          }
         } catch {}
-        const resolved = preference === 'system'
+
+        const resolvedTheme = themePreference === 'system'
           ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : preference;
-        document.documentElement.dataset.theme = resolved;
-        document.documentElement.dataset.themePreference = preference;
-        document.documentElement.style.colorScheme = resolved;
+          : themePreference;
+
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.dataset.themePreference = themePreference;
+        document.documentElement.style.colorScheme = resolvedTheme;
+
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        const themeColor = resolved === 'dark' ? metaThemeColor?.dataset.themeDark : metaThemeColor?.dataset.themeLight;
+        const themeColor = resolvedTheme === 'dark'
+          ? metaThemeColor?.dataset.themeDark
+          : metaThemeColor?.dataset.themeLight;
         if (themeColor) metaThemeColor.setAttribute('content', themeColor);
+
+        const typographyStorageKey = 'design-system-demo-typography';
+        let typography = 'ubuntu';
+        try {
+          const storedTypography = localStorage.getItem(typographyStorageKey);
+          if (storedTypography === 'ubuntu' || storedTypography === 'montserrat') {
+            typography = storedTypography;
+          }
+        } catch {}
+
+        document.documentElement.dataset.typography = typography;
       })();
     </script>
     <title>Design System Demo</title>

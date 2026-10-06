@@ -30,6 +30,7 @@ src/
 │   ├── Table.jsx
 │   ├── Tabs.jsx
 │   ├── ThemeSelector.jsx
+│   ├── TypographySelector.jsx
 │   ├── Toast.jsx
 │   ├── Toggle.jsx
 │   └── index.js
@@ -68,8 +69,9 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 
 - Paleta Amazon: `#131921`, `#232f3e`, `#ffd814`, `#ff9900`, `#febd69`, `#f0f2f2`, `#ffffff`, com `#2162a1` como link no tema claro e acento/seleção no tema escuro, links hover `#0c3353` no claro e neutro funcional `#e6e6e6`;
 - Temas `Claro`, `Escuro` e `Sistema` em menu suspenso somente com ícones, preservando acessibilidade, persistência da preferência e acompanhamento em tempo real de `prefers-color-scheme` no modo Sistema;
+- Tipografia selecionável em tempo real por `TypographySelector`, com preset padrão `Ubuntu`, alternativa `Montserrat`, persistência em `localStorage` (`design-system-demo-typography`) e aplicação por `data-typography` no elemento `<html>`;
 - Links: `#2162a1` no tema claro com hover `#0c3353`; no tema escuro, `#febd69` com hover `#ffd814`; sem underline em ambos;
-- Ubuntu para títulos, Ubuntu Sans para interface/corpo e Ubuntu Sans Mono para dados técnicos;
+- Dois presets tipográficos em runtime: `Ubuntu` (`Ubuntu` / `Ubuntu Sans` / `Ubuntu Sans Mono`) e `Montserrat` (`Montserrat` / `Inter` / `JetBrains Mono`), mantendo `font-heading`, `font-body` e `font-mono` como contratos semânticos;
 - Ícones Lucide (subset local dos SVG nodes para manter o demo autocontido);
 - Componentes sem borda por padrão; inputs visíveis usam borda neutra explícita, enquanto controles com contrato próprio seguem sua semântica — o `Toggle` inativo usa `border-soft` e o `Slider` é explicitamente borderless;
 - Todos os inputs visíveis usam formato `pill` (`radius-full`);
@@ -101,12 +103,13 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 - UI: Tailwind CSS `4.3.3`, integrado por `@tailwindcss/vite` `4.3.3`;
 - Tooling: Vite `8.3.0` e `@vitejs/plugin-react` `6.1.1`;
 - Ícones: Lucide como fonte visual principal via subset local em `src/components/Icon.jsx`; ícones sociais de marca no footer usam subset local MingCute Core Regular em `src/components/SocialIcon.jsx`; nenhuma biblioteca de ícones React está instalada;
-- Fontes carregadas do Google Fonts: Ubuntu Sans `400/500/600`, Ubuntu Sans Mono `400/500/600` e Ubuntu `600/700`.
+- Fontes carregadas do Google Fonts: Ubuntu `600/700`, Ubuntu Sans `400/500/600`, Ubuntu Sans Mono `400/500/600`, Montserrat `600/700`, Inter `400/500/600` e JetBrains Mono `400/500/600`.
 
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.25`.
+- Variante de paleta `amazon`: `v0.0.26`.
+- Branch canônica da variante: `amazon`; diferenças tipográficas são presets internos, não branches separadas.
 
 ## Origens
 

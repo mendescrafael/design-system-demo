@@ -1,6 +1,6 @@
 import companyLogo from '../assets/logo.svg'
 
-export const variantVersion = 'v0.0.25'
+export const variantVersion = 'v0.0.26'
 export const AUTH_STORAGE_KEY = 'design-system-demo-authenticated'
 
 export const tabs = [
@@ -226,7 +226,7 @@ export const overviewContent = {
   api: {
     eyebrow: 'API principal',
     value: 'nxc_live_7KW3R9PX',
-    description: 'Valores técnicos usam Ubuntu Sans Mono e superfície neutra para reforçar semântica e copiabilidade.',
+    description: 'Valores técnicos usam a família monoespaçada do preset ativo e superfície neutra para reforçar semântica e copiabilidade.',
   },
 }
 
@@ -259,7 +259,7 @@ export const originsContent = {
       type: 'Tipografia',
       name: 'Fontes: Google Fonts',
       url: 'https://fonts.google.com/',
-      description: 'Origem das famílias Ubuntu, Ubuntu Sans e Ubuntu Sans Mono usadas por esta variante.',
+      description: 'Origem das famílias dos presets Ubuntu e Montserrat disponíveis nesta variante.',
     },
   ],
 }
@@ -312,8 +312,8 @@ export const tokensContent = {
       label: 'Seleção',
       source: { light: '--palette-secondary', dark: '--palette-dark-accent' },
       usage: {
-        light: 'Tabs, Sidebar, ThemeSelector, Breadcrumb atual, paginação e hover social.',
-        dark: 'Tabs, Sidebar, ThemeSelector, Breadcrumb atual, paginação e hover social.',
+        light: 'Tabs, Sidebar, ThemeSelector, TypographySelector, Breadcrumb atual, paginação e hover social.',
+        dark: 'Tabs, Sidebar, ThemeSelector, TypographySelector, Breadcrumb atual, paginação e hover social.',
       },
     },
     {
@@ -469,18 +469,18 @@ export const tokensContent = {
     header: {
       eyebrow: 'Typography',
       title: 'Famílias tipográficas',
-      description: 'A variante utiliza a família Ubuntu em toda a hierarquia tipográfica.',
+      description: 'A variante permite alternar em tempo real entre os presets Ubuntu e Montserrat sem alterar os tokens semânticos.',
     },
     heading: {
-      label: 'Ubuntu · Heading',
+      role: 'Heading',
       sample: 'Interfaces com clareza e presença.',
     },
     body: {
-      label: 'Ubuntu Sans · UI & Body',
+      role: 'UI & Body',
       sample: 'Interface limpa, alta legibilidade e densidade apropriada para fluxos operacionais.',
     },
     mono: {
-      label: 'Ubuntu Sans Mono · Technical',
+      role: 'Technical',
       sample: 'API_KEY=NXC_01J8Q4F7M2',
     },
     geometry: {
@@ -507,7 +507,7 @@ export const createProjectModalContent = {
     identifier: {
       label: 'Identificador',
       defaultValue: 'PRJ-8NK2M4',
-      hint: 'Identificadores usam Ubuntu Sans Mono na apresentação final.',
+      hint: 'Identificadores usam a família monoespaçada do preset tipográfico ativo.',
     },
   },
   generatedKey: {

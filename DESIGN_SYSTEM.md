@@ -100,6 +100,7 @@ Slider
 Table
 Tabs
 ThemeSelector
+TypographySelector
 Toast
 Toggle
 ```
@@ -297,7 +298,7 @@ O `ThemeSelector` deve permanecer no mesmo ponto do header, junto aos controles 
 
 #### Seleção por tema
 
-O token `selection` consolida estados selecionados equivalentes: `#232f3e` no tema claro e `#2162a1` no tema escuro. `selection-contrast` fornece o foreground correspondente. Tabs, Sidebar, ThemeSelector, Breadcrumb atual, paginação e hover dos links sociais devem consumir esses tokens, sem repetir condicionais cromáticas por tema.
+O token `selection` consolida estados selecionados equivalentes: `#232f3e` no tema claro e `#2162a1` no tema escuro. `selection-contrast` fornece o foreground correspondente. Tabs, Sidebar, ThemeSelector, TypographySelector, Breadcrumb atual, paginação e hover dos links sociais devem consumir esses tokens, sem repetir condicionais cromáticas por tema.
 
 ---
 
@@ -364,43 +365,56 @@ Os recursos externos utilizados pela variante devem permanecer centralizados tam
 
 ## 5. Sistema tipográfico
 
-A identidade utiliza três famílias tipográficas com responsabilidades distintas.
+A variante `amazon` utiliza três papéis tipográficos semânticos e oferece dois presets intercambiáveis em runtime.
 
 ```text
+Preset Ubuntu
 Títulos:       Ubuntu
 Corpo/UI:      Ubuntu Sans
 Monoespaçado:  Ubuntu Sans Mono
+
+Preset Montserrat
+Títulos:       Montserrat
+Corpo/UI:      Inter
+Monoespaçado:  JetBrains Mono
 ```
 
-Essa separação deve ser mantida em toda a plataforma.
+Os componentes nunca devem depender diretamente do nome de uma família. Eles consomem exclusivamente `font-heading`, `font-body` e `font-mono`. O preset ativo redefine esses três tokens por `data-typography` no elemento `<html>`.
 
-Na demo atual, `src/index.css` carrega as famílias pelo Google Fonts com os seguintes pesos:
+O preset padrão é `ubuntu`. O `TypographySelector` permite alternância imediata para `montserrat`, persistindo a preferência em `localStorage` pela chave `design-system-demo-typography`. O bootstrap em `index.html` restaura a preferência antes da inicialização do React para reduzir troca visual durante a carga.
+
+Na demo atual, `src/index.css` carrega pelo Google Fonts:
 
 ```text
-Ubuntu Sans            400 / 500 / 600
-Ubuntu Sans Mono   400 / 500 / 600
-Ubuntu       600 / 700
+Ubuntu Sans       400 / 500 / 600
+Ubuntu Sans Mono  400 / 500 / 600
+Ubuntu            600 / 700
+Inter             400 / 500 / 600
+JetBrains Mono    400 / 500 / 600
+Montserrat        600 / 700
 ```
 
 ---
 
-## 6. Ubuntu — títulos
+## 6. Papel tipográfico de títulos
 
-Ubuntu deve ser utilizada para elementos de maior hierarquia visual.
+`font-heading` representa elementos de maior hierarquia visual.
 
-Fonte: https://fonts.google.com/specimen/Ubuntu.
+Mapeamento por preset:
+
+```text
+ubuntu     → Ubuntu
+montserrat → Montserrat
+```
 
 Aplicações:
 
-- `h1`;
-- `h2`;
-- `h3`;
-- Títulos de páginas;
-- Títulos de cards;
+- `h1`, `h2` e `h3`;
+- Títulos de páginas e cards;
 - Chamadas de destaque;
 - Grandes métricas;
 - Elementos institucionais;
-- Headings de landing pages;
+- Headings de landing pages.
 
 Pesos recomendados:
 
@@ -416,36 +430,24 @@ Exemplo:
 <h3 className="font-heading font-semibold">Título secundário</h3>
 ```
 
-Ubuntu não deve ser usada como fonte principal para textos longos.
+As famílias de heading não devem substituir `font-body` em textos longos.
+
+Referências: https://fonts.google.com/specimen/Ubuntu e https://fonts.google.com/specimen/Montserrat.
 
 ---
 
-## 7. Ubuntu Sans — interface e conteúdo
+## 7. Papel tipográfico de interface e conteúdo
 
-Ubuntu Sans deve ser a fonte padrão da aplicação.
+`font-body` é a tipografia padrão da aplicação.
 
-Ela deve ser utilizada em praticamente todos os componentes funcionais da interface.
+Mapeamento por preset:
 
-Fonte: https://fonts.google.com/specimen/Ubuntu+Sans.
+```text
+ubuntu     → Ubuntu Sans
+montserrat → Inter
+```
 
-Exemplos:
-
-- Parágrafos;
-- Menus;
-- Tabelas;
-- Formulários;
-- Labels;
-- Botões;
-- Badges;
-- Filtros;
-- Modais;
-- Notificações;
-- Breadcrumbs;
-- Tooltips;
-- Textos auxiliares;
-- Sidebar;
-- Navegação;
-- Dashboards;
+Ela deve ser utilizada em parágrafos, menus, tabelas, formulários, labels, botões, badges, filtros, modais, notificações, breadcrumbs, tooltips, Sidebar, navegação e dashboards.
 
 Pesos recomendados:
 
@@ -453,14 +455,6 @@ Pesos recomendados:
 400 — Regular
 500 — Medium
 600 — SemiBold
-```
-
-Uso aproximado:
-
-```text
-400 → conteúdo e textos corridos
-500 → labels, menus e botões
-600 → destaque e subtítulos de interface
 ```
 
 Exemplo:
@@ -471,60 +465,38 @@ Exemplo:
 </p>
 ```
 
+Referências: https://fonts.google.com/specimen/Ubuntu+Sans e https://fonts.google.com/specimen/Inter.
+
 ---
 
-## 8. Ubuntu Sans Mono — dados técnicos
+## 8. Papel tipográfico monoespaçado
 
-Ubuntu Sans Mono deve possuir função semântica dentro da plataforma.
+`font-mono` possui função semântica e identifica conteúdo técnico ou estruturado.
 
-Sua utilização deve indicar ao usuário que determinado conteúdo representa um valor técnico ou estruturado.
-
-Fonte: https://fonts.google.com/specimen/Ubuntu+Sans+Mono.
-
-Pode ser aplicada em:
-
-- Chaves de acesso;
-- Tokens;
-- IDs;
-- UUIDs;
-- Hashes;
-- Códigos Pix;
-- Identificadores;
-- Comandos;
-- Trechos de terminal;
-- Logs;
-- IPs;
-- URLs técnicas;
-- Snippets;
-- Valores copiáveis;
-
-Exemplos:
+Mapeamento por preset:
 
 ```text
-AH-VWFXR1XZN5
-
-550e8400-e29b-41d4-a716-446655440000
-
-make payment-approve-dev CODE=AH-VWFXR1XZN5
+ubuntu     → Ubuntu Sans Mono
+montserrat → JetBrains Mono
 ```
 
-Exemplo React/Tailwind:
+Pode ser aplicado em chaves de acesso, tokens, IDs, UUIDs, hashes, códigos Pix, identificadores, comandos, terminal, logs, IPs, URLs técnicas, snippets e valores copiáveis.
+
+Exemplo:
 
 ```jsx
 <code className="font-mono">AH-VWFXR1XZN5</code>
 ```
 
-Ubuntu Sans Mono não deve ser utilizada meramente como elemento decorativo.
+A família monoespaçada não deve ser usada meramente como decoração.
 
-Se um conteúdo utiliza essa família, ele deve possuir significado técnico.
+Referências: https://fonts.google.com/specimen/Ubuntu+Sans+Mono e https://fonts.google.com/specimen/JetBrains+Mono.
 
 ---
 
-## 9. Tokens tipográficos
+## 9. Tokens e seleção tipográfica
 
-A implementação deve evitar referências diretas às fontes dentro dos componentes.
-
-Utilizar tokens:
+A implementação deve manter os tokens semânticos como único contrato entre componentes e tipografia.
 
 ```css
 @theme static {
@@ -532,9 +504,21 @@ Utilizar tokens:
     --font-body: "Ubuntu Sans", sans-serif;
     --font-mono: "Ubuntu Sans Mono", monospace;
 }
+
+[data-typography="ubuntu"] {
+    --font-heading: "Ubuntu", sans-serif;
+    --font-body: "Ubuntu Sans", sans-serif;
+    --font-mono: "Ubuntu Sans Mono", monospace;
+}
+
+[data-typography="montserrat"] {
+    --font-heading: "Montserrat", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
 ```
 
-Isso deve disponibilizar utilities semânticas como:
+As utilities continuam estáveis:
 
 ```text
 font-heading
@@ -542,48 +526,16 @@ font-body
 font-mono
 ```
 
-Os componentes React devem consumir essas utilities em vez de declarar famílias diretamente.
+O `TypographySelector` deve:
 
-### 9.1. Escala tipográfica
+- usar `role="menu"` e opções `menuitemradio`;
+- indicar o preset ativo por `aria-checked`;
+- fechar após seleção, clique externo ou `Escape`;
+- aplicar o preset por `document.documentElement.dataset.typography`;
+- persistir a escolha em `localStorage`;
+- manter `Ubuntu` como fallback quando a preferência persistida for inválida ou indisponível.
 
-A plataforma deve utilizar uma escala tipográfica ligeiramente ampliada em relação aos padrões compactos de frameworks, priorizando legibilidade, presença visual e uma aparência contemporânea sem perder densidade operacional.
-
-A escala de referência validada no projeto demo é:
-
-```css
-@theme static {
-    --text-xs: 0.875rem;               /* 14px */
-    --text-xs--line-height: 1.25rem;     /* 20px */
-    --text-sm: 1rem;                     /* 16px */
-    --text-sm--line-height: 1.5rem;      /* 24px */
-    --text-base: 1.125rem;               /* 18px */
-    --text-base--line-height: 1.75rem;   /* 28px */
-    --text-lg: 1.25rem;                  /* 20px */
-    --text-lg--line-height: 1.875rem;    /* 30px */
-    --text-xl: 1.5rem;                   /* 24px */
-    --text-xl--line-height: 2rem;        /* 32px */
-    --text-2xl: 1.75rem;                 /* 28px */
-    --text-2xl--line-height: 2.25rem;    /* 36px */
-    --text-3xl: 2.125rem;                /* 34px */
-    --text-3xl--line-height: 2.625rem;   /* 42px */
-}
-```
-
-Os `line-height` acima são os valores efetivamente definidos em `src/index.css` e devem permanecer centralizados no tema, evitando divergência entre documentação e utilities geradas. A hierarquia relativa entre `xs`, `sm`, `base`, `lg`, `xl`, `2xl` e `3xl` deve ser preservada em toda a aplicação.
-
-Uso recomendado:
-
-```text
-xs    → metadados, auxiliares e microcopy
-sm    → labels, badges, textos secundários e células compactas
-base  → corpo padrão da aplicação e controles
-lg    → subtítulos e destaques intermediários
-xl    → títulos de cards e seções
-2xl   → títulos de página
-3xl   → destaques principais, métricas e headings de alta hierarquia
-```
-
-A escala deve ser definida centralmente no tema Tailwind. Evitar ajustar tamanhos de fonte isoladamente em componentes sem uma justificativa semântica clara.
+A troca de preset não deve exigir condicionais tipográficas dentro dos componentes React.
 
 ---
 
@@ -774,7 +726,7 @@ A variante `primary` deve corresponder semanticamente a:
 Background → #ff9900 / token brand-accent
 Text       → #131921 / token primary
 Radius     → pill / token radius-full
-Font       → Ubuntu Sans
+Font       → `font-body` do preset ativo
 Weight     → 600
 ```
 
@@ -842,7 +794,7 @@ Características:
 - Fundo usando o token `surface` (`#ffffff` no tema claro e `#232f3e` no tema escuro);
 - Borda de `1px` por padrão usando `border` (`#e6e6e6` no tema claro), com reforço visual em hover, focus e erro;
 - Formato `pill` obrigatório, usando `radius-full / 9999px`;
-- Tipografia Ubuntu Sans;
+- Tipografia de interface por `font-body`;
 - Boa área clicável;
 - Estados claros de focus, erro e disabled;
 - Associação acessível entre label, controle, ajuda e mensagem de erro.
@@ -1239,7 +1191,7 @@ Tabelas devem utilizar principalmente:
 
 - Backgrounds claros;
 - Separação por espaçamento, contraste de superfície ou zebra striping; bordas suaves apenas quando estritamente necessárias;
-- Tipografia Ubuntu Sans;
+- Tipografia de interface por `font-body`;
 - Cabeçalhos discretos;
 - Status visualmente claros;
 
@@ -1438,10 +1390,10 @@ Exemplos:
 
 - Laranja `#ff9900` → ação primária e destaque de marca;
 - Azul-escuro `#232f3e` → profundidade e seleção;
-- Ubuntu Sans Mono → informação técnica;
+- `font-mono` → informação técnica, independentemente do preset;
 - Vermelho → erro ou ação destrutiva;
-- Ubuntu → hierarquia editorial;
-- Ubuntu Sans → interface;
+- `font-heading` → hierarquia editorial;
+- `font-body` → interface;
 - Lucide → sistema oficial de ícones; nesta demo, via subset local em `Icon.jsx`;
 - Superfície branca → camada de conteúdo;
 - Ausência de borda → padrão estrutural geral; inputs visíveis usam borda neutra explícita quando precisam de affordance de campo, `Toggle` inativo usa `border-soft` e `Slider` permanece borderless;
@@ -1451,6 +1403,7 @@ Exemplos:
 - Inputs, busca e filtros compactos → formato pill obrigatório;
 - Toast → feedback transitório semântico de sucesso, informação, aviso e erro;
 - ThemeSelector → escolha global entre claro, escuro e sistema;
+- TypographySelector → escolha global e persistida entre os presets tipográficos `Ubuntu` e `Montserrat`;
 - Tema escuro → reutilização dos mesmos tokens de marca com surfaces e textos semanticamente invertidos;
 - Scrollbar clean → suporte de navegação discreto e não decorativo;
 - Sombra → mudança de elevação;
@@ -1497,7 +1450,7 @@ Exemplo inicial:
     --color-border-soft: #f0f2f2;
     --color-border-strong: #232f3e;
 
-    /* Typography */
+    /* Typography — default Ubuntu; data-typography may override at runtime */
     --font-heading: "Ubuntu", sans-serif;
     --font-body: "Ubuntu Sans", sans-serif;
     --font-mono: "Ubuntu Sans Mono", monospace;
@@ -1577,6 +1530,9 @@ src/demo/
 
 src/App.jsx
 → orquestra autenticação, shell da aplicação e troca de painéis
+
+index.html + TypographySelector
+→ restauram e alteram o preset tipográfico por `data-typography`
 ```
 
 Outro projeto deve conseguir localizar um componente pelo nome do arquivo e importá-lo pelo barrel file:
@@ -1617,6 +1573,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `Table` | `src/components/Table.jsx` | Tabela data-driven reutilizável | `columns`, `rows`, `getRowKey`, `className`; `column.render` opcional | React/Tailwind | `<Table columns={columns} rows={rows} />` |
 | `Tabs` | `src/components/Tabs.jsx` | Navegação entre painéis | `tabs`, `active`, `onChange` | React/Tailwind | `<Tabs tabs={tabs} active={active} onChange={setActive} />` |
 | `ThemeSelector` | `src/components/ThemeSelector.jsx` | Claro/escuro/sistema | Estado interno persistido | `Icon`, `localStorage`, `matchMedia` | `<ThemeSelector />` |
+| `TypographySelector` | `src/components/TypographySelector.jsx` | Alternância entre presets tipográficos | Estado interno persistido; `TYPOGRAPHY_PRESETS`, `TYPOGRAPHY_STORAGE_KEY` | `Icon`, `localStorage`, `data-typography` | `<TypographySelector />` |
 | `Toast` | `src/components/Toast.jsx` | Feedback transitório | `toast`, `onClose`, `duration`; success/info/warning/error | `Icon`, `feedbackTones` | `<Toast toast={toast} onClose={close} />` |
 | `Toggle` | `src/components/Toggle.jsx` | Preferência booleana | `label`, `description`, `checked`, `defaultChecked`, `onChange`, `disabled`, `size`, `fullWidth` | React state/Tailwind | `<Toggle label="Ativo" defaultChecked />` |
 
@@ -1645,14 +1602,14 @@ As composições de `src/demo/` podem ser copiadas como exemplos, mas um projeto
 A composição da variante `amazon` deve construir a seguinte percepção:
 
 ```text
-Ubuntu
-→ marca, hierarquia e presença.
+font-heading
+→ hierarquia e presença; Ubuntu ou Montserrat conforme o preset ativo.
 
-Ubuntu Sans
-→ clareza, interface e produtividade.
+font-body
+→ clareza, interface e produtividade; Ubuntu Sans ou Inter.
 
-Ubuntu Sans Mono
-→ tecnologia, identificadores e dados estruturados.
+font-mono
+→ tecnologia, identificadores e dados estruturados; Ubuntu Sans Mono ou JetBrains Mono.
 
 #131921
 → estrutura principal e maior contraste.
@@ -1682,7 +1639,7 @@ Ubuntu Sans Mono
 → superfície principal de cards, formulários e conteúdo.
 ```
 
-A referência à Amazon deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — tipografia, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System.
+A referência à Amazon deve permanecer restrita à paleta cromática desta branch. A arquitetura visual do projeto — presets tipográficos, escala, radius, pills, ghost states, toasts, breadcrumbs, temas e componentes React — continua sendo definida por este Design System. A troca entre Ubuntu e Montserrat é uma preferência interna da mesma variante e não cria branches distintas.
 
 Cantos claramente arredondados nos componentes internos, controles compactos em formato pill, inputs com borda explícita e formato pill obrigatório, `Toggle` inativo com borda suave, `Slider` sem borda e com track/thumb próprios, input de data/hora, login full-screen como gate inicial obrigatório da demo e painel esquerdo em gradiente escuro sem imagem, sombras discretas, tipografia ampliada e bem hierarquizada, hover ghost, scrollbars limpas, alto contraste e uso criterioso do amarelo e laranja no tema claro, com `#2162a1` como acento interativo no tema escuro, devem formar a base visual da variante. A superfície externa da tela de login não utiliza radius, borda ou sombra.
 

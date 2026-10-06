@@ -8,6 +8,7 @@ import {
   Sidebar,
   Tabs,
   ThemeSelector,
+  TypographySelector,
   Toast,
   TOAST_DURATION_MS,
 } from './components/index.js'
@@ -109,6 +110,7 @@ export default function App() {
           </div>
           <div className="ml-auto flex items-center gap-2">
             <div className="hidden w-[28rem] max-w-[36vw] md:block"><Input icon="search" clearable inputClassName="h-12 text-[15px]" aria-label={appContent.search.label} placeholder={appContent.search.placeholder} /></div>
+            <TypographySelector />
             <ThemeSelector />
             <button className="focus-ring relative grid h-10 w-10 place-items-center rounded-full bg-surface text-text-secondary/70 shadow-xs transition hover:text-link" aria-label={appContent.notificationsLabel}>
               <Icon name="bell" size={18} /><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-accent" />
