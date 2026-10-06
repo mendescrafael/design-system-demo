@@ -786,7 +786,7 @@ Referência Tailwind:
 className="bg-transparent hover:bg-secondary/7"
 ```
 
-O mesmo princípio deve ser reutilizado em itens de navegação não selecionados, menus e controles equivalentes. Em especial, itens não ativos do `Sidebar` devem usar comportamento `ghost` no hover, evitando fundo branco sólido.
+O mesmo princípio deve ser reutilizado em itens de navegação não selecionados, menus e controles equivalentes. Em especial, itens não ativos do `Sidebar` devem usar comportamento `ghost` no hover, evitando fundo branco sólido. No tema escuro, como o próprio `Sidebar` já usa `background`, o hover deve usar `surface` para preservar o contraste contextual entre `background` e `surface` empregado pelas Tabs.
 
 Exemplo conceitual:
 
