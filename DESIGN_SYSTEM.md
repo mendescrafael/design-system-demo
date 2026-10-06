@@ -1014,7 +1014,9 @@ O footer da aplicação autenticada deve:
 - exibir a versão sem `font-mono` e sem bloco `code` de paleta;
 - oferecer botões somente com ícones para LinkedIn, Instagram, site oficial, e-mail e WhatsApp;
 - fornecer `aria-label` e `title` descritivos em todos os links de ícone;
-- usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide.
+- usar Lucide como sistema principal e MingCute Core Regular para os ícones sociais de marca ausentes no Lucide;
+- exibir `© 2026 Cookies Tecnologia` imediatamente abaixo do nome da empresa e posicionar os botões sociais abaixo desse copyright;
+- alinhar à direita, em desktop, o bloco técnico `Design System Demo · React + Tailwind CSS · Lucide + MingCute` e a versão.
 
 ### 16.7. Tela de login
 
@@ -1023,6 +1025,7 @@ A variante `amazon` utiliza `src/demo/LoginScreen.jsx` como **primeira tela obri
 Estrutura visual:
 
 - O login deve ocupar integralmente o viewport: largura `100%` e altura mínima `100dvh`;
+- O campo `Usuário` deve receber foco automático quando a tela de login for renderizada;
 - Não deve existir wrapper externo com `max-width`, padding de página, borda, sombra ou radius envolvendo a tela inteira;
 - Em desktop, o layout utiliza duas áreas lado a lado ocupando toda a largura e altura disponível;
 - Em telas menores, as áreas podem empilhar verticalmente preservando a rolagem natural;
@@ -1112,7 +1115,7 @@ Warning / Error
 → aria-live="assertive"
 ```
 
-O tempo de exibição automático pode usar aproximadamente `4s` como referência para mensagens simples, desde que o conteúdo não exija leitura prolongada ou ação obrigatória.
+O tempo de exibição automático da implementação atual é de `5s`. O toast deve exibir uma barra de progresso horizontal sincronizada com esse tempo, iniciando cheia e diminuindo da direita para a esquerda até o auto-dismiss.
 
 Toasts não devem substituir mensagens persistentes de validação de formulário, alerts críticos ou feedback que precise permanecer visível até resolução do usuário.
 

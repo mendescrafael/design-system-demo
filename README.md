@@ -77,7 +77,7 @@ Ao reutilizar componentes em outro projeto, também devem ser levados os tokens/
 - O seletor de itens por página usa `ChevronDown` Lucide próprio, com espaçamento interno controlado, em vez da seta nativa do navegador;
 - Upload de imagens com drag & drop, seleção por clique, JPEG/PNG/WebP, até 5 arquivos de 5 MB cada, previews e remoção individual;
 - Tela de login em tela cheia (`100dvh × 100%`) como porta de entrada obrigatória da demo, com escala tipográfica ampliada; após autenticação com `demo` / `demo`, a aplicação é exibida;
-- Toasts semânticos para sucesso, informação, aviso e erro.
+- Toasts semânticos para sucesso, informação, aviso e erro, com auto-dismiss em 5 segundos e barra regressiva visual.
 
 A especificação completa está em `DESIGN_SYSTEM.md`.
 
@@ -92,7 +92,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.14`.
+- Variante de paleta `amazon`: `v0.0.15`.
 
 ## Origens
 

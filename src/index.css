@@ -229,3 +229,20 @@ a:hover {
   display: none;
   -webkit-appearance: none;
 }
+
+
+/* Toast: barra de tempo de 5s, esvaziando da direita para a esquerda. */
+.toast-progress {
+  transform-origin: left center;
+  animation: toast-countdown 5s linear forwards;
+}
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}

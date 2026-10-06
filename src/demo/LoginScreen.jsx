@@ -83,6 +83,7 @@ export function LoginScreen({ onAuthenticated }) {
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
                 autoComplete="username"
+                autoFocus
                 placeholder="Digite seu usuário"
                 icon="users"
                 size="lg"
