@@ -379,7 +379,7 @@ Corpo/UI:      Inter
 Monoespaçado:  JetBrains Mono
 ```
 
-Os componentes nunca devem depender diretamente do nome de uma família. Eles consomem exclusivamente `font-heading`, `font-body` e `font-mono`. O preset ativo redefine esses três tokens por `data-typography` no elemento `<html>`.
+Os componentes de interface não devem depender diretamente do nome de uma família. Eles consomem exclusivamente `font-heading`, `font-body` e `font-mono`. O preset ativo redefine esses três tokens por `data-typography` no elemento `<html>`. As únicas exceções controladas são a própria configuração/metadados de `TYPOGRAPHY_PRESETS`, a pré-visualização de família dentro de `TypographySelector` e a inspeção descritiva em `TokensPanel`, que precisam conhecer os nomes reais sem alterar o contrato tipográfico dos demais componentes.
 
 O preset padrão é `ubuntu`. O `TypographySelector` permite alternância imediata para `montserrat`, persistindo a preferência em `localStorage` pela chave `design-system-demo-typography`. O bootstrap em `index.html` restaura a preferência antes da inicialização do React para reduzir troca visual durante a carga.
 
@@ -1562,7 +1562,7 @@ Ao copiar componentes para outro projeto, copiar também os componentes dos quai
 | `CopyableValue` | `src/components/CopyableValue.jsx` | Valor técnico copiável | `value`, `onCopy`, `label`, `className` | `Icon` | `<CopyableValue value="abc_123" />` |
 | `DateTimePicker` | `src/components/DateTimePicker.jsx` | Data/hora com popover customizado | `label`, `value`, `defaultValue`, `onChange`, `min`, `max`, `locale`, `timeZone`, `placeholder`, `className` | `Icon`, `Intl` | `<DateTimePicker timeZone="America/Fortaleza" />` |
 | `Footer` | `src/components/Footer.jsx` | Rodapé institucional reutilizável | `brandName`, `copyright`, `version`, `technologyLabel`, `socialLinks`, `logo`, `logoSrc`, `logoAlt`, `logoLabel`, `className` | `SocialIcon` | `<Footer brandName="Empresa" logoSrc={logo} socialLinks={links} />` |
-| `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` | SVG nodes Lucide | `<Icon name="search" />` |
+| `Icon` | `src/components/Icon.jsx` | Subconjunto Lucide autocontido da demo | `name`, `size`, `className`, `strokeWidth` (default `1`) | SVG nodes Lucide | `<Icon name="search" />` |
 | `ImageUpload` | `src/components/ImageUpload.jsx` | Seleção e preview local de imagens | `maxFiles`, `maxSizeMb`, `acceptedTypes`, `onFilesChange`, `className` | `Icon`, File API | `<ImageUpload onFilesChange={setFiles} />` |
 | `Input` | `src/components/Input.jsx` | Campo textual base | `label`, `hint`, `error`, `icon`, `clearable`, `size`, props nativas | `Icon` | `<Input label="E-mail" type="email" />` |
 | `Modal` | `src/components/Modal.jsx` | Shell reutilizável de diálogo | `open`, `onClose`, `eyebrow`, `title`, `description`, `children`, `footer`, `closeLabel` | `Icon` | `<Modal open={open} title="Título">…</Modal>` |
