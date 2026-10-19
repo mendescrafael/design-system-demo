@@ -109,7 +109,7 @@ A especificação completa está em `DESIGN_SYSTEM.md`.
 ## Versionamento
 
 - Projeto: `v0.3.0`;
-- Variante de paleta `amazon`: `v0.0.28`.
+- Variante de paleta `amazon`: `v0.0.29`.
 - Branch canônica da variante: `amazon`; diferenças tipográficas são presets internos, não branches separadas.
 
 ## Origens
@@ -131,3 +131,5 @@ npm run dev
 ```bash
 npm run build
 ```
+
+O Vite 8 mantém `build.cssMinify: false` em `vite.config.js` para evitar uma segunda minificação CSS com Lightning CSS, que pode sinalizar as diretivas Tailwind `@theme` e `@custom-variant` como regras desconhecidas. O plugin `@tailwindcss/vite` continua responsável pelo processamento dessas diretivas e, em produção (`NODE_ENV=production`), pela otimização do CSS. Não remover essas diretivas para ocultar avisos.
