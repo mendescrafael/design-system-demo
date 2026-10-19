@@ -43,6 +43,8 @@ React
 
 O Tailwind deve ser integrado ao Vite pela integração oficial recomendada para a versão utilizada no projeto, preferencialmente pelo plugin `@tailwindcss/vite`.
 
+Na integração atual com Vite 8, `vite.config.js` mantém `build.cssMinify: false` para não executar uma segunda minificação CSS com Lightning CSS após o processamento pelo `@tailwindcss/vite`. A otimização de produção permanece sob responsabilidade do plugin Tailwind (comportamento padrão quando `NODE_ENV=production`). Isso evita os diagnósticos `Unknown at rule: @theme` e `Unknown at rule: @custom-variant` na etapa de minificação do Vite sem suprimir diretivas necessárias. `@theme static` e `@custom-variant dark` devem permanecer no CSS de origem e ser processadas pelo Tailwind antes da entrega do artefato.
+
 A folha principal deve importar o framework pelo mecanismo oficial:
 
 ```css
